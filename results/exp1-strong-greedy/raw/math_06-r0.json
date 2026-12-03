@@ -1,0 +1,63 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "898c09893b05bd3c2203e1a3b7e1383be8d6bcd551f0d17005f61ba4778336a3",
+  "latency_s": 18.599765767001372,
+  "output": "We are given:\n\n- Original price of the device: 320 credits  \n- Discount: 25%  \n- Tax: 8% on the discounted price  \n\n---\n\n**Step 1: Apply the 25% discount**\n\nDiscount amount = 25% of 320  \n= 0.25 × 320 = 80  \n\nDiscounted price = 320 - 80 = 240 credits  \n\n---\n\n**Step 2: Apply 8% tax on the discounted price**\n\nTax amount = 8% of 240  \n= 0.08 × 240 = 19.2  \n\nFinal price = 240 + 19.2 = 259.2  \n\n---\n\nAnswer: 259.2",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "messages": [
+      {
+        "content": "Solve the task carefully and follow the output requirements.",
+        "role": "system"
+      },
+      {
+        "content": "A device priced at 320 credits is discounted 25%. A tax of 8% is then charged on the discounted price. What is the final price?\nFinish with a line: Answer: <number> (decimal, no units).",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "params": {
+      "max_tokens": 400,
+      "seed": 20261109,
+      "temperature": 0.0
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "We are given:\n\n- Original price of the device: 320 credits  \n- Discount: 25%  \n- Tax: 8% on the discounted price  \n\n---\n\n**Step 1: Apply the 25% discount**\n\nDiscount amount = 25% of 320  \n= 0.25 × 320 = 80  \n\nDiscounted price = 320 - 80 = 240 credits  \n\n---\n\n**Step 2: Apply 8% tax on the discounted price**\n\nTax amount = 8% of 240  \n= 0.08 × 240 = 19.2  \n\nFinal price = 240 + 19.2 = 259.2  \n\n---\n\nAnswer: 259.2",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794247763,
+    "id": "chatcmpl-S57lFsJLROFVYmnMr0PVB6wRrXjgXz7o",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 19,
+      "predicted_ms": 17740.276,
+      "predicted_n": 175,
+      "predicted_per_second": 9.808190131878444,
+      "predicted_per_token_ms": 101.9556091954023,
+      "prompt_ms": 830.409,
+      "prompt_n": 56,
+      "prompt_per_second": 67.43664868757443,
+      "prompt_per_token_ms": 14.828732142857143
+    },
+    "usage": {
+      "completion_tokens": 175,
+      "prompt_tokens": 75,
+      "prompt_tokens_details": {
+        "cached_tokens": 19
+      },
+      "total_tokens": 250
+    }
+  },
+  "successful_attempt_latency_s": 18.59976468500099
+}

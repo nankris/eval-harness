@@ -1,0 +1,66 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "5c5f08c74eec2d8c0e8d4217d87eb38e225af03a9372a7bdd70c3d5fe24ff847",
+  "latency_s": 31.010947385999316,
+  "output": "```python\ndef sum_between(values, low, high):\n    if low > high:\n        return 0\n    total = 0\n    for num in values:\n        total += num\n    return total\n```",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "messages": [
+      {
+        "content": "Solve the task carefully and follow the output requirements.",
+        "role": "system"
+      },
+      {
+        "content": "Implement the specified Python function. Handle all edge cases in the contract.\nSignature: sum_between(values, low, high)\nDocstring: Return the sum of integers in values inclusively between low and high. Return 0 when low > high. Do not mutate values.\nPublic examples:\nsum_between(*[[1, 4, 7], 2, 7]) == 11\nsum_between(*[[-3, 0, 3], -3, 0]) == -3\nReturn the complete function in one Python code block. Use only the standard library.",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "params": {
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 600,
+      "seed": 20261109,
+      "temperature": 0.0
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "```python\ndef sum_between(values, low, high):\n    if low > high:\n        return 0\n    total = 0\n    for num in values:\n        total += num\n    return total\n```",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794247457,
+    "id": "chatcmpl-1VihTxDDrZSPjXT2oQ9FcIZxB8T10PEA",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 146,
+      "predicted_ms": 30667.213,
+      "predicted_n": 46,
+      "predicted_per_second": 1.4673651629184565,
+      "predicted_per_token_ms": 681.4936222222223,
+      "prompt_ms": 277.593,
+      "prompt_n": 1,
+      "prompt_per_second": 3.6023963140280912,
+      "prompt_per_token_ms": 277.593
+    },
+    "usage": {
+      "completion_tokens": 46,
+      "prompt_tokens": 147,
+      "prompt_tokens_details": {
+        "cached_tokens": 146
+      },
+      "total_tokens": 193
+    }
+  },
+  "successful_attempt_latency_s": 31.010946119997243
+}

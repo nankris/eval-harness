@@ -1,0 +1,63 @@
+{
+  "key": "c5ef98cec9ad3e888c621ccaaa702044c2ebf6aef6c87419a35daf999ee27c8f",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "Implement the specified Python function. Handle all edge cases in the contract.\nSignature: nearest_slot(slots, target)\nDocstring: Return the integer slot closest to target. Break distance ties by choosing the smaller slot. Empty slots returns None. Input may be unsorted.\nPublic examples:\nnearest_slot(*[[2, 8, 12], 7]) == 8\nnearest_slot(*[[1, 5], 3]) == 1\nReturn the complete function in one Python code block. Use only the standard library."
+      }
+    ],
+    "params": {
+      "temperature": 0.7,
+      "seed": 20261111,
+      "max_tokens": 600
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```python\ndef nearest_slot(slots, target):\n    \"\"\"\n    Return the integer slot closest to target. Break distance ties by choosing the smaller slot.\n    Empty slots returns None. Input may be unsorted.\n    \n    Args:\n        slots: A list of integers representing available slots\n        target: An integer representing the target value to find the closest slot to\n    \n    Returns:\n        The integer slot closest to target. If no slots are provided, returns None.\n    \"\"\"\n    if not slots:\n        return None\n    \n    closest = None\n    min_distance = float('inf')\n    \n    for slot in slots:\n        distance = abs(slot - target)\n        # If this slot is closer, or same distance but smaller value\n        if distance < min_distance or (distance == min_distance and slot < closest):\n            min_distance = distance\n            closest = slot\n    \n    return closest\n```"
+        }
+      }
+    ],
+    "created": 1794261038,
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 182,
+      "prompt_tokens": 133,
+      "total_tokens": 315,
+      "prompt_tokens_details": {
+        "cached_tokens": 132
+      }
+    },
+    "id": "chatcmpl-pEri6PPOr7RpMlmsFED8cwFSd4prIMuq",
+    "timings": {
+      "cache_n": 132,
+      "prompt_n": 1,
+      "prompt_ms": 88.469,
+      "prompt_per_token_ms": 88.469,
+      "prompt_per_second": 11.303394409341125,
+      "predicted_n": 182,
+      "predicted_ms": 16552.609,
+      "predicted_per_token_ms": 91.45087845303867,
+      "predicted_per_second": 10.93483208598717
+    }
+  },
+  "output": "```python\ndef nearest_slot(slots, target):\n    \"\"\"\n    Return the integer slot closest to target. Break distance ties by choosing the smaller slot.\n    Empty slots returns None. Input may be unsorted.\n    \n    Args:\n        slots: A list of integers representing available slots\n        target: An integer representing the target value to find the closest slot to\n    \n    Returns:\n        The integer slot closest to target. If no slots are provided, returns None.\n    \"\"\"\n    if not slots:\n        return None\n    \n    closest = None\n    min_distance = float('inf')\n    \n    for slot in slots:\n        distance = abs(slot - target)\n        # If this slot is closer, or same distance but smaller value\n        if distance < min_distance or (distance == min_distance and slot < closest):\n            min_distance = distance\n            closest = slot\n    \n    return closest\n```",
+  "latency_s": 16.711073765000037,
+  "successful_attempt_latency_s": 16.711071909005113,
+  "attempts": 1,
+  "cache_hit": false
+}

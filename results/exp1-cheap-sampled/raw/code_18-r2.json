@@ -1,0 +1,66 @@
+{
+  "key": "d10e887a377f44daecd254516993c24a6a05ec9d5bb27888b04427ddd34066c1",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "Implement the specified Python function. Handle all edge cases in the contract.\nSignature: flatten_paths(tree)\nDocstring: Tree is a dict with string keys and integer leaves or nested dicts. Keys contain no dots. Return a dict mapping dot-joined leaf paths to values. Empty nested dicts contribute no entries.\nPublic examples:\nflatten_paths(*[{'a': {'b': 2}, 'c': 3}]) == {'a.b': 2, 'c': 3}\nflatten_paths(*[{'x': 1}]) == {'x': 1}\nReturn the complete function in one Python code block. Use only the standard library."
+      }
+    ],
+    "params": {
+      "temperature": 0.7,
+      "seed": 20261111,
+      "max_tokens": 600,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```python\ndef flatten_paths(tree):\n    def helper(node, path):\n        if not node:\n            return\n        key = node\n        for child in node:\n            if isinstance(child, dict):\n                helper(child, path + \".\" + key)\n            else:\n                helper(child, path + \".\" + key)\n\n    result = {}\n    for key, value in tree.items():\n        helper(value, key)\n    return result\n```"
+        }
+      }
+    ],
+    "created": 1794248560,
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 89,
+      "prompt_tokens": 160,
+      "total_tokens": 249,
+      "prompt_tokens_details": {
+        "cached_tokens": 159
+      }
+    },
+    "id": "chatcmpl-6cqONuCQWty89qls8CIkyvCZjQKdU1y4",
+    "timings": {
+      "cache_n": 159,
+      "prompt_n": 1,
+      "prompt_ms": 105.743,
+      "prompt_per_token_ms": 105.743,
+      "prompt_per_second": 9.456890763454792,
+      "predicted_n": 89,
+      "predicted_ms": 5459.206,
+      "predicted_per_token_ms": 62.03643181818182,
+      "predicted_per_second": 16.119560243742406
+    }
+  },
+  "output": "```python\ndef flatten_paths(tree):\n    def helper(node, path):\n        if not node:\n            return\n        key = node\n        for child in node:\n            if isinstance(child, dict):\n                helper(child, path + \".\" + key)\n            else:\n                helper(child, path + \".\" + key)\n\n    result = {}\n    for key, value in tree.items():\n        helper(value, key)\n    return result\n```",
+  "latency_s": 5.732741175997944,
+  "successful_attempt_latency_s": 5.732738837999932,
+  "attempts": 1,
+  "cache_hit": false
+}

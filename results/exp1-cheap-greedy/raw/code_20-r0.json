@@ -1,0 +1,66 @@
+{
+  "key": "bd8e5fe378eab8241c06bb531f7249da4615066563f9529c2f5a8d681abd4e7f",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "Implement the specified Python function. Handle all edge cases in the contract.\nSignature: dependency_order(nodes, edges)\nDocstring: Nodes is a list of distinct strings. Edges [a,b] mean a must precede b; endpoints are in nodes. Return a topological ordering, always choosing the lexicographically smallest currently available node. Ignore duplicate edges. Return None on any cycle.\nPublic examples:\ndependency_order(*[['b', 'a', 'c'], [['a', 'c']]]) == ['a', 'b', 'c']\ndependency_order(*[['a', 'b'], [['a', 'b'], ['b', 'a']]]) == None\nReturn the complete function in one Python code block. Use only the standard library."
+      }
+    ],
+    "params": {
+      "temperature": 0.0,
+      "seed": 20261109,
+      "max_tokens": 600,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```python\ndef dependency_order(nodes, edges):\n    from collections import defaultdict, deque\n\n    # Build adjacency list and reverse graph\n    adj = defaultdict(list)\n    rev_adj = defaultdict(list)\n\n    for a, b in edges:\n        adj[a].append(b)\n        rev_adj[b].append(a)\n\n    # Use a queue to perform topological sort\n    queue = deque()\n    for node in nodes:\n        if node not in adj:\n            queue.append(node)\n\n    # Build a list of nodes to process\n    result = []\n\n    while queue:\n        node = queue.popleft()\n        result.append(node)\n\n        for neighbor in adj[node]:\n            adj[neighbor].remove(node)\n            if not rev_adj[neighbor]:\n                rev_adj[neighbor].append(node)\n\n            if not adj[neighbor]:\n                adj[neighbor].append(node)\n\n    # Check if there's a cycle\n    if len(result) != len(nodes):\n        return None\n\n    return result\n```"
+        }
+      }
+    ],
+    "created": 1794247736,
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 202,
+      "prompt_tokens": 179,
+      "total_tokens": 381,
+      "prompt_tokens_details": {
+        "cached_tokens": 19
+      }
+    },
+    "id": "chatcmpl-aPViIdcl5o6n5PhowXZiupA4dkV2Jfuc",
+    "timings": {
+      "cache_n": 19,
+      "prompt_n": 160,
+      "prompt_ms": 841.858,
+      "prompt_per_token_ms": 5.2616125,
+      "prompt_per_second": 190.05580513578303,
+      "predicted_n": 202,
+      "predicted_ms": 6849.46,
+      "predicted_per_token_ms": 34.07691542288557,
+      "predicted_per_second": 29.34537905177926
+    }
+  },
+  "output": "```python\ndef dependency_order(nodes, edges):\n    from collections import defaultdict, deque\n\n    # Build adjacency list and reverse graph\n    adj = defaultdict(list)\n    rev_adj = defaultdict(list)\n\n    for a, b in edges:\n        adj[a].append(b)\n        rev_adj[b].append(a)\n\n    # Use a queue to perform topological sort\n    queue = deque()\n    for node in nodes:\n        if node not in adj:\n            queue.append(node)\n\n    # Build a list of nodes to process\n    result = []\n\n    while queue:\n        node = queue.popleft()\n        result.append(node)\n\n        for neighbor in adj[node]:\n            adj[neighbor].remove(node)\n            if not rev_adj[neighbor]:\n                rev_adj[neighbor].append(node)\n\n            if not adj[neighbor]:\n                adj[neighbor].append(node)\n\n    # Check if there's a cycle\n    if len(result) != len(nodes):\n        return None\n\n    return result\n```",
+  "latency_s": 7.717937669003732,
+  "successful_attempt_latency_s": 7.717936909000855,
+  "attempts": 1,
+  "cache_hit": false
+}

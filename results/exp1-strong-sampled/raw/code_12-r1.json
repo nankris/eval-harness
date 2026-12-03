@@ -1,0 +1,63 @@
+{
+  "key": "dbe4e27926800ffde5b4a68f95565787b5eb7c0812fb64c35b3a805bd1238255",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "Implement the specified Python function. Handle all edge cases in the contract.\nSignature: nearest_slot(slots, target)\nDocstring: Return the integer slot closest to target. Break distance ties by choosing the smaller slot. Empty slots returns None. Input may be unsorted.\nPublic examples:\nnearest_slot(*[[2, 8, 12], 7]) == 8\nnearest_slot(*[[1, 5], 3]) == 1\nReturn the complete function in one Python code block. Use only the standard library."
+      }
+    ],
+    "params": {
+      "temperature": 0.7,
+      "seed": 20261110,
+      "max_tokens": 600
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```python\ndef nearest_slot(slots, target):\n    \"\"\"\n    Return the integer slot closest to target. Break distance ties by choosing the smaller slot.\n    Empty slots returns None. Input may be unsorted.\n    \n    Args:\n        slots: A list of integers representing available slots\n        target: An integer representing the target value\n    \n    Returns:\n        The integer slot closest to target, or None if slots is empty\n    \"\"\"\n    if not slots:\n        return None\n    \n    closest = None\n    min_distance = float('inf')\n    \n    for slot in slots:\n        distance = abs(slot - target)\n        # If distance is smaller, update closest\n        if distance < min_distance:\n            min_distance = distance\n            closest = slot\n        # If distance is equal, choose the smaller slot (since we iterate through sorted order, \n        # we don't need to explicitly check because the smaller slot will be processed first)\n        elif distance == min_distance and slot < closest:\n            closest = slot\n    \n    return closest\n```"
+        }
+      }
+    ],
+    "created": 1794259535,
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 213,
+      "prompt_tokens": 133,
+      "total_tokens": 346,
+      "prompt_tokens_details": {
+        "cached_tokens": 19
+      }
+    },
+    "id": "chatcmpl-Tt3s6R0A8MycIzvYZ42kJRmvWTTdZuIQ",
+    "timings": {
+      "cache_n": 19,
+      "prompt_n": 114,
+      "prompt_ms": 829.613,
+      "prompt_per_token_ms": 7.27730701754386,
+      "prompt_per_second": 137.4134686896179,
+      "predicted_n": 213,
+      "predicted_ms": 19843.305,
+      "predicted_per_token_ms": 93.60049528301887,
+      "predicted_per_second": 10.683704151097814
+    }
+  },
+  "output": "```python\ndef nearest_slot(slots, target):\n    \"\"\"\n    Return the integer slot closest to target. Break distance ties by choosing the smaller slot.\n    Empty slots returns None. Input may be unsorted.\n    \n    Args:\n        slots: A list of integers representing available slots\n        target: An integer representing the target value\n    \n    Returns:\n        The integer slot closest to target, or None if slots is empty\n    \"\"\"\n    if not slots:\n        return None\n    \n    closest = None\n    min_distance = float('inf')\n    \n    for slot in slots:\n        distance = abs(slot - target)\n        # If distance is smaller, update closest\n        if distance < min_distance:\n            min_distance = distance\n            closest = slot\n        # If distance is equal, choose the smaller slot (since we iterate through sorted order, \n        # we don't need to explicitly check because the smaller slot will be processed first)\n        elif distance == min_distance and slot < closest:\n            closest = slot\n    \n    return closest\n```",
+  "latency_s": 20.69615067599807,
+  "successful_attempt_latency_s": 20.696148365001136,
+  "attempts": 1,
+  "cache_hit": false
+}

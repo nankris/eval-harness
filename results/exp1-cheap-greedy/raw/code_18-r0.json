@@ -1,0 +1,66 @@
+{
+  "key": "4917f121866231db40b2709d3a32d94fde17756dd0d3ccdfc04ffada14820ddd",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "Implement the specified Python function. Handle all edge cases in the contract.\nSignature: flatten_paths(tree)\nDocstring: Tree is a dict with string keys and integer leaves or nested dicts. Keys contain no dots. Return a dict mapping dot-joined leaf paths to values. Empty nested dicts contribute no entries.\nPublic examples:\nflatten_paths(*[{'a': {'b': 2}, 'c': 3}]) == {'a.b': 2, 'c': 3}\nflatten_paths(*[{'x': 1}]) == {'x': 1}\nReturn the complete function in one Python code block. Use only the standard library."
+      }
+    ],
+    "params": {
+      "temperature": 0.0,
+      "seed": 20261109,
+      "max_tokens": 600,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```python\ndef flatten_paths(tree):\n    def _flatten(node):\n        result = {}\n        for key, value in node.items():\n            if isinstance(value, dict):\n                # Recursively flatten nested dictionaries\n                result[f\"{key}.{''.join([key, key]}\"] = _flatten(value)\n            else:\n                result[f\"{key}\"] = value\n        return result\n\n    return _flatten(tree)\n```"
+        }
+      }
+    ],
+    "created": 1794247708,
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 87,
+      "prompt_tokens": 160,
+      "total_tokens": 247,
+      "prompt_tokens_details": {
+        "cached_tokens": 19
+      }
+    },
+    "id": "chatcmpl-xNZlQCck5pn3wFQmiivQUkjGiHaW6Fu0",
+    "timings": {
+      "cache_n": 19,
+      "prompt_n": 141,
+      "prompt_ms": 540.228,
+      "prompt_per_token_ms": 3.8314042553191485,
+      "prompt_per_second": 261.0009107265821,
+      "predicted_n": 87,
+      "predicted_ms": 3031.212,
+      "predicted_per_token_ms": 35.2466511627907,
+      "predicted_per_second": 28.371489687953204
+    }
+  },
+  "output": "```python\ndef flatten_paths(tree):\n    def _flatten(node):\n        result = {}\n        for key, value in node.items():\n            if isinstance(value, dict):\n                # Recursively flatten nested dictionaries\n                result[f\"{key}.{''.join([key, key]}\"] = _flatten(value)\n            else:\n                result[f\"{key}\"] = value\n        return result\n\n    return _flatten(tree)\n```",
+  "latency_s": 3.587897294004506,
+  "successful_attempt_latency_s": 3.5878955840016715,
+  "attempts": 1,
+  "cache_hit": false
+}

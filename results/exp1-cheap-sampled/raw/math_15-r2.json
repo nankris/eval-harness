@@ -1,0 +1,66 @@
+{
+  "key": "a2ae067e7b4512a5183ab13b87b654f0418ee22b4d9821073941bf1690867fa0",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "An experiment independently succeeds with probability 0.8 on each attempt. What is the probability of exactly two successes in three attempts? Give a decimal between 0 and 1.\nFinish with a line: Answer: <number> (decimal, no units)."
+      }
+    ],
+    "params": {
+      "temperature": 0.7,
+      "seed": 20261111,
+      "max_tokens": 400,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "We are given that the probability of success on each attempt is $ p = 0.8 $, and we want the probability of exactly two successes in three attempts.\n\nThis is a binomial probability problem. The formula for the probability of exactly $ k $ successes in $ n $ trials is:\n\n$$\nP(k) = \\binom{n}{k} \\cdot p^k \\cdot (1-p)^{n-k}\n$$\n\nHere:\n- $ n = 3 $ (number of trials),\n- $ k = 2 $ (number of successes),\n- $ p = 0.8 $.\n\n$$\nP(2) = \\binom{3}{2} \\cdot (0.8)^2 \\cdot (0.2)^1\n$$\n\n$$\nP(2) = 3 \\cdot 0.64 \\cdot 0.2 = 0.384\n$$\n\nAnswer: 0.384 (decimal, no units)."
+        }
+      }
+    ],
+    "created": 1794248502,
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 207,
+      "prompt_tokens": 80,
+      "total_tokens": 287,
+      "prompt_tokens_details": {
+        "cached_tokens": 79
+      }
+    },
+    "id": "chatcmpl-coyULO4e8unOXOGZkPbmVzjsdLulL4rF",
+    "timings": {
+      "cache_n": 79,
+      "prompt_n": 1,
+      "prompt_ms": 42.675,
+      "prompt_per_token_ms": 42.675,
+      "prompt_per_second": 23.432923257176334,
+      "predicted_n": 207,
+      "predicted_ms": 7871.621,
+      "predicted_per_token_ms": 38.211752427184464,
+      "predicted_per_second": 26.169959148185615
+    }
+  },
+  "output": "We are given that the probability of success on each attempt is $ p = 0.8 $, and we want the probability of exactly two successes in three attempts.\n\nThis is a binomial probability problem. The formula for the probability of exactly $ k $ successes in $ n $ trials is:\n\n$$\nP(k) = \\binom{n}{k} \\cdot p^k \\cdot (1-p)^{n-k}\n$$\n\nHere:\n- $ n = 3 $ (number of trials),\n- $ k = 2 $ (number of successes),\n- $ p = 0.8 $.\n\n$$\nP(2) = \\binom{3}{2} \\cdot (0.8)^2 \\cdot (0.2)^1\n$$\n\n$$\nP(2) = 3 \\cdot 0.64 \\cdot 0.2 = 0.384\n$$\n\nAnswer: 0.384 (decimal, no units).",
+  "latency_s": 7.9633895570004825,
+  "successful_attempt_latency_s": 7.963387248004437,
+  "attempts": 1,
+  "cache_hit": false
+}

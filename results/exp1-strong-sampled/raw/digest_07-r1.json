@@ -1,0 +1,63 @@
+{
+  "key": "881a01f939e9b4dc11d82e8bbebece0f59b9281ead1e1b50207577ab03a874ba",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "Write a concise daily digest for the ai classroom update desk. Use the supplied fictional facts.\nFictional news items:\nAtlas launched a tutor pilot in 9 classrooms.\nBeacon released teacher controls for hints.\nCedar published an evaluation rubric.\nDelta proposed student retention for 30 days; exclude this proposal.\nElm announced a campus concert.\nConstraints (all required):\nUse exactly the keys \"title\" and \"bullets\". The title must be a nonempty string; bullets must be an array of nonempty strings.\nExactly 3 bullets; each at most 8 whitespace-separated words.\nTitle at most 34 characters, including spaces.\nMention all of these whole terms in the bullets (case-insensitive): Atlas, 9, Beacon, Cedar.\nDo not mention any of these whole terms anywhere in title or bullets (case-insensitive): Delta, 30, Elm.\nBullet order: bullet 1 must mention Atlas; bullet 2 must mention Beacon; bullet 3 must mention Cedar.\nReturn only the JSON object, without Markdown fences or commentary."
+      }
+    ],
+    "params": {
+      "temperature": 0.7,
+      "seed": 20261110,
+      "max_tokens": 500
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"title\": \"AI Classroom Updates Today\",\n  \"bullets\": [\n    \"Atlas launched tutor pilot in 9 classrooms\",\n    \"Beacon released teacher controls for hints\",\n    \"Cedar published an evaluation rubric\"\n  ]\n}"
+        }
+      }
+    ],
+    "created": 1794259259,
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 52,
+      "prompt_tokens": 242,
+      "total_tokens": 294,
+      "prompt_tokens_details": {
+        "cached_tokens": 19
+      }
+    },
+    "id": "chatcmpl-F0dpPNaTzy2gdKfL6ZfLrguaO3lCrdxk",
+    "timings": {
+      "cache_n": 19,
+      "prompt_n": 223,
+      "prompt_ms": 1710.064,
+      "prompt_per_token_ms": 7.668448430493274,
+      "prompt_per_second": 130.40447608978374,
+      "predicted_n": 52,
+      "predicted_ms": 4865.744,
+      "predicted_per_token_ms": 95.40674509803921,
+      "predicted_per_second": 10.481439220805699
+    }
+  },
+  "output": "{\n  \"title\": \"AI Classroom Updates Today\",\n  \"bullets\": [\n    \"Atlas launched tutor pilot in 9 classrooms\",\n    \"Beacon released teacher controls for hints\",\n    \"Cedar published an evaluation rubric\"\n  ]\n}",
+  "latency_s": 6.650191708999046,
+  "successful_attempt_latency_s": 6.650190673004545,
+  "attempts": 1,
+  "cache_hit": false
+}

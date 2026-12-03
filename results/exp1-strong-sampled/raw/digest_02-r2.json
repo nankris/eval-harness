@@ -1,0 +1,63 @@
+{
+  "key": "ba4b05820616cdbee0db5c33e6f925ec746e2e1f6b7245cbf5040bed0829d790",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "Write a concise daily digest for the open tools update desk. Use the supplied fictional facts.\nFictional news items:\nForge published its compiler under an open license.\nGrove added 8 languages to its documentation site.\nHarbor scheduled maintenance for Friday.\nIris teased an unreleased phone case.\nConstraints (all required):\nUse exactly the keys \"title\" and \"bullets\". The title must be a nonempty string; bullets must be an array of nonempty strings.\nExactly 2 bullets; each at most 10 whitespace-separated words.\nTitle at most 32 characters, including spaces.\nMention all of these whole terms in the bullets (case-insensitive): Forge, Grove, 8.\nDo not mention any of these whole terms anywhere in title or bullets (case-insensitive): Iris.\nReturn only the JSON object, without Markdown fences or commentary."
+      }
+    ],
+    "params": {
+      "temperature": 0.7,
+      "seed": 20261111,
+      "max_tokens": 500
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"title\": \"Open Tools Update\",\n  \"bullets\": [\n    \"Forge released compiler under open license, Grove added 8 new languages to docs\",\n    \"Grove documentation now includes 8 supported languages; Harbor maintenance scheduled for Friday\"\n  ]\n}"
+        }
+      }
+    ],
+    "created": 1794260443,
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 56,
+      "prompt_tokens": 200,
+      "total_tokens": 256,
+      "prompt_tokens_details": {
+        "cached_tokens": 19
+      }
+    },
+    "id": "chatcmpl-RqoK3J86zq0L3PnqKDNjaVegaQVyXjTM",
+    "timings": {
+      "cache_n": 19,
+      "prompt_n": 181,
+      "prompt_ms": 82340.575,
+      "prompt_per_token_ms": 454.9203038674033,
+      "prompt_per_second": 2.1981872242208658,
+      "predicted_n": 56,
+      "predicted_ms": 5283.043,
+      "predicted_per_token_ms": 96.05532727272727,
+      "predicted_per_second": 10.410666731275896
+    }
+  },
+  "output": "{\n  \"title\": \"Open Tools Update\",\n  \"bullets\": [\n    \"Forge released compiler under open license, Grove added 8 new languages to docs\",\n    \"Grove documentation now includes 8 supported languages; Harbor maintenance scheduled for Friday\"\n  ]\n}",
+  "latency_s": 87.64867862700339,
+  "successful_attempt_latency_s": 87.64867760000197,
+  "attempts": 1,
+  "cache_hit": false
+}

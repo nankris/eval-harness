@@ -1,0 +1,66 @@
+{
+  "key": "0a231177ef1166ca1d6b20ae94f042bff83af15166bcf912ccd1312c4a66ca2d",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "Implement the specified Python function. Handle all edge cases in the contract.\nSignature: nearest_slot(slots, target)\nDocstring: Return the integer slot closest to target. Break distance ties by choosing the smaller slot. Empty slots returns None. Input may be unsorted.\nPublic examples:\nnearest_slot(*[[2, 8, 12], 7]) == 8\nnearest_slot(*[[1, 5], 3]) == 1\nReturn the complete function in one Python code block. Use only the standard library."
+      }
+    ],
+    "params": {
+      "temperature": 0.7,
+      "seed": 20261109,
+      "max_tokens": 600,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```python\nfrom typing import List, Optional\n\ndef nearest_slot(slots: List[int], target: int) -> Optional[int]:\n    if not slots:\n        return None\n\n    # Sort the slots to find the closest value\n    slots.sort()\n    closest_index = None\n    closest_value = None\n\n    for i in range(len(slots)):\n        if abs(slots[i] - target) <= abs(closest_value - target):\n            if closest_value is None or i < closest_index:\n                closest_value = slots[i]\n                closest_index = i\n\n    return closest_value if closest_value is not None else None\n```"
+        }
+      }
+    ],
+    "created": 1794247851,
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 130,
+      "prompt_tokens": 137,
+      "total_tokens": 267,
+      "prompt_tokens_details": {
+        "cached_tokens": 136
+      }
+    },
+    "id": "chatcmpl-Pbt6E9CAuNS6yMokkzYNjOTjC97atdBL",
+    "timings": {
+      "cache_n": 136,
+      "prompt_n": 1,
+      "prompt_ms": 43.041,
+      "prompt_per_token_ms": 43.041,
+      "prompt_per_second": 23.233660927952418,
+      "predicted_n": 130,
+      "predicted_ms": 3759.657,
+      "predicted_per_token_ms": 29.144627906976744,
+      "predicted_per_second": 34.311640662964734
+    }
+  },
+  "output": "```python\nfrom typing import List, Optional\n\ndef nearest_slot(slots: List[int], target: int) -> Optional[int]:\n    if not slots:\n        return None\n\n    # Sort the slots to find the closest value\n    slots.sort()\n    closest_index = None\n    closest_value = None\n\n    for i in range(len(slots)):\n        if abs(slots[i] - target) <= abs(closest_value - target):\n            if closest_value is None or i < closest_index:\n                closest_value = slots[i]\n                closest_index = i\n\n    return closest_value if closest_value is not None else None\n```",
+  "latency_s": 3.854815894002968,
+  "successful_attempt_latency_s": 3.8548151520008105,
+  "attempts": 1,
+  "cache_hit": false
+}

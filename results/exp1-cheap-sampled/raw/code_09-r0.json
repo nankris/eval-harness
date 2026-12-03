@@ -1,0 +1,66 @@
+{
+  "key": "bf5321ab2647c984aa2f8d042c6452cc4001192f42c714cf86f791df71ab9160",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "Implement the specified Python function. Handle all edge cases in the contract.\nSignature: version_compare(left, right)\nDocstring: Versions contain nonnegative decimal components separated by dots. Compare numerically, padding missing trailing components with zeros. Return -1, 0, or 1.\nPublic examples:\nversion_compare(*['1.2', '1.10']) == -1\nversion_compare(*['2.0', '2']) == 0\nReturn the complete function in one Python code block. Use only the standard library."
+      }
+    ],
+    "params": {
+      "temperature": 0.7,
+      "seed": 20261109,
+      "max_tokens": 600,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```python\ndef version_compare(left, right):\n    \"\"\"Compare two versions, handling nonnegative decimal components.\n\n    Args:\n        left (str): A version string in the format of 'x.y.z...'.\n        right (str): A version string in the format of 'x.y.z...'.\n\n    Returns:\n        -1, 0, or 1, based on numerical comparison.\n\n    Examples:\n        version_compare('1.2', '1.10') == -1\n        version_compare('2.0', '2') == 0\n    \"\"\"\n    # Split each version into integer and decimal components\n    integer_parts = left.split('.')\n    integer_parts_right = right.split('.')\n\n    # Process each component\n    for i in range(max(len(integer_parts), len(integer_parts_right))):\n        component_left = integer_parts[i] if i < len(integer_parts) else '0'\n        component_right = integer_parts_right[i] if i < len(integer_parts_right) else '0'\n\n        # Compare each component\n        if component_left < component_right:\n            return -1\n        elif component_left > component_right:\n            return 1\n\n    # If all components are equal, then the decimal parts must be equal\n    return 0\n```"
+        }
+      }
+    ],
+    "created": 1794247825,
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 261,
+      "prompt_tokens": 137,
+      "total_tokens": 398,
+      "prompt_tokens_details": {
+        "cached_tokens": 136
+      }
+    },
+    "id": "chatcmpl-vaV8vvFQ3GgA2wFnq8g9z5KjQThf3Gv3",
+    "timings": {
+      "cache_n": 136,
+      "prompt_n": 1,
+      "prompt_ms": 35.488,
+      "prompt_per_token_ms": 35.488,
+      "prompt_per_second": 28.178539224526602,
+      "predicted_n": 261,
+      "predicted_ms": 8912.973,
+      "predicted_per_token_ms": 34.28066538461538,
+      "predicted_per_second": 29.17096237136587
+    }
+  },
+  "output": "```python\ndef version_compare(left, right):\n    \"\"\"Compare two versions, handling nonnegative decimal components.\n\n    Args:\n        left (str): A version string in the format of 'x.y.z...'.\n        right (str): A version string in the format of 'x.y.z...'.\n\n    Returns:\n        -1, 0, or 1, based on numerical comparison.\n\n    Examples:\n        version_compare('1.2', '1.10') == -1\n        version_compare('2.0', '2') == 0\n    \"\"\"\n    # Split each version into integer and decimal components\n    integer_parts = left.split('.')\n    integer_parts_right = right.split('.')\n\n    # Process each component\n    for i in range(max(len(integer_parts), len(integer_parts_right))):\n        component_left = integer_parts[i] if i < len(integer_parts) else '0'\n        component_right = integer_parts_right[i] if i < len(integer_parts_right) else '0'\n\n        # Compare each component\n        if component_left < component_right:\n            return -1\n        elif component_left > component_right:\n            return 1\n\n    # If all components are equal, then the decimal parts must be equal\n    return 0\n```",
+  "latency_s": 8.983179258000746,
+  "successful_attempt_latency_s": 8.983177834001253,
+  "attempts": 1,
+  "cache_hit": false
+}

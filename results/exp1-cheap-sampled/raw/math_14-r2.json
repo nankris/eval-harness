@@ -1,0 +1,66 @@
+{
+  "key": "d41f7da3380f7e887aa327335136bf6d869075af16cb51762a52ffd3b7d51bde",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "A 200-liter coolant mixture contains 30% concentrate. How many liters of pure concentrate must be added to make the mixture 44% concentrate? Assume volumes add.\nFinish with a line: Answer: <number> (decimal, no units)."
+      }
+    ],
+    "params": {
+      "temperature": 0.7,
+      "seed": 20261111,
+      "max_tokens": 400,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "The original mixture is 200 liters with 30% concentrate. To find how much pure concentrate must be added to make the mixture 44%, we first calculate the amount of concentrate in the original mixture:\n\n$$\n0.30 \\times 200 = 60 \\text{ liters of concentrate}\n$$\n\nLet $ x $ be the amount of pure concentrate to be added. The final mixture will have:\n\n$$\n200 + x \\text{ liters of mixture} \\quad \\text{and} \\quad 60 + x \\text{ liters of pure concentrate}\n$$\n\nThe concentration of pure concentrate in the final mixture is 44%, so:\n\n$$\n\\frac{60 + x}{200 + x} = 0.44\n$$\n\nSolving for $ x $:\n\n$$\n60 + x = 0.44(200 + x)\n$$\n$$\n60 + x = 88 + 0.44x\n$$\n$$\nx - 0.44x = 88 - 60\n$$\n$$\n0.56x = 28\n$$\n$$\nx = \\frac{28}{0.56} = 50\n$$\n\nAnswer: <50.00> (decimal, no units)."
+        }
+      }
+    ],
+    "created": 1794248489,
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 290,
+      "prompt_tokens": 82,
+      "total_tokens": 372,
+      "prompt_tokens_details": {
+        "cached_tokens": 81
+      }
+    },
+    "id": "chatcmpl-MVaXajnx1Ju3rSelzrAwUQlRYiKTKiAP",
+    "timings": {
+      "cache_n": 81,
+      "prompt_n": 1,
+      "prompt_ms": 28.478,
+      "prompt_per_token_ms": 28.478,
+      "prompt_per_second": 35.11482547931737,
+      "predicted_n": 290,
+      "predicted_ms": 9538.115,
+      "predicted_per_token_ms": 33.00385813148789,
+      "predicted_per_second": 30.29948789671754
+    }
+  },
+  "output": "The original mixture is 200 liters with 30% concentrate. To find how much pure concentrate must be added to make the mixture 44%, we first calculate the amount of concentrate in the original mixture:\n\n$$\n0.30 \\times 200 = 60 \\text{ liters of concentrate}\n$$\n\nLet $ x $ be the amount of pure concentrate to be added. The final mixture will have:\n\n$$\n200 + x \\text{ liters of mixture} \\quad \\text{and} \\quad 60 + x \\text{ liters of pure concentrate}\n$$\n\nThe concentration of pure concentrate in the final mixture is 44%, so:\n\n$$\n\\frac{60 + x}{200 + x} = 0.44\n$$\n\nSolving for $ x $:\n\n$$\n60 + x = 0.44(200 + x)\n$$\n$$\n60 + x = 88 + 0.44x\n$$\n$$\nx - 0.44x = 88 - 60\n$$\n$$\n0.56x = 28\n$$\n$$\nx = \\frac{28}{0.56} = 50\n$$\n\nAnswer: <50.00> (decimal, no units).",
+  "latency_s": 10.575873180001508,
+  "successful_attempt_latency_s": 10.575872066998272,
+  "attempts": 1,
+  "cache_hit": false
+}

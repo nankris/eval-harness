@@ -1,0 +1,63 @@
+{
+  "key": "4da08051b3f3a5ac073819aff2fcbefb5ac69a733568b01c202d2ae0633e24c3",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "A queue starts with 96 jobs. Three workers each finish 17 different jobs. How many jobs remain?\nFinish with a line: Answer: <number> (decimal, no units)."
+      }
+    ],
+    "params": {
+      "temperature": 0.7,
+      "seed": 20261111,
+      "max_tokens": 400
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "We start with 96 jobs.\n\nThree workers each finish 17 different jobs.\n\nSo, total jobs finished = 3 × 17 = 51 jobs.\n\nJobs remaining = 96 - 51 = 45.\n\nAnswer: 45"
+        }
+      }
+    ],
+    "created": 1794260340,
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 57,
+      "prompt_tokens": 64,
+      "total_tokens": 121,
+      "prompt_tokens_details": {
+        "cached_tokens": 19
+      }
+    },
+    "id": "chatcmpl-rojzoVrw1usfxDArkCVPZyz5G90FWWoH",
+    "timings": {
+      "cache_n": 19,
+      "prompt_n": 45,
+      "prompt_ms": 409.844,
+      "prompt_per_token_ms": 9.107644444444444,
+      "prompt_per_second": 109.7978743131533,
+      "predicted_n": 57,
+      "predicted_ms": 5358.399,
+      "predicted_per_token_ms": 95.68569642857143,
+      "predicted_per_second": 10.450882810331965
+    }
+  },
+  "output": "We start with 96 jobs.\n\nThree workers each finish 17 different jobs.\n\nSo, total jobs finished = 3 × 17 = 51 jobs.\n\nJobs remaining = 96 - 51 = 45.\n\nAnswer: 45",
+  "latency_s": 5.7953850160047296,
+  "successful_attempt_latency_s": 5.795383258999209,
+  "attempts": 1,
+  "cache_hit": false
+}

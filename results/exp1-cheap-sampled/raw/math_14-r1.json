@@ -1,0 +1,66 @@
+{
+  "key": "599ba5efcd1bc11ac5527ae1216c6807be8b3e575dc697d9051fba6e559290a1",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "A 200-liter coolant mixture contains 30% concentrate. How many liters of pure concentrate must be added to make the mixture 44% concentrate? Assume volumes add.\nFinish with a line: Answer: <number> (decimal, no units)."
+      }
+    ],
+    "params": {
+      "temperature": 0.7,
+      "seed": 20261110,
+      "max_tokens": 400,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Answer: 100.00 (decimal, no units)."
+        }
+      }
+    ],
+    "created": 1794248063,
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 16,
+      "prompt_tokens": 82,
+      "total_tokens": 98,
+      "prompt_tokens_details": {
+        "cached_tokens": 19
+      }
+    },
+    "id": "chatcmpl-ZlXNKZ08ozzlZByeRfUweZHI01hPcC7c",
+    "timings": {
+      "cache_n": 19,
+      "prompt_n": 63,
+      "prompt_ms": 220.55,
+      "prompt_per_token_ms": 3.500793650793651,
+      "prompt_per_second": 285.6495125821809,
+      "predicted_n": 16,
+      "predicted_ms": 392.471,
+      "predicted_per_token_ms": 26.164733333333334,
+      "predicted_per_second": 38.219384362156696
+    }
+  },
+  "output": "Answer: 100.00 (decimal, no units).",
+  "latency_s": 0.6470922940061428,
+  "successful_attempt_latency_s": 0.6470913770026527,
+  "attempts": 1,
+  "cache_hit": false
+}

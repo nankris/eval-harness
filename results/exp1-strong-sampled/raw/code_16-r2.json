@@ -1,0 +1,63 @@
+{
+  "key": "81e52048701655a3b700c110b2d6f935c630e706153dc0b3a7111c299d656184",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "Implement the specified Python function. Handle all edge cases in the contract.\nSignature: transpose_ragged(rows, fill)\nDocstring: Transpose possibly ragged rows into columns, padding missing cells with fill. Return [] if all rows are empty or there are no rows.\nPublic examples:\ntranspose_ragged(*[[[1, 2], [3]], 0]) == [[1, 3], [2, 0]]\ntranspose_ragged(*[[[1], [2], [3]], None]) == [[1, 2, 3]]\nReturn the complete function in one Python code block. Use only the standard library."
+      }
+    ],
+    "params": {
+      "temperature": 0.7,
+      "seed": 20261111,
+      "max_tokens": 600
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```python\ndef transpose_ragged(rows, fill):\n    \"\"\"\n    Transpose possibly ragged rows into columns, padding missing cells with fill.\n    \n    Args:\n        rows: A list of lists (rows) that may have different lengths (ragged).\n              Each inner list represents a row of data.\n        fill: The value to use for padding missing cells during transposition.\n    \n    Returns:\n        A list of lists (columns) where each column is formed by taking the elements\n        from corresponding positions in each row. Missing elements are filled with 'fill'.\n        Returns an empty list if all rows are empty or there are no rows.\n    \n    Examples:\n        transpose_ragged(*[[[1, 2], [3]], 0]) == [[1, 3], [2, 0]]\n        transpose_ragged(*[[[1], [2], [3]], None]) == [[1, 2, 3]]\n    \"\"\"\n    # Handle edge cases: empty rows or no rows\n    if not rows:\n        return []\n    \n    # Check if all rows are empty\n    if all(len(row) == 0 for row in rows):\n        return []\n    \n    # Find the maximum length of any row\n    max_len = max(len(row) for row in rows)\n    \n    # Transpose: for each column index, collect elements from each row\n    result = []\n    for col_idx in range(max_len):\n        column = []\n        for row in rows:\n            if col_idx < len(row):\n                column.append(row[col_idx])\n            else:\n                column.append(fill)\n        result.append(column)\n    \n    return result\n```"
+        }
+      }
+    ],
+    "created": 1794261279,
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 341,
+      "prompt_tokens": 153,
+      "total_tokens": 494,
+      "prompt_tokens_details": {
+        "cached_tokens": 152
+      }
+    },
+    "id": "chatcmpl-E5yx80pQYISa1mthVQmymBxBVTpMMOf1",
+    "timings": {
+      "cache_n": 152,
+      "prompt_n": 1,
+      "prompt_ms": 93.816,
+      "prompt_per_token_ms": 93.816,
+      "prompt_per_second": 10.659162616184872,
+      "predicted_n": 341,
+      "predicted_ms": 34204.025,
+      "predicted_per_token_ms": 100.60007352941177,
+      "predicted_per_second": 9.94035058739432
+    }
+  },
+  "output": "```python\ndef transpose_ragged(rows, fill):\n    \"\"\"\n    Transpose possibly ragged rows into columns, padding missing cells with fill.\n    \n    Args:\n        rows: A list of lists (rows) that may have different lengths (ragged).\n              Each inner list represents a row of data.\n        fill: The value to use for padding missing cells during transposition.\n    \n    Returns:\n        A list of lists (columns) where each column is formed by taking the elements\n        from corresponding positions in each row. Missing elements are filled with 'fill'.\n        Returns an empty list if all rows are empty or there are no rows.\n    \n    Examples:\n        transpose_ragged(*[[[1, 2], [3]], 0]) == [[1, 3], [2, 0]]\n        transpose_ragged(*[[[1], [2], [3]], None]) == [[1, 2, 3]]\n    \"\"\"\n    # Handle edge cases: empty rows or no rows\n    if not rows:\n        return []\n    \n    # Check if all rows are empty\n    if all(len(row) == 0 for row in rows):\n        return []\n    \n    # Find the maximum length of any row\n    max_len = max(len(row) for row in rows)\n    \n    # Transpose: for each column index, collect elements from each row\n    result = []\n    for col_idx in range(max_len):\n        column = []\n        for row in rows:\n            if col_idx < len(row):\n                column.append(row[col_idx])\n            else:\n                column.append(fill)\n        result.append(column)\n    \n    return result\n```",
+  "latency_s": 34.40407084799517,
+  "successful_attempt_latency_s": 34.40406880700175,
+  "attempts": 1,
+  "cache_hit": false
+}

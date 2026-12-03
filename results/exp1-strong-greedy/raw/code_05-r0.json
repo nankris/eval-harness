@@ -1,0 +1,63 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "c05a6398cd98119bd42c53f90f2d87f538b2f44317f43a55270d971a18b602a2",
+  "latency_s": 36.84766065899748,
+  "output": "```python\ndef signed_chunks(values):\n    \"\"\"\n    Split integers into maximal contiguous runs having the same sign: negative, zero, or positive.\n    \n    Args:\n        values: A list of integers\n        \n    Returns:\n        A list of lists, where each inner list contains contiguous integers of the same sign.\n        Empty input returns an empty list.\n        \n    Examples:\n        signed_chunks([1, 2, -1, -3, 4]) == [[1, 2], [-1, -3], [4]]\n        signed_chunks([0, 0, 2]) == [[0, 0], [2]]\n    \"\"\"\n    if not values:\n        return []\n    \n    result = []\n    current_chunk = [values[0]]\n    \n    for i in range(1, len(values)):\n        current_value = values[i]\n        last_value = values[i-1]\n        \n        # If current value has the same sign as the last value (or is zero),\n        # extend the current chunk\n        if (current_value >= 0 and last_value >= 0) or (current_value < 0 and last_value < 0):\n            current_chunk.append(current_value)\n        else:\n            # Different sign or zero transition - finish current chunk and start new one\n            result.append(current_chunk)\n            current_chunk = [current_value]\n    \n    # Don't forget the last chunk\n    if current_chunk:\n        result.append(current_chunk)\n    \n    return result\n```",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "messages": [
+      {
+        "content": "Solve the task carefully and follow the output requirements.",
+        "role": "system"
+      },
+      {
+        "content": "Implement the specified Python function. Handle all edge cases in the contract.\nSignature: signed_chunks(values)\nDocstring: Split integers into maximal contiguous runs having the same sign: negative, zero, or positive. Return a list of lists; empty input returns [].\nPublic examples:\nsigned_chunks(*[[1, 2, -1, -3, 4]]) == [[1, 2], [-1, -3], [4]]\nsigned_chunks(*[[0, 0, 2]]) == [[0, 0], [2]]\nReturn the complete function in one Python code block. Use only the standard library.",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "params": {
+      "max_tokens": 600,
+      "seed": 20261109,
+      "temperature": 0.0
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "```python\ndef signed_chunks(values):\n    \"\"\"\n    Split integers into maximal contiguous runs having the same sign: negative, zero, or positive.\n    \n    Args:\n        values: A list of integers\n        \n    Returns:\n        A list of lists, where each inner list contains contiguous integers of the same sign.\n        Empty input returns an empty list.\n        \n    Examples:\n        signed_chunks([1, 2, -1, -3, 4]) == [[1, 2], [-1, -3], [4]]\n        signed_chunks([0, 0, 2]) == [[0, 0], [2]]\n    \"\"\"\n    if not values:\n        return []\n    \n    result = []\n    current_chunk = [values[0]]\n    \n    for i in range(1, len(values)):\n        current_value = values[i]\n        last_value = values[i-1]\n        \n        # If current value has the same sign as the last value (or is zero),\n        # extend the current chunk\n        if (current_value >= 0 and last_value >= 0) or (current_value < 0 and last_value < 0):\n            current_chunk.append(current_value)\n        else:\n            # Different sign or zero transition - finish current chunk and start new one\n            result.append(current_chunk)\n            current_chunk = [current_value]\n    \n    # Don't forget the last chunk\n    if current_chunk:\n        result.append(current_chunk)\n    \n    return result\n```",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794247736,
+    "id": "chatcmpl-fjMBMUhVRa5vA9syeD408yYI9Lp6SuwW",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 19,
+      "predicted_ms": 35731.759,
+      "predicted_n": 305,
+      "predicted_per_second": 8.507837523475965,
+      "predicted_per_token_ms": 117.53868092105263,
+      "prompt_ms": 1095.094,
+      "prompt_n": 132,
+      "prompt_per_second": 120.53759768567811,
+      "prompt_per_token_ms": 8.296166666666666
+    },
+    "usage": {
+      "completion_tokens": 305,
+      "prompt_tokens": 151,
+      "prompt_tokens_details": {
+        "cached_tokens": 19
+      },
+      "total_tokens": 456
+    }
+  },
+  "successful_attempt_latency_s": 36.84765979700023
+}

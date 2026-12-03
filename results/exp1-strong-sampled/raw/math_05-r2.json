@@ -1,0 +1,63 @@
+{
+  "key": "61039925e32cb075410a9916fbce51fb9e7403da838402f350c0b7dca75908a2",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "Four recorded latencies are 12, 18, 21, and 29 milliseconds. What is their arithmetic mean?\nFinish with a line: Answer: <number> (decimal, no units)."
+      }
+    ],
+    "params": {
+      "temperature": 0.7,
+      "seed": 20261111,
+      "max_tokens": 400
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "To find the arithmetic mean of the four recorded latencies (12, 18, 21, and 29 milliseconds), add them together and divide by 4.\n\nStep 1: Add the values  \n12 + 18 + 21 + 29 = 80\n\nStep 2: Divide by 4  \n80 ÷ 4 = 20\n\nAnswer: 20"
+        }
+      }
+    ],
+    "created": 1794260624,
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 91,
+      "prompt_tokens": 69,
+      "total_tokens": 160,
+      "prompt_tokens_details": {
+        "cached_tokens": 19
+      }
+    },
+    "id": "chatcmpl-Fr1xf1uD2PLHPt2veznKZ1mn7EuFnpLv",
+    "timings": {
+      "cache_n": 19,
+      "prompt_n": 50,
+      "prompt_ms": 395.31,
+      "prompt_per_token_ms": 7.9062,
+      "prompt_per_second": 126.4830133313096,
+      "predicted_n": 91,
+      "predicted_ms": 7983.761,
+      "predicted_per_token_ms": 88.70845555555556,
+      "predicted_per_second": 11.272882542450857
+    }
+  },
+  "output": "To find the arithmetic mean of the four recorded latencies (12, 18, 21, and 29 milliseconds), add them together and divide by 4.\n\nStep 1: Add the values  \n12 + 18 + 21 + 29 = 80\n\nStep 2: Divide by 4  \n80 ÷ 4 = 20\n\nAnswer: 20",
+  "latency_s": 8.444339514993771,
+  "successful_attempt_latency_s": 8.444338264998805,
+  "attempts": 1,
+  "cache_hit": false
+}

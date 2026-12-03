@@ -1,0 +1,63 @@
+{
+  "key": "05a82aaeda81b9d9c377676a361df8478f55b7f5a1c00d6f75ab3bc1ea7703b0",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "A sensor clock gains 3 seconds per real hour. It is synchronized at noon Monday. What is its total gain in seconds at 06:00 Wednesday real time?\nFinish with a line: Answer: <number> (decimal, no units)."
+      }
+    ],
+    "params": {
+      "temperature": 0.7,
+      "seed": 20261111,
+      "max_tokens": 400
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "length",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "We are given:\n\n- A sensor clock **gains 3 seconds per real hour**.\n- It is synchronized at **noon on Monday**.\n- We want to know its **total gain** at **06:00 Wednesday real time**.\n\n---\n\n### Step 1: Calculate the total real time elapsed\n\nFrom **noon Monday to 06:00 Wednesday**:\n\n- Monday noon to Tuesday noon = 24 hours\n- Tuesday noon to Wednesday noon = 24 hours\n- Wednesday noon to Wednesday 06:00 = 18 hours (since 06:00 is 18 hours before noon)\n\nWait — actually, **06:00 Wednesday** is **before noon**, so we go from:\n\n- Monday 12:00 → Wednesday 06:00\n\nSo:\n\n- Monday 12:00 to Tuesday 12:00 = 24 hours  \n- Tuesday 12:00 to Wednesday 12:00 = 24 hours  \n- Wednesday 12:00 to Wednesday 06:00 = **-6 hours** → not valid\n\nWait — we want from Monday 12:00 to **Wednesday 06:00**, which is:\n\n- Monday 12:00 → Tuesday 12:00 = 24 hours  \n- Tuesday 12:00 → Wednesday 06:00 = 18 hours (since 06:00 is 18 hours before 12:00)\n\nSo total time = 24 + 18 = **42 hours**\n\n---\n\n### Step 2: Compute total gain\n\nThe clock gains **3 seconds per real hour**.\n\nSo in **42 real hours**, total gain =  \n42 × 3 = **126 seconds**\n\n---\n\nAnswer:"
+        }
+      }
+    ],
+    "created": 1794261802,
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 400,
+      "prompt_tokens": 76,
+      "total_tokens": 476,
+      "prompt_tokens_details": {
+        "cached_tokens": 19
+      }
+    },
+    "id": "chatcmpl-dr7nOPpFIE7Ur0KkVKbojNtE46wciZDS",
+    "timings": {
+      "cache_n": 19,
+      "prompt_n": 57,
+      "prompt_ms": 557.307,
+      "prompt_per_token_ms": 9.777315789473684,
+      "prompt_per_second": 102.27755976508459,
+      "predicted_n": 400,
+      "predicted_ms": 45795.345,
+      "predicted_per_token_ms": 114.7753007518797,
+      "predicted_per_second": 8.712675928088323
+    }
+  },
+  "output": "We are given:\n\n- A sensor clock **gains 3 seconds per real hour**.\n- It is synchronized at **noon on Monday**.\n- We want to know its **total gain** at **06:00 Wednesday real time**.\n\n---\n\n### Step 1: Calculate the total real time elapsed\n\nFrom **noon Monday to 06:00 Wednesday**:\n\n- Monday noon to Tuesday noon = 24 hours\n- Tuesday noon to Wednesday noon = 24 hours\n- Wednesday noon to Wednesday 06:00 = 18 hours (since 06:00 is 18 hours before noon)\n\nWait — actually, **06:00 Wednesday** is **before noon**, so we go from:\n\n- Monday 12:00 → Wednesday 06:00\n\nSo:\n\n- Monday 12:00 to Tuesday 12:00 = 24 hours  \n- Tuesday 12:00 to Wednesday 12:00 = 24 hours  \n- Wednesday 12:00 to Wednesday 06:00 = **-6 hours** → not valid\n\nWait — we want from Monday 12:00 to **Wednesday 06:00**, which is:\n\n- Monday 12:00 → Tuesday 12:00 = 24 hours  \n- Tuesday 12:00 → Wednesday 06:00 = 18 hours (since 06:00 is 18 hours before 12:00)\n\nSo total time = 24 + 18 = **42 hours**\n\n---\n\n### Step 2: Compute total gain\n\nThe clock gains **3 seconds per real hour**.\n\nSo in **42 real hours**, total gain =  \n42 × 3 = **126 seconds**\n\n---\n\nAnswer:",
+  "latency_s": 46.44442502900347,
+  "successful_attempt_latency_s": 46.44442295400222,
+  "attempts": 1,
+  "cache_hit": false
+}

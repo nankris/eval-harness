@@ -1,0 +1,63 @@
+{
+  "key": "a13a0e8f1db9a4a949364ad7c0b833d5bbf2c2a13bbcb0787f498b7dfda9ef29",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "A server batch has 48 machines. One quarter are offline. Of those still online, one third are reserved. Each unreserved online machine runs 7 jobs per hour. How many jobs can they run in 5 hours?\nFinish with a line: Answer: <number> (decimal, no units)."
+      }
+    ],
+    "params": {
+      "temperature": 0.7,
+      "seed": 20261110,
+      "max_tokens": 400
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "We are given:\n\n- Total machines: 48  \n- One quarter are offline → so three quarters are online  \n- Of the online machines, one third are reserved → so two thirds are **unreserved and online**  \n- Each unreserved online machine runs 7 jobs per hour  \n- We need to find the total number of jobs these machines can run in 5 hours\n\n---\n\n**Step 1: Find how many machines are offline**\n\nOne quarter of 48:\n\n$$\n\\frac{1}{4} \\times 48 = 12 \\text{ machines offline}\n$$\n\nSo, online machines:\n\n$$\n48 - 12 = 36 \\text{ online machines}\n$$\n\n---\n\n**Step 2: How many of these are reserved?**\n\nOne third of the online machines are reserved:\n\n$$\n\\frac{1}{3} \\times 36 = 12 \\text{ reserved}\n$$\n\nSo, unreserved online machines:\n\n$$\n36 - 12 = 24 \\text{ unreserved}\n$$\n\n---\n\n**Step 3: Jobs per hour per unreserved machine = 7**\n\nSo, total jobs per hour from unreserved machines:\n\n$$\n24 \\times 7 = 168 \\text{ jobs per hour}\n$$\n\nOver 5 hours:\n\n$$\n168 \\times 5 = 840 \\text{ jobs}\n$$\n\n---\n\nAnswer: 840"
+        }
+      }
+    ],
+    "created": 1794259572,
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 308,
+      "prompt_tokens": 87,
+      "total_tokens": 395,
+      "prompt_tokens_details": {
+        "cached_tokens": 19
+      }
+    },
+    "id": "chatcmpl-5g9XVnr0dkw8TnOC7tOb2uqRjWX6GGEX",
+    "timings": {
+      "cache_n": 19,
+      "prompt_n": 68,
+      "prompt_ms": 578.247,
+      "prompt_per_token_ms": 8.503632352941176,
+      "prompt_per_second": 117.59680551736542,
+      "predicted_n": 308,
+      "predicted_ms": 27299.595,
+      "predicted_per_token_ms": 88.92376221498371,
+      "predicted_per_second": 11.245588075574014
+    }
+  },
+  "output": "We are given:\n\n- Total machines: 48  \n- One quarter are offline → so three quarters are online  \n- Of the online machines, one third are reserved → so two thirds are **unreserved and online**  \n- Each unreserved online machine runs 7 jobs per hour  \n- We need to find the total number of jobs these machines can run in 5 hours\n\n---\n\n**Step 1: Find how many machines are offline**\n\nOne quarter of 48:\n\n$$\n\\frac{1}{4} \\times 48 = 12 \\text{ machines offline}\n$$\n\nSo, online machines:\n\n$$\n48 - 12 = 36 \\text{ online machines}\n$$\n\n---\n\n**Step 2: How many of these are reserved?**\n\nOne third of the online machines are reserved:\n\n$$\n\\frac{1}{3} \\times 36 = 12 \\text{ reserved}\n$$\n\nSo, unreserved online machines:\n\n$$\n36 - 12 = 24 \\text{ unreserved}\n$$\n\n---\n\n**Step 3: Jobs per hour per unreserved machine = 7**\n\nSo, total jobs per hour from unreserved machines:\n\n$$\n24 \\times 7 = 168 \\text{ jobs per hour}\n$$\n\nOver 5 hours:\n\n$$\n168 \\times 5 = 840 \\text{ jobs}\n$$\n\n---\n\nAnswer: 840",
+  "latency_s": 27.90700738200394,
+  "successful_attempt_latency_s": 27.9070060679951,
+  "attempts": 1,
+  "cache_hit": false
+}

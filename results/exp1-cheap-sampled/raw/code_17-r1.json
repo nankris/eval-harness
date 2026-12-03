@@ -1,0 +1,66 @@
+{
+  "key": "546e79cbb1e03e9742daa43eb241ea9318a39ab36789d7ffb0f1c139975b4e40",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "Implement the specified Python function. Handle all edge cases in the contract.\nSignature: cooldown_accept(times, gap)\nDocstring: Times is a nondecreasing list of integer timestamps; gap is nonnegative. Accept the first time and then each time at least gap after the last ACCEPTED time. Return accepted timestamps. With gap 0 accept duplicates.\nPublic examples:\ncooldown_accept(*[[1, 2, 4, 7], 3]) == [1, 4, 7]\ncooldown_accept(*[[0, 5, 6, 10], 5]) == [0, 5, 10]\nReturn the complete function in one Python code block. Use only the standard library."
+      }
+    ],
+    "params": {
+      "temperature": 0.7,
+      "seed": 20261110,
+      "max_tokens": 600,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```python\ndef cooldown_accept(times, gap):\n    accepted = []\n    i = 0\n    while i < len(times):\n        # Accept the first time\n        accepted.append(times[i])\n        i += 1\n        # If gap is 0, we just accept the first time\n        if gap == 0:\n            continue\n        # Check if the next time is within gap\n        while i < len(times) and times[i] - times[i-1] >= gap:\n            i += 1\n        # Add the last accepted time to the result\n        accepted.append(times[i-1])\n    return accepted\n```"
+        }
+      }
+    ],
+    "created": 1794248101,
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 133,
+      "prompt_tokens": 175,
+      "total_tokens": 308,
+      "prompt_tokens_details": {
+        "cached_tokens": 174
+      }
+    },
+    "id": "chatcmpl-MJMipE2PFAY9n5KrrTLt5BvaEfFILrSv",
+    "timings": {
+      "cache_n": 174,
+      "prompt_n": 1,
+      "prompt_ms": 31.478,
+      "prompt_per_token_ms": 31.478,
+      "prompt_per_second": 31.76821907363873,
+      "predicted_n": 133,
+      "predicted_ms": 4439.482,
+      "predicted_per_token_ms": 33.63243939393939,
+      "predicted_per_second": 29.733198602900067
+    }
+  },
+  "output": "```python\ndef cooldown_accept(times, gap):\n    accepted = []\n    i = 0\n    while i < len(times):\n        # Accept the first time\n        accepted.append(times[i])\n        i += 1\n        # If gap is 0, we just accept the first time\n        if gap == 0:\n            continue\n        # Check if the next time is within gap\n        while i < len(times) and times[i] - times[i-1] >= gap:\n            i += 1\n        # Add the last accepted time to the result\n        accepted.append(times[i-1])\n    return accepted\n```",
+  "latency_s": 4.493963354994776,
+  "successful_attempt_latency_s": 4.493962330998329,
+  "attempts": 1,
+  "cache_hit": false
+}

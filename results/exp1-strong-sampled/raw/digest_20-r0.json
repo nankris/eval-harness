@@ -1,0 +1,63 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "3f37d0aa6d8335ffa2db055ceda3837929b5bb542f5ae476cc67aebcd993044c",
+  "latency_s": 10.663661724000121,
+  "output": "{\n  \"title\": \"Brief: Daily multimodal update\",\n  \"bullets\": [\n    \"Palm evaluated 64 paired clips\",\n    \"Rowan published modality ablations\",\n    \"Sycamore found 9 mislabeled clips\",\n    \"Tupelo corrected dataset manifest\"\n  ]\n}",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "messages": [
+      {
+        "content": "Solve the task carefully and follow the output requirements.",
+        "role": "system"
+      },
+      {
+        "content": "Write a concise daily digest for the multimodal research desk. Use the supplied fictional facts.\nFictional news items:\nPalm evaluated 64 paired image and audio clips.\nRowan published modality ablations.\nSycamore found 9 mislabeled clips.\nTupelo corrected the dataset manifest.\nWenge withdrew its leaderboard entry.\nYulan announced a holiday schedule.\nZelkova promoted a souvenir sale.\nAspen released an unrelated travel app.\nConstraints (all required):\nUse exactly the keys \"title\" and \"bullets\". The title must be a nonempty string; bullets must be an array of nonempty strings.\nExactly 4 bullets; each at most 6 whitespace-separated words.\nTitle at most 28 characters, including spaces.\nMention all of these whole terms in the bullets (case-insensitive): Palm, 64, Rowan, Sycamore, 9, Tupelo.\nDo not mention any of these whole terms anywhere in title or bullets (case-insensitive): Wenge, Yulan, Zelkova, Aspen.\nBullet order: bullet 1 must mention Palm; bullet 2 must mention Rowan; bullet 3 must mention Sycamore; bullet 4 must mention Tupelo.\nTitle must start with the exact case-sensitive prefix \"Brief:\".\nReturn only the JSON object, without Markdown fences or commentary.",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "params": {
+      "max_tokens": 500,
+      "seed": 20261109,
+      "temperature": 0.7
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "{\n  \"title\": \"Brief: Daily multimodal update\",\n  \"bullets\": [\n    \"Palm evaluated 64 paired clips\",\n    \"Rowan published modality ablations\",\n    \"Sycamore found 9 mislabeled clips\",\n    \"Tupelo corrected dataset manifest\"\n  ]\n}",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794258428,
+    "id": "chatcmpl-pYG2Xk80RLI6AZxxi8TOAovvzd8TXtrb",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 19,
+      "predicted_ms": 7843.194,
+      "predicted_n": 67,
+      "predicted_per_second": 8.414939117915482,
+      "predicted_per_token_ms": 118.83627272727273,
+      "prompt_ms": 2644.769,
+      "prompt_n": 288,
+      "prompt_per_second": 108.89419832129006,
+      "prompt_per_token_ms": 9.183225694444443
+    },
+    "usage": {
+      "completion_tokens": 67,
+      "prompt_tokens": 307,
+      "prompt_tokens_details": {
+        "cached_tokens": 19
+      },
+      "total_tokens": 374
+    }
+  },
+  "successful_attempt_latency_s": 10.663660610000079
+}

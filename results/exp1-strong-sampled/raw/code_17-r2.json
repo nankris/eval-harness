@@ -1,0 +1,63 @@
+{
+  "key": "3ae1429e4153723a053f6479fc5eb48eed70f35219c42ac9c20b5bf97b04fff6",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "Implement the specified Python function. Handle all edge cases in the contract.\nSignature: cooldown_accept(times, gap)\nDocstring: Times is a nondecreasing list of integer timestamps; gap is nonnegative. Accept the first time and then each time at least gap after the last ACCEPTED time. Return accepted timestamps. With gap 0 accept duplicates.\nPublic examples:\ncooldown_accept(*[[1, 2, 4, 7], 3]) == [1, 4, 7]\ncooldown_accept(*[[0, 5, 6, 10], 5]) == [0, 5, 10]\nReturn the complete function in one Python code block. Use only the standard library."
+      }
+    ],
+    "params": {
+      "temperature": 0.7,
+      "seed": 20261111,
+      "max_tokens": 600
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```python\ndef cooldown_accept(times, gap):\n    \"\"\"\n    Accept timestamps with a cooldown gap.\n    \n    Args:\n        times: A non-decreasing list of integer timestamps.\n        gap: Non-negative integer representing the minimum gap between accepted timestamps.\n    \n    Returns:\n        A list of accepted timestamps, where each accepted timestamp is at least 'gap' \n        after the previous accepted timestamp. If gap is 0, duplicates are accepted.\n    \n    Examples:\n        cooldown_accept([1, 2, 4, 7], 3) == [1, 4, 7]\n        cooldown_accept([0, 5, 6, 10], 5) == [0, 5, 10]\n    \"\"\"\n    if not times:\n        return []\n    \n    accepted = []\n    last_accepted = None\n    \n    for timestamp in times:\n        if last_accepted is None:\n            accepted.append(timestamp)\n            last_accepted = timestamp\n        elif timestamp - last_accepted >= gap:\n            accepted.append(timestamp)\n            last_accepted = timestamp\n    \n    return accepted\n```"
+        }
+      }
+    ],
+    "created": 1794261747,
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 222,
+      "prompt_tokens": 171,
+      "total_tokens": 393,
+      "prompt_tokens_details": {
+        "cached_tokens": 170
+      }
+    },
+    "id": "chatcmpl-HTtmfC9Lntx76RxLtJ8rI1f8akjXrEFU",
+    "timings": {
+      "cache_n": 170,
+      "prompt_n": 1,
+      "prompt_ms": 87.462,
+      "prompt_per_token_ms": 87.462,
+      "prompt_per_second": 11.433536850289268,
+      "predicted_n": 222,
+      "predicted_ms": 38505.048,
+      "predicted_per_token_ms": 174.23098642533938,
+      "predicted_per_second": 5.73950719396584
+    }
+  },
+  "output": "```python\ndef cooldown_accept(times, gap):\n    \"\"\"\n    Accept timestamps with a cooldown gap.\n    \n    Args:\n        times: A non-decreasing list of integer timestamps.\n        gap: Non-negative integer representing the minimum gap between accepted timestamps.\n    \n    Returns:\n        A list of accepted timestamps, where each accepted timestamp is at least 'gap' \n        after the previous accepted timestamp. If gap is 0, duplicates are accepted.\n    \n    Examples:\n        cooldown_accept([1, 2, 4, 7], 3) == [1, 4, 7]\n        cooldown_accept([0, 5, 6, 10], 5) == [0, 5, 10]\n    \"\"\"\n    if not times:\n        return []\n    \n    accepted = []\n    last_accepted = None\n    \n    for timestamp in times:\n        if last_accepted is None:\n            accepted.append(timestamp)\n            last_accepted = timestamp\n        elif timestamp - last_accepted >= gap:\n            accepted.append(timestamp)\n            last_accepted = timestamp\n    \n    return accepted\n```",
+  "latency_s": 38.723569665999094,
+  "successful_attempt_latency_s": 38.72356835800019,
+  "attempts": 1,
+  "cache_hit": false
+}

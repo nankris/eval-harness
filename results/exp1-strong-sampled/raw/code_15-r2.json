@@ -1,0 +1,63 @@
+{
+  "key": "3e0d11426892066fae84ec8806025f5ccea73f0e5a4b2f2202e73492e60e8d27",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "Implement the specified Python function. Handle all edge cases in the contract.\nSignature: stable_top(values, k)\nDocstring: Return at most k distinct integers ranked by descending frequency, breaking frequency ties by first appearance in values. If k <= 0 return [].\nPublic examples:\nstable_top(*[[3, 1, 3, 2, 1, 3], 2]) == [3, 1]\nstable_top(*[[9, 8, 7], 2]) == [9, 8]\nReturn the complete function in one Python code block. Use only the standard library."
+      }
+    ],
+    "params": {
+      "temperature": 0.7,
+      "seed": 20261111,
+      "max_tokens": 600
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```python\ndef stable_top(values, k):\n    \"\"\"\n    Return at most k distinct integers ranked by descending frequency, breaking frequency ties by first appearance in values.\n    If k <= 0 return [].\n    \n    Args:\n        values: List of integers\n        k: Maximum number of distinct integers to return\n    \n    Returns:\n        List of integers ranked by descending frequency, with ties broken by first appearance\n    \"\"\"\n    if k <= 0:\n        return []\n    \n    if not values:\n        return []\n    \n    # Count frequencies and track first appearance\n    freq_count = {}\n    first_appearance = {}\n    \n    for i, val in enumerate(values):\n        if val not in freq_count:\n            freq_count[val] = 0\n            first_appearance[val] = i\n        freq_count[val] += 1\n    \n    # Sort by descending frequency, then by first appearance (ascending)\n    sorted_values = sorted(freq_count.keys(), \n                           key=lambda x: (-freq_count[x], first_appearance[x]))\n    \n    # Return at most k values\n    return sorted_values[:k]\n```"
+        }
+      }
+    ],
+    "created": 1794261218,
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 227,
+      "prompt_tokens": 149,
+      "total_tokens": 376,
+      "prompt_tokens_details": {
+        "cached_tokens": 148
+      }
+    },
+    "id": "chatcmpl-kyyMhYdiwGampG5T9S1t3KmznwOftty3",
+    "timings": {
+      "cache_n": 148,
+      "prompt_n": 1,
+      "prompt_ms": 107.045,
+      "prompt_per_token_ms": 107.045,
+      "prompt_per_second": 9.34186557055444,
+      "predicted_n": 227,
+      "predicted_ms": 21849.095,
+      "predicted_per_token_ms": 96.67741150442478,
+      "predicted_per_second": 10.343677850272517
+    }
+  },
+  "output": "```python\ndef stable_top(values, k):\n    \"\"\"\n    Return at most k distinct integers ranked by descending frequency, breaking frequency ties by first appearance in values.\n    If k <= 0 return [].\n    \n    Args:\n        values: List of integers\n        k: Maximum number of distinct integers to return\n    \n    Returns:\n        List of integers ranked by descending frequency, with ties broken by first appearance\n    \"\"\"\n    if k <= 0:\n        return []\n    \n    if not values:\n        return []\n    \n    # Count frequencies and track first appearance\n    freq_count = {}\n    first_appearance = {}\n    \n    for i, val in enumerate(values):\n        if val not in freq_count:\n            freq_count[val] = 0\n            first_appearance[val] = i\n        freq_count[val] += 1\n    \n    # Sort by descending frequency, then by first appearance (ascending)\n    sorted_values = sorted(freq_count.keys(), \n                           key=lambda x: (-freq_count[x], first_appearance[x]))\n    \n    # Return at most k values\n    return sorted_values[:k]\n```",
+  "latency_s": 22.10825948799902,
+  "successful_attempt_latency_s": 22.108257147003314,
+  "attempts": 1,
+  "cache_hit": false
+}

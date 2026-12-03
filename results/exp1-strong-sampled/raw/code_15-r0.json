@@ -1,0 +1,63 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "f3ccc1f5d21d70a0331ba91229ff71efd7b478e92abab85521ecd6685aaab2c1",
+  "latency_s": 24.852688446000684,
+  "output": "```python\ndef stable_top(values, k):\n    \"\"\"\n    Return at most k distinct integers ranked by descending frequency, breaking frequency ties by first appearance in values.\n    If k <= 0 return [].\n    \n    Args:\n        values: List of integers\n        k: Maximum number of elements to return\n        \n    Returns:\n        List of at most k distinct integers ranked by descending frequency, with ties broken by first appearance\n    \"\"\"\n    if k <= 0:\n        return []\n    \n    if not values:\n        return []\n    \n    # Count frequency and track first appearance\n    freq_count = {}\n    first_appearance = {}\n    \n    for i, val in enumerate(values):\n        if val not in freq_count:\n            freq_count[val] = 0\n            first_appearance[val] = i\n        freq_count[val] += 1\n    \n    # Sort by: descending frequency, then by first appearance (ascending)\n    sorted_values = sorted(freq_count.keys(), \n                           key=lambda x: (-freq_count[x], first_appearance[x]))\n    \n    # Return at most k elements\n    return sorted_values[:k]\n```",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "messages": [
+      {
+        "content": "Solve the task carefully and follow the output requirements.",
+        "role": "system"
+      },
+      {
+        "content": "Implement the specified Python function. Handle all edge cases in the contract.\nSignature: stable_top(values, k)\nDocstring: Return at most k distinct integers ranked by descending frequency, breaking frequency ties by first appearance in values. If k <= 0 return [].\nPublic examples:\nstable_top(*[[3, 1, 3, 2, 1, 3], 2]) == [3, 1]\nstable_top(*[[9, 8, 7], 2]) == [9, 8]\nReturn the complete function in one Python code block. Use only the standard library.",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "params": {
+      "max_tokens": 600,
+      "seed": 20261109,
+      "temperature": 0.7
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "```python\ndef stable_top(values, k):\n    \"\"\"\n    Return at most k distinct integers ranked by descending frequency, breaking frequency ties by first appearance in values.\n    If k <= 0 return [].\n    \n    Args:\n        values: List of integers\n        k: Maximum number of elements to return\n        \n    Returns:\n        List of at most k distinct integers ranked by descending frequency, with ties broken by first appearance\n    \"\"\"\n    if k <= 0:\n        return []\n    \n    if not values:\n        return []\n    \n    # Count frequency and track first appearance\n    freq_count = {}\n    first_appearance = {}\n    \n    for i, val in enumerate(values):\n        if val not in freq_count:\n            freq_count[val] = 0\n            first_appearance[val] = i\n        freq_count[val] += 1\n    \n    # Sort by: descending frequency, then by first appearance (ascending)\n    sorted_values = sorted(freq_count.keys(), \n                           key=lambda x: (-freq_count[x], first_appearance[x]))\n    \n    # Return at most k elements\n    return sorted_values[:k]\n```",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794257781,
+    "id": "chatcmpl-uudJpM6RQvklsB9OkGWQ6ONaGZFyRWhF",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 19,
+      "predicted_ms": 23560.216,
+      "predicted_n": 231,
+      "predicted_per_second": 9.762219497478291,
+      "predicted_per_token_ms": 102.43572173913044,
+      "prompt_ms": 1234.583,
+      "prompt_n": 130,
+      "prompt_per_second": 105.29871219674982,
+      "prompt_per_token_ms": 9.496792307692308
+    },
+    "usage": {
+      "completion_tokens": 231,
+      "prompt_tokens": 149,
+      "prompt_tokens_details": {
+        "cached_tokens": 19
+      },
+      "total_tokens": 380
+    }
+  },
+  "successful_attempt_latency_s": 24.852686894002545
+}

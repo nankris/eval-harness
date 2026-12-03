@@ -1,0 +1,63 @@
+{
+  "key": "a409845ccf625f29c92abdc57ab17a4119fa1dc044d6b05493361de7ea1ad69f",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "A subscription costs 240 credits before a 15% discount. What is the discounted cost?\nFinish with a line: Answer: <number> (decimal, no units)."
+      }
+    ],
+    "params": {
+      "temperature": 0.7,
+      "seed": 20261111,
+      "max_tokens": 400
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Original cost = 240 credits  \nDiscount = 15%  \n\nFirst, calculate the discount amount:  \n15% of 240 = 0.15 × 240 = 36  \n\nNow subtract the discount from the original cost:  \n240 - 36 = 204  \n\nAnswer: 204"
+        }
+      }
+    ],
+    "created": 1794260451,
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 78,
+      "prompt_tokens": 62,
+      "total_tokens": 140,
+      "prompt_tokens_details": {
+        "cached_tokens": 19
+      }
+    },
+    "id": "chatcmpl-7maPUOAMwRVLbAUEJL9ID9Slif6a08En",
+    "timings": {
+      "cache_n": 19,
+      "prompt_n": 43,
+      "prompt_ms": 454.027,
+      "prompt_per_token_ms": 10.558767441860464,
+      "prompt_per_second": 94.70802397214263,
+      "predicted_n": 78,
+      "predicted_ms": 7201.774,
+      "predicted_per_token_ms": 93.52953246753248,
+      "predicted_per_second": 10.691810101233392
+    }
+  },
+  "output": "Original cost = 240 credits  \nDiscount = 15%  \n\nFirst, calculate the discount amount:  \n15% of 240 = 0.15 × 240 = 36  \n\nNow subtract the discount from the original cost:  \n240 - 36 = 204  \n\nAnswer: 204",
+  "latency_s": 7.684938499995042,
+  "successful_attempt_latency_s": 7.684936417004792,
+  "attempts": 1,
+  "cache_hit": false
+}

@@ -1,0 +1,66 @@
+{
+  "key": "f5aeee79f928cecb222047da74b5189dcf4bbad4a091e1b60d0ad11f4f1cbcdc",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "Implement the specified Python function. Handle all edge cases in the contract.\nSignature: transpose_ragged(rows, fill)\nDocstring: Transpose possibly ragged rows into columns, padding missing cells with fill. Return [] if all rows are empty or there are no rows.\nPublic examples:\ntranspose_ragged(*[[[1, 2], [3]], 0]) == [[1, 3], [2, 0]]\ntranspose_ragged(*[[[1], [2], [3]], None]) == [[1, 2, 3]]\nReturn the complete function in one Python code block. Use only the standard library."
+      }
+    ],
+    "params": {
+      "temperature": 0.7,
+      "seed": 20261111,
+      "max_tokens": 600,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```python\ndef transpose_ragged(rows, fill=None):\n    \"\"\"\n    Transpose possibly ragged rows into columns, padding missing cells with fill.\n    Return [] if all rows are empty or there are no rows.\n\n    Args:\n        rows: list of lists (possibly ragged)\n        fill: value to pad missing cells with (default: None)\n\n    Returns:\n        new_rows: transposed matrix, with rows in columns, and cells filled with fill\n        or an empty list if all rows are empty or no rows exist.\n    \"\"\"\n    if not rows:\n        return []\n\n    result = []\n    for row in rows:\n        if row:\n            # Create a new row from the current row\n            new_row = [cell for cell in row]\n            # If fill is provided, replace any missing cells with fill\n            if fill is not None:\n                new_row = [fill if cell is None else cell for cell in new_row]\n            result.append(new_row)\n\n    return result\n```"
+        }
+      }
+    ],
+    "created": 1794248548,
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 206,
+      "prompt_tokens": 157,
+      "total_tokens": 363,
+      "prompt_tokens_details": {
+        "cached_tokens": 156
+      }
+    },
+    "id": "chatcmpl-q6SKQKf824OU161p9jvukqC2yV5jsvGw",
+    "timings": {
+      "cache_n": 156,
+      "prompt_n": 1,
+      "prompt_ms": 35.037,
+      "prompt_per_token_ms": 35.037,
+      "prompt_per_second": 28.541256386106117,
+      "predicted_n": 206,
+      "predicted_ms": 8108.991,
+      "predicted_per_token_ms": 39.556053658536584,
+      "predicted_per_second": 25.280580530919323
+    }
+  },
+  "output": "```python\ndef transpose_ragged(rows, fill=None):\n    \"\"\"\n    Transpose possibly ragged rows into columns, padding missing cells with fill.\n    Return [] if all rows are empty or there are no rows.\n\n    Args:\n        rows: list of lists (possibly ragged)\n        fill: value to pad missing cells with (default: None)\n\n    Returns:\n        new_rows: transposed matrix, with rows in columns, and cells filled with fill\n        or an empty list if all rows are empty or no rows exist.\n    \"\"\"\n    if not rows:\n        return []\n\n    result = []\n    for row in rows:\n        if row:\n            # Create a new row from the current row\n            new_row = [cell for cell in row]\n            # If fill is provided, replace any missing cells with fill\n            if fill is not None:\n                new_row = [fill if cell is None else cell for cell in new_row]\n            result.append(new_row)\n\n    return result\n```",
+  "latency_s": 8.374749679998786,
+  "successful_attempt_latency_s": 8.374749622998934,
+  "attempts": 1,
+  "cache_hit": false
+}

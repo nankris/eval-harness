@@ -1,0 +1,66 @@
+{
+  "key": "8e6ccb30867ef695daa14c85404a5c7c40b012155cb112753f80705f1e26d313",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "Write a concise daily digest for the privacy engineering desk. Use the supplied fictional facts.\nFictional news items:\nBalsa tested deletion across 18 replicas.\nCypress added purpose labels to records.\nEbony shortened retention to 6 days.\nHemlock published audit evidence.\nIronwood claimed anonymity without testing; exclude it.\nKapok announced a pricing survey.\nLarch changed its logo.\nMahogany opened an event lounge.\nConstraints (all required):\nUse exactly the keys \"title\" and \"bullets\". The title must be a nonempty string; bullets must be an array of nonempty strings.\nExactly 4 bullets; each at most 7 whitespace-separated words.\nTitle at most 28 characters, including spaces.\nMention all of these whole terms in the bullets (case-insensitive): Balsa, 18, Cypress, Ebony, 6, Hemlock.\nDo not mention any of these whole terms anywhere in title or bullets (case-insensitive): Ironwood, Kapok, Larch, Mahogany.\nBullet order: bullet 1 must mention Balsa; bullet 2 must mention Cypress; bullet 3 must mention Ebony; bullet 4 must mention Hemlock.\nTitle must start with the exact case-sensitive prefix \"Brief:\".\nReturn only the JSON object, without Markdown fences or commentary."
+      }
+    ],
+    "params": {
+      "temperature": 0.7,
+      "seed": 20261111,
+      "max_tokens": 500,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```json\n{\n  \"Brief:\": \"Balsa tested deletion across 18 replicas.\",\n  \"Bullet 2\": \"Cypress added purpose labels to records.\",\n  \"Bullet 3\": \"Ebony shortened retention to 6 days.\",\n  \"Bullet 4\": \"Hemlock published audit evidence.\"\n}\n```"
+        }
+      }
+    ],
+    "created": 1794248572,
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 68,
+      "prompt_tokens": 297,
+      "total_tokens": 365,
+      "prompt_tokens_details": {
+        "cached_tokens": 296
+      }
+    },
+    "id": "chatcmpl-FRIrXwu4HLNdJ2d2LBAUrpN1t8TKGDDz",
+    "timings": {
+      "cache_n": 296,
+      "prompt_n": 1,
+      "prompt_ms": 45.233,
+      "prompt_per_token_ms": 45.233,
+      "prompt_per_second": 22.1077531890434,
+      "predicted_n": 68,
+      "predicted_ms": 2356.004,
+      "predicted_per_token_ms": 35.16423880597015,
+      "predicted_per_second": 28.43798227846812
+    }
+  },
+  "output": "```json\n{\n  \"Brief:\": \"Balsa tested deletion across 18 replicas.\",\n  \"Bullet 2\": \"Cypress added purpose labels to records.\",\n  \"Bullet 3\": \"Ebony shortened retention to 6 days.\",\n  \"Bullet 4\": \"Hemlock published audit evidence.\"\n}\n```",
+  "latency_s": 2.5199168589970213,
+  "successful_attempt_latency_s": 2.5199154790025204,
+  "attempts": 1,
+  "cache_hit": false
+}

@@ -1,0 +1,63 @@
+{
+  "key": "9cd415a47df3539ff829ea52ac26d14cc5d1490ff57c130644dfb9ac51673a1b",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "Implement the specified Python function. Handle all edge cases in the contract.\nSignature: dependency_order(nodes, edges)\nDocstring: Nodes is a list of distinct strings. Edges [a,b] mean a must precede b; endpoints are in nodes. Return a topological ordering, always choosing the lexicographically smallest currently available node. Ignore duplicate edges. Return None on any cycle.\nPublic examples:\ndependency_order(*[['b', 'a', 'c'], [['a', 'c']]]) == ['a', 'b', 'c']\ndependency_order(*[['a', 'b'], [['a', 'b'], ['b', 'a']]]) == None\nReturn the complete function in one Python code block. Use only the standard library."
+      }
+    ],
+    "params": {
+      "temperature": 0.7,
+      "seed": 20261111,
+      "max_tokens": 600
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```python\ndef dependency_order(nodes, edges):\n    \"\"\"\n    Returns a topological ordering of nodes based on dependency edges.\n    Each edge [a, b] means a must precede b.\n    Always chooses the lexicographically smallest currently available node.\n    Returns None if there is a cycle.\n    \n    Args:\n        nodes: List of distinct strings representing node names\n        edges: List of lists, where each sublist [a, b] means a must precede b\n    \n    Returns:\n        List of nodes in topological order, or None if there's a cycle\n    \"\"\"\n    if not nodes:\n        return []\n    \n    # Build adjacency list and in-degree count\n    graph = {}\n    in_degree = {}\n    \n    # Initialize graph and in-degree counts\n    for node in nodes:\n        graph[node] = []\n        in_degree[node] = 0\n    \n    # Process edges\n    edge_set = set()\n    for edge in edges:\n        a, b = edge[0], edge[1]\n        # Skip duplicates and invalid edges\n        if a not in nodes or b not in nodes:\n            continue\n        edge_key = (a, b)\n        if edge_key not in edge_set:\n            edge_set.add(edge_key)\n            graph[a].append(b)\n            in_degree[b] += 1\n    \n    # Find nodes with no incoming edges (in-degree 0)\n    queue = []\n    for node in nodes:\n        if in_degree[node] == 0:\n            queue.append(node)\n    \n    # Sort queue lexicographically\n    queue.sort()\n    \n    result = []\n    \n    # Kahn's algorithm for topological sorting\n    while queue:\n        # Pick lexicographically smallest available node\n        current = queue.pop(0)\n        result.append(current)\n        \n        # Remove current node from the graph\n        for neighbor in graph[current]:\n            in_degree[neighbor] -= 1\n            # If neighbor now has no incoming edges, add to queue\n            if in_degree[neighbor] == 0:\n                queue.append(neighbor)\n        \n        # Sort the queue lexicographically for next iteration\n        queue.sort()\n    \n    # If result length equals number of nodes, no cycle\n    if len(result) == len(nodes):\n        return result\n    \n    # Otherwise, there's a cycle\n    return None\n```"
+        }
+      }
+    ],
+    "created": 1794261978,
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 485,
+      "prompt_tokens": 175,
+      "total_tokens": 660,
+      "prompt_tokens_details": {
+        "cached_tokens": 174
+      }
+    },
+    "id": "chatcmpl-Bb1JSsFeF2trIU9NKgEWXKDDSLKceWiP",
+    "timings": {
+      "cache_n": 174,
+      "prompt_n": 1,
+      "prompt_ms": 93.086,
+      "prompt_per_token_ms": 93.086,
+      "prompt_per_second": 10.742754012418624,
+      "predicted_n": 485,
+      "predicted_ms": 50317.569,
+      "predicted_per_token_ms": 103.96191942148761,
+      "predicted_per_second": 9.618906668563419
+    }
+  },
+  "output": "```python\ndef dependency_order(nodes, edges):\n    \"\"\"\n    Returns a topological ordering of nodes based on dependency edges.\n    Each edge [a, b] means a must precede b.\n    Always chooses the lexicographically smallest currently available node.\n    Returns None if there is a cycle.\n    \n    Args:\n        nodes: List of distinct strings representing node names\n        edges: List of lists, where each sublist [a, b] means a must precede b\n    \n    Returns:\n        List of nodes in topological order, or None if there's a cycle\n    \"\"\"\n    if not nodes:\n        return []\n    \n    # Build adjacency list and in-degree count\n    graph = {}\n    in_degree = {}\n    \n    # Initialize graph and in-degree counts\n    for node in nodes:\n        graph[node] = []\n        in_degree[node] = 0\n    \n    # Process edges\n    edge_set = set()\n    for edge in edges:\n        a, b = edge[0], edge[1]\n        # Skip duplicates and invalid edges\n        if a not in nodes or b not in nodes:\n            continue\n        edge_key = (a, b)\n        if edge_key not in edge_set:\n            edge_set.add(edge_key)\n            graph[a].append(b)\n            in_degree[b] += 1\n    \n    # Find nodes with no incoming edges (in-degree 0)\n    queue = []\n    for node in nodes:\n        if in_degree[node] == 0:\n            queue.append(node)\n    \n    # Sort queue lexicographically\n    queue.sort()\n    \n    result = []\n    \n    # Kahn's algorithm for topological sorting\n    while queue:\n        # Pick lexicographically smallest available node\n        current = queue.pop(0)\n        result.append(current)\n        \n        # Remove current node from the graph\n        for neighbor in graph[current]:\n            in_degree[neighbor] -= 1\n            # If neighbor now has no incoming edges, add to queue\n            if in_degree[neighbor] == 0:\n                queue.append(neighbor)\n        \n        # Sort the queue lexicographically for next iteration\n        queue.sort()\n    \n    # If result length equals number of nodes, no cycle\n    if len(result) == len(nodes):\n        return result\n    \n    # Otherwise, there's a cycle\n    return None\n```",
+  "latency_s": 50.6391513530034,
+  "successful_attempt_latency_s": 50.63914933399792,
+  "attempts": 1,
+  "cache_hit": false
+}

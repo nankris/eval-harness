@@ -1,0 +1,66 @@
+{
+  "key": "5586377b92f594bdbe776fa28eabed40fba6efd61339e14ec0e5c80878af851a",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "Implement the specified Python function. Handle all edge cases in the contract.\nSignature: missing_ranges(values, low, high)\nDocstring: Return inclusive [start,end] ranges of all integers in [low,high] absent from values. Ignore duplicates and out-of-range values; output ascending ranges. If low > high return [].\nPublic examples:\nmissing_ranges(*[[2, 4], 1, 5]) == [[1, 1], [3, 3], [5, 5]]\nmissing_ranges(*[[1, 2, 3], 1, 3]) == []\nReturn the complete function in one Python code block. Use only the standard library."
+      }
+    ],
+    "params": {
+      "temperature": 0.7,
+      "seed": 20261110,
+      "max_tokens": 600,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```python\ndef missing_ranges(values, low, high):\n    result = []\n    seen = set()\n    for num in values:\n        if num < low or num > high:\n            continue\n        if num not in seen:\n            start = low\n            end = high\n            while start <= high and end >= low:\n                result.append([start, end])\n                start += num\n                end -= num\n                if end < low:\n                    break\n            seen.add(num)\n    return result\n```"
+        }
+      }
+    ],
+    "created": 1794248031,
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 105,
+      "prompt_tokens": 167,
+      "total_tokens": 272,
+      "prompt_tokens_details": {
+        "cached_tokens": 166
+      }
+    },
+    "id": "chatcmpl-mbyhu9OEkheqIDFQhuROgRZIoQylPhsS",
+    "timings": {
+      "cache_n": 166,
+      "prompt_n": 1,
+      "prompt_ms": 41.801,
+      "prompt_per_token_ms": 41.801,
+      "prompt_per_second": 23.922872658548837,
+      "predicted_n": 105,
+      "predicted_ms": 3029.228,
+      "predicted_per_token_ms": 29.127192307692308,
+      "predicted_per_second": 34.33217968406472
+    }
+  },
+  "output": "```python\ndef missing_ranges(values, low, high):\n    result = []\n    seen = set()\n    for num in values:\n        if num < low or num > high:\n            continue\n        if num not in seen:\n            start = low\n            end = high\n            while start <= high and end >= low:\n                result.append([start, end])\n                start += num\n                end -= num\n                if end < low:\n                    break\n            seen.add(num)\n    return result\n```",
+  "latency_s": 3.1104081450030208,
+  "successful_attempt_latency_s": 3.1104070249930373,
+  "attempts": 1,
+  "cache_hit": false
+}

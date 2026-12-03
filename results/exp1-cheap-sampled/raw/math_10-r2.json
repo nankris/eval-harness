@@ -1,0 +1,66 @@
+{
+  "key": "0c9809e2b789a12d5c39af3f0e8a4639c090cee758444fe3736bf99a6cf25767",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "A service bills 0.04 credits per request for the first 1500 requests and 0.025 credits for each additional request. What is the bill for 2340 requests?\nFinish with a line: Answer: <number> (decimal, no units)."
+      }
+    ],
+    "params": {
+      "temperature": 0.7,
+      "seed": 20261111,
+      "max_tokens": 400,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Answer: 105.5 (decimal, no units)."
+        }
+      }
+    ],
+    "created": 1794248238,
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 15,
+      "prompt_tokens": 89,
+      "total_tokens": 104,
+      "prompt_tokens_details": {
+        "cached_tokens": 88
+      }
+    },
+    "id": "chatcmpl-xaKxdClq43gIoGhNE5SuTRcWAU2Zi9FM",
+    "timings": {
+      "cache_n": 88,
+      "prompt_n": 1,
+      "prompt_ms": 29.24,
+      "prompt_per_token_ms": 29.24,
+      "prompt_per_second": 34.19972640218879,
+      "predicted_n": 15,
+      "predicted_ms": 390.557,
+      "predicted_per_token_ms": 27.89692857142857,
+      "predicted_per_second": 35.846240113478956
+    }
+  },
+  "output": "Answer: 105.5 (decimal, no units).",
+  "latency_s": 0.4373558570005116,
+  "successful_attempt_latency_s": 0.43735482399642933,
+  "attempts": 1,
+  "cache_hit": false
+}

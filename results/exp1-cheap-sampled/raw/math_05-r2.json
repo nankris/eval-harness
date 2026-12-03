@@ -1,0 +1,66 @@
+{
+  "key": "e427653d88ab48a045514241eec627b66c56bf5398a8b87154383f8e22fb5951",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "Four recorded latencies are 12, 18, 21, and 29 milliseconds. What is their arithmetic mean?\nFinish with a line: Answer: <number> (decimal, no units)."
+      }
+    ],
+    "params": {
+      "temperature": 0.7,
+      "seed": 20261111,
+      "max_tokens": 400,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "To find the arithmetic mean, we add the four recorded latencies and then divide by 4:\n\n$ \\frac{12 + 18 + 21 + 29}{4} = \\frac{80}{4} = 20 $.\n\nAnswer: 20.0 (decimal, no units)."
+        }
+      }
+    ],
+    "created": 1794248196,
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 70,
+      "prompt_tokens": 73,
+      "total_tokens": 143,
+      "prompt_tokens_details": {
+        "cached_tokens": 72
+      }
+    },
+    "id": "chatcmpl-aWyIFQO1knztGGkRCRobE3D1tZqobHBm",
+    "timings": {
+      "cache_n": 72,
+      "prompt_n": 1,
+      "prompt_ms": 25.044,
+      "prompt_per_token_ms": 25.044,
+      "prompt_per_second": 39.92972368631209,
+      "predicted_n": 70,
+      "predicted_ms": 1815.845,
+      "predicted_per_token_ms": 26.31659420289855,
+      "predicted_per_second": 37.99883800654791
+    }
+  },
+  "output": "To find the arithmetic mean, we add the four recorded latencies and then divide by 4:\n\n$ \\frac{12 + 18 + 21 + 29}{4} = \\frac{80}{4} = 20 $.\n\nAnswer: 20.0 (decimal, no units).",
+  "latency_s": 1.863800352999533,
+  "successful_attempt_latency_s": 1.8637995130047784,
+  "attempts": 1,
+  "cache_hit": false
+}

@@ -1,0 +1,63 @@
+{
+  "key": "497ed9f39c6f62b923fb66ee031310a1773b3cf99e2d8798e670625782b63104",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "Implement the specified Python function. Handle all edge cases in the contract.\nSignature: cooldown_accept(times, gap)\nDocstring: Times is a nondecreasing list of integer timestamps; gap is nonnegative. Accept the first time and then each time at least gap after the last ACCEPTED time. Return accepted timestamps. With gap 0 accept duplicates.\nPublic examples:\ncooldown_accept(*[[1, 2, 4, 7], 3]) == [1, 4, 7]\ncooldown_accept(*[[0, 5, 6, 10], 5]) == [0, 5, 10]\nReturn the complete function in one Python code block. Use only the standard library."
+      }
+    ],
+    "params": {
+      "temperature": 0.0,
+      "seed": 20261109,
+      "max_tokens": 600
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```python\ndef cooldown_accept(times, gap):\n    \"\"\"\n    Accept timestamps with a cooldown gap.\n    \n    Times is a nondecreasing list of integer timestamps; gap is nonnegative.\n    Accept the first time and then each time at least gap after the last ACCEPTED time.\n    With gap 0, duplicates are accepted.\n    \n    Args:\n        times: A nondecreasing list of integer timestamps\n        gap: Nonnegative integer representing the minimum gap between accepted timestamps\n    \n    Returns:\n        A list of accepted timestamps in the same order as they appear in times\n    \n    Examples:\n        cooldown_accept([1, 2, 4, 7], 3) == [1, 4, 7]\n        cooldown_accept([0, 5, 6, 10], 5) == [0, 5, 10]\n    \"\"\"\n    if not times:\n        return []\n    \n    accepted = []\n    last_accepted = None\n    \n    for time in times:\n        if last_accepted is None:\n            # First timestamp - always accept\n            accepted.append(time)\n            last_accepted = time\n        else:\n            # Check if current time is at least gap after last accepted time\n            if time - last_accepted >= gap:\n                accepted.append(time)\n                last_accepted = time\n    \n    return accepted\n```"
+        }
+      }
+    ],
+    "created": 1794249385,
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 274,
+      "prompt_tokens": 171,
+      "total_tokens": 445,
+      "prompt_tokens_details": {
+        "cached_tokens": 19
+      }
+    },
+    "id": "chatcmpl-Rgq4hE7lQwgC9lLLKPWh5DSoG3Ar8QQI",
+    "timings": {
+      "cache_n": 19,
+      "prompt_n": 152,
+      "prompt_ms": 1276.592,
+      "prompt_per_token_ms": 8.398631578947368,
+      "prompt_per_second": 119.06701592991338,
+      "predicted_n": 274,
+      "predicted_ms": 27906.808,
+      "predicted_per_token_ms": 102.22273992673993,
+      "predicted_per_second": 9.782559151874338
+    }
+  },
+  "output": "```python\ndef cooldown_accept(times, gap):\n    \"\"\"\n    Accept timestamps with a cooldown gap.\n    \n    Times is a nondecreasing list of integer timestamps; gap is nonnegative.\n    Accept the first time and then each time at least gap after the last ACCEPTED time.\n    With gap 0, duplicates are accepted.\n    \n    Args:\n        times: A nondecreasing list of integer timestamps\n        gap: Nonnegative integer representing the minimum gap between accepted timestamps\n    \n    Returns:\n        A list of accepted timestamps in the same order as they appear in times\n    \n    Examples:\n        cooldown_accept([1, 2, 4, 7], 3) == [1, 4, 7]\n        cooldown_accept([0, 5, 6, 10], 5) == [0, 5, 10]\n    \"\"\"\n    if not times:\n        return []\n    \n    accepted = []\n    last_accepted = None\n    \n    for time in times:\n        if last_accepted is None:\n            # First timestamp - always accept\n            accepted.append(time)\n            last_accepted = time\n        else:\n            # Check if current time is at least gap after last accepted time\n            if time - last_accepted >= gap:\n                accepted.append(time)\n                last_accepted = time\n    \n    return accepted\n```",
+  "latency_s": 29.243253159998858,
+  "successful_attempt_latency_s": 29.243251983003574,
+  "attempts": 1,
+  "cache_hit": false
+}

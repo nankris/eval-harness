@@ -1,0 +1,63 @@
+{
+  "key": "62a8cb96b02d8e7526288888d1fb611730dffd61733785e5cf5797077d7fc4e9",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "Implement the specified Python function. Handle all edge cases in the contract.\nSignature: flatten_paths(tree)\nDocstring: Tree is a dict with string keys and integer leaves or nested dicts. Keys contain no dots. Return a dict mapping dot-joined leaf paths to values. Empty nested dicts contribute no entries.\nPublic examples:\nflatten_paths(*[{'a': {'b': 2}, 'c': 3}]) == {'a.b': 2, 'c': 3}\nflatten_paths(*[{'x': 1}]) == {'x': 1}\nReturn the complete function in one Python code block. Use only the standard library."
+      }
+    ],
+    "params": {
+      "temperature": 0.0,
+      "seed": 20261109,
+      "max_tokens": 600
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```python\ndef flatten_paths(tree):\n    \"\"\"\n    Convert a nested dictionary into a flat dictionary where keys are dot-joined paths.\n    \n    Args:\n        tree: A dictionary with string keys and either integer leaves or nested dictionaries.\n              Keys contain no dots.\n    \n    Returns:\n        A dictionary mapping dot-joined leaf paths to values. Empty nested dictionaries contribute no entries.\n    \n    Examples:\n        flatten_paths({'a': {'b': 2}, 'c': 3}) == {'a.b': 2, 'c': 3}\n        flatten_paths({'x': 1}) == {'x': 1}\n    \"\"\"\n    result = {}\n    \n    def _flatten(current_dict, path=\"\"):\n        for key, value in current_dict.items():\n            new_path = path + \".\" + key if path else key\n            \n            if isinstance(value, dict) and value:\n                _flatten(value, new_path)\n            else:\n                result[new_path] = value\n    \n    _flatten(tree)\n    return result\n```"
+        }
+      }
+    ],
+    "created": 1794249464,
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 209,
+      "prompt_tokens": 156,
+      "total_tokens": 365,
+      "prompt_tokens_details": {
+        "cached_tokens": 19
+      }
+    },
+    "id": "chatcmpl-RcL4VbDAu9YQh4A0GgASqnym1hVYeCE1",
+    "timings": {
+      "cache_n": 19,
+      "prompt_n": 137,
+      "prompt_ms": 1342.818,
+      "prompt_per_token_ms": 9.801591240875913,
+      "prompt_per_second": 102.02425049411015,
+      "predicted_n": 209,
+      "predicted_ms": 24617.709,
+      "predicted_per_token_ms": 118.35437019230768,
+      "predicted_per_second": 8.449202157682505
+    }
+  },
+  "output": "```python\ndef flatten_paths(tree):\n    \"\"\"\n    Convert a nested dictionary into a flat dictionary where keys are dot-joined paths.\n    \n    Args:\n        tree: A dictionary with string keys and either integer leaves or nested dictionaries.\n              Keys contain no dots.\n    \n    Returns:\n        A dictionary mapping dot-joined leaf paths to values. Empty nested dictionaries contribute no entries.\n    \n    Examples:\n        flatten_paths({'a': {'b': 2}, 'c': 3}) == {'a.b': 2, 'c': 3}\n        flatten_paths({'x': 1}) == {'x': 1}\n    \"\"\"\n    result = {}\n    \n    def _flatten(current_dict, path=\"\"):\n        for key, value in current_dict.items():\n            new_path = path + \".\" + key if path else key\n            \n            if isinstance(value, dict) and value:\n                _flatten(value, new_path)\n            else:\n                result[new_path] = value\n    \n    _flatten(tree)\n    return result\n```",
+  "latency_s": 26.004721198994957,
+  "successful_attempt_latency_s": 26.004719885997474,
+  "attempts": 1,
+  "cache_hit": false
+}

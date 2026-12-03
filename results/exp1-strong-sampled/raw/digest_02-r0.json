@@ -1,0 +1,63 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "f5d330be8a73cbd522fece5f1ce297ef47d918fa7722968eb9abbc28f5b2f649",
+  "latency_s": 7.39715982999769,
+  "output": "{\n  \"title\": \"Open Tools Update\",\n  \"bullets\": [\n    \"Forge released compiler under open license, Grove now supports 8 languages\",\n    \"Grove documentation site expanded with 8 new language guides\"\n  ]\n}",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "messages": [
+      {
+        "content": "Solve the task carefully and follow the output requirements.",
+        "role": "system"
+      },
+      {
+        "content": "Write a concise daily digest for the open tools update desk. Use the supplied fictional facts.\nFictional news items:\nForge published its compiler under an open license.\nGrove added 8 languages to its documentation site.\nHarbor scheduled maintenance for Friday.\nIris teased an unreleased phone case.\nConstraints (all required):\nUse exactly the keys \"title\" and \"bullets\". The title must be a nonempty string; bullets must be an array of nonempty strings.\nExactly 2 bullets; each at most 10 whitespace-separated words.\nTitle at most 32 characters, including spaces.\nMention all of these whole terms in the bullets (case-insensitive): Forge, Grove, 8.\nDo not mention any of these whole terms anywhere in title or bullets (case-insensitive): Iris.\nReturn only the JSON object, without Markdown fences or commentary.",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "params": {
+      "max_tokens": 500,
+      "seed": 20261109,
+      "temperature": 0.7
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "{\n  \"title\": \"Open Tools Update\",\n  \"bullets\": [\n    \"Forge released compiler under open license, Grove now supports 8 languages\",\n    \"Grove documentation site expanded with 8 new language guides\"\n  ]\n}",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794250358,
+    "id": "chatcmpl-qcVc7aZYm9XOEsCE8G7Oz8A8F3CMNivm",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 19,
+      "predicted_ms": 5625.319,
+      "predicted_n": 50,
+      "predicted_per_second": 8.71061712233564,
+      "predicted_per_token_ms": 114.80242857142858,
+      "prompt_ms": 1729.611,
+      "prompt_n": 181,
+      "prompt_per_second": 104.64780809095224,
+      "prompt_per_token_ms": 9.555861878453038
+    },
+    "usage": {
+      "completion_tokens": 50,
+      "prompt_tokens": 200,
+      "prompt_tokens_details": {
+        "cached_tokens": 19
+      },
+      "total_tokens": 250
+    }
+  },
+  "successful_attempt_latency_s": 7.397158952000609
+}

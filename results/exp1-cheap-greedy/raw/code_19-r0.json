@@ -1,0 +1,66 @@
+{
+  "key": "ef765e9b961729efe4bcedf1d3d6cb3f9b92a6ded99530473d880479e42770d3",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "Implement the specified Python function. Handle all edge cases in the contract.\nSignature: pair_count(values, target)\nDocstring: Count pairs of distinct indices i < j with values[i] + values[j] == target. Count duplicate values by index, not just unique value pairs.\nPublic examples:\npair_count(*[[1, 2, 3, 4], 5]) == 2\npair_count(*[[2, 2, 2], 4]) == 3\nReturn the complete function in one Python code block. Use only the standard library."
+      }
+    ],
+    "params": {
+      "temperature": 0.0,
+      "seed": 20261109,
+      "max_tokens": 600,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```python\nfrom typing import List\n\ndef pair_count(values: List[int], target: int) -> int:\n    \"\"\"\n    Count pairs of distinct indices i < j with values[i] + values[j] == target.\n    \n    Args:\n        values: List of integers.\n        target: Target sum for pairs.\n    \n    Returns:\n        The number of valid pairs.\n    \"\"\"\n    # Use a dictionary to count occurrences of each value\n    value_counts = {}\n    for num in values:\n        value_counts[num] = value_counts.get(num, 0) + 1\n    \n    # Count pairs using the value counts\n    count = 0\n    for num in value_counts:\n        if (target - num) in value_counts:\n            count += value_counts[num] * value_counts[target - num]\n    \n    return count\n```"
+        }
+      }
+    ],
+    "created": 1794247720,
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 172,
+      "prompt_tokens": 144,
+      "total_tokens": 316,
+      "prompt_tokens_details": {
+        "cached_tokens": 19
+      }
+    },
+    "id": "chatcmpl-E3Kq1BQMPi3dP3MF7HCopFwVfNaMXmgK",
+    "timings": {
+      "cache_n": 19,
+      "prompt_n": 125,
+      "prompt_ms": 652.903,
+      "prompt_per_token_ms": 5.223224,
+      "prompt_per_second": 191.45263538381658,
+      "predicted_n": 172,
+      "predicted_ms": 6181.718,
+      "predicted_per_token_ms": 36.15039766081871,
+      "predicted_per_second": 27.662212996451796
+    }
+  },
+  "output": "```python\nfrom typing import List\n\ndef pair_count(values: List[int], target: int) -> int:\n    \"\"\"\n    Count pairs of distinct indices i < j with values[i] + values[j] == target.\n    \n    Args:\n        values: List of integers.\n        target: Target sum for pairs.\n    \n    Returns:\n        The number of valid pairs.\n    \"\"\"\n    # Use a dictionary to count occurrences of each value\n    value_counts = {}\n    for num in values:\n        value_counts[num] = value_counts.get(num, 0) + 1\n    \n    # Count pairs using the value counts\n    count = 0\n    for num in value_counts:\n        if (target - num) in value_counts:\n            count += value_counts[num] * value_counts[target - num]\n    \n    return count\n```",
+  "latency_s": 6.863919460003672,
+  "successful_attempt_latency_s": 6.863918637005554,
+  "attempts": 1,
+  "cache_hit": false
+}

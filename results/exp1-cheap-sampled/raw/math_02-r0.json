@@ -1,0 +1,66 @@
+{
+  "key": "7a6dc5be3c1670770b4de3fa3c63828d86dbedf95069f482aeb8a0a17386a743",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "A queue starts with 96 jobs. Three workers each finish 17 different jobs. How many jobs remain?\nFinish with a line: Answer: <number> (decimal, no units)."
+      }
+    ],
+    "params": {
+      "temperature": 0.7,
+      "seed": 20261109,
+      "max_tokens": 400,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Answer: 0.00 (decimal, no units)"
+        }
+      }
+    ],
+    "created": 1794247747,
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 14,
+      "prompt_tokens": 68,
+      "total_tokens": 82,
+      "prompt_tokens_details": {
+        "cached_tokens": 67
+      }
+    },
+    "id": "chatcmpl-SplhkVU9S4EFAILNu2J82aS5PFyMNoo4",
+    "timings": {
+      "cache_n": 67,
+      "prompt_n": 1,
+      "prompt_ms": 29.485,
+      "prompt_per_token_ms": 29.485,
+      "prompt_per_second": 33.91555027980329,
+      "predicted_n": 14,
+      "predicted_ms": 371.033,
+      "predicted_per_token_ms": 28.541,
+      "predicted_per_second": 35.03731474019831
+    }
+  },
+  "output": "Answer: 0.00 (decimal, no units)",
+  "latency_s": 0.43089494099695,
+  "successful_attempt_latency_s": 0.43089393399714027,
+  "attempts": 1,
+  "cache_hit": false
+}

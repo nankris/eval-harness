@@ -1,0 +1,66 @@
+{
+  "key": "a0393967a0925d86d992ea300d8073d376414dae37e948743a404866a7bb6d6a",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "A store needs to ship 173 sensors in boxes holding at most 12 sensors. Each box costs 7 credits to ship, even when partly full. What is the total shipping cost?\nFinish with a line: Answer: <number> (decimal, no units)."
+      }
+    ],
+    "params": {
+      "temperature": 0.7,
+      "seed": 20261111,
+      "max_tokens": 400,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Answer: 173 (decimal, no units)."
+        }
+      }
+    ],
+    "created": 1794248245,
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 13,
+      "prompt_tokens": 85,
+      "total_tokens": 98,
+      "prompt_tokens_details": {
+        "cached_tokens": 84
+      }
+    },
+    "id": "chatcmpl-eylcbj26ZgTPHwylhJA7z2nGRvs4VfXc",
+    "timings": {
+      "cache_n": 84,
+      "prompt_n": 1,
+      "prompt_ms": 26.198,
+      "prompt_per_token_ms": 26.198,
+      "prompt_per_second": 38.170852736850144,
+      "predicted_n": 13,
+      "predicted_ms": 311.77,
+      "predicted_per_token_ms": 25.980833333333333,
+      "predicted_per_second": 38.48991243544921
+    }
+  },
+  "output": "Answer: 173 (decimal, no units).",
+  "latency_s": 0.37278873800096335,
+  "successful_attempt_latency_s": 0.37278758399770595,
+  "attempts": 1,
+  "cache_hit": false
+}

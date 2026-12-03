@@ -1,0 +1,63 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "475a0a0d28ba76d9a93de66ae9466dfbd9e2151eaf6d4ed988b74adc87ad0907",
+  "latency_s": 22.544200386997545,
+  "output": "```python\ndef window_peaks(values, width):\n    \"\"\"\n    Return the maximum of every contiguous window of size width.\n    \n    Args:\n        values: List of numbers\n        width: Size of the window (must be positive and not larger than len(values))\n    \n    Returns:\n        List of maximum values for each contiguous window of size 'width'\n        Returns empty list if width <= 0 or width > len(values)\n    \n    Examples:\n        window_peaks([1, 4, 2, 3], 2) == [4, 4, 3]\n        window_peaks([5, 1, 7], 3) == [7]\n    \"\"\"\n    # Handle edge cases\n    if not values or width <= 0 or width > len(values):\n        return []\n    \n    result = []\n    for i in range(len(values) - width + 1):\n        window = values[i:i + width]\n        result.append(max(window))\n    \n    return result\n```",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "messages": [
+      {
+        "content": "Solve the task carefully and follow the output requirements.",
+        "role": "system"
+      },
+      {
+        "content": "Implement the specified Python function. Handle all edge cases in the contract.\nSignature: window_peaks(values, width)\nDocstring: Return the maximum of every contiguous window of size width. If width <= 0 or width > len(values), return [].\nPublic examples:\nwindow_peaks(*[[1, 4, 2, 3], 2]) == [4, 4, 3]\nwindow_peaks(*[[5, 1, 7], 3]) == [7]\nReturn the complete function in one Python code block. Use only the standard library.",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "params": {
+      "max_tokens": 600,
+      "seed": 20261109,
+      "temperature": 0.0
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "```python\ndef window_peaks(values, width):\n    \"\"\"\n    Return the maximum of every contiguous window of size width.\n    \n    Args:\n        values: List of numbers\n        width: Size of the window (must be positive and not larger than len(values))\n    \n    Returns:\n        List of maximum values for each contiguous window of size 'width'\n        Returns empty list if width <= 0 or width > len(values)\n    \n    Examples:\n        window_peaks([1, 4, 2, 3], 2) == [4, 4, 3]\n        window_peaks([5, 1, 7], 3) == [7]\n    \"\"\"\n    # Handle edge cases\n    if not values or width <= 0 or width > len(values):\n        return []\n    \n    result = []\n    for i in range(len(values) - width + 1):\n        window = values[i:i + width]\n        result.append(max(window))\n    \n    return result\n```",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794247942,
+    "id": "chatcmpl-6r0axDpaCe3UdibR6csDeuU0CHKGxR8U",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 19,
+      "predicted_ms": 21344.505,
+      "predicted_n": 207,
+      "predicted_per_second": 9.651195940126042,
+      "predicted_per_token_ms": 103.61410194174758,
+      "prompt_ms": 1153.744,
+      "prompt_n": 124,
+      "prompt_per_second": 107.47618189130345,
+      "prompt_per_token_ms": 9.304387096774192
+    },
+    "usage": {
+      "completion_tokens": 207,
+      "prompt_tokens": 143,
+      "prompt_tokens_details": {
+        "cached_tokens": 19
+      },
+      "total_tokens": 350
+    }
+  },
+  "successful_attempt_latency_s": 22.54419944899564
+}

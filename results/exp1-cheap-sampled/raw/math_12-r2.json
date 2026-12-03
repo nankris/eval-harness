@@ -1,0 +1,66 @@
+{
+  "key": "baa671340ea79b08460ccd099d8e35c718eaa30e1b33caa72e710dbbb333fa56",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "A classifier has 54 true positives, 18 false positives, and 9 false negatives. What is precision as a percentage?\nFinish with a line: Answer: <number> (decimal, no units)."
+      }
+    ],
+    "params": {
+      "temperature": 0.7,
+      "seed": 20261111,
+      "max_tokens": 400,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Precision is calculated as the ratio of true positives to the sum of true positives and false positives. \n\nGiven:\n- True Positives (TP) = 54\n- False Positives (FP) = 18\n\nPrecision = (TP / (TP + FP)) × 100 = (54 / (54 + 18)) × 100 = (54 / 72) × 100 = 75%.\n\nAnswer: 75.0 (decimal, no units)."
+        }
+      }
+    ],
+    "created": 1794248454,
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 112,
+      "prompt_tokens": 72,
+      "total_tokens": 184,
+      "prompt_tokens_details": {
+        "cached_tokens": 71
+      }
+    },
+    "id": "chatcmpl-9DfRiV5Gw6DvYjuZCz3CAOhB5aNhCt9y",
+    "timings": {
+      "cache_n": 71,
+      "prompt_n": 1,
+      "prompt_ms": 29.832,
+      "prompt_per_token_ms": 29.832,
+      "prompt_per_second": 33.521051220166264,
+      "predicted_n": 112,
+      "predicted_ms": 200672.298,
+      "predicted_per_token_ms": 1807.8585405405406,
+      "predicted_per_second": 0.5531406233260955
+    }
+  },
+  "output": "Precision is calculated as the ratio of true positives to the sum of true positives and false positives. \n\nGiven:\n- True Positives (TP) = 54\n- False Positives (FP) = 18\n\nPrecision = (TP / (TP + FP)) × 100 = (54 / (54 + 18)) × 100 = (54 / 72) × 100 = 75%.\n\nAnswer: 75.0 (decimal, no units).",
+  "latency_s": 200.73595694499818,
+  "successful_attempt_latency_s": 200.73595594699873,
+  "attempts": 1,
+  "cache_hit": false
+}

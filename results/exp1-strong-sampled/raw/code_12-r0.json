@@ -1,0 +1,63 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "3cf7ef6c039b00c06ce0b505085996dd39f030335dfb91588f2ebbd8d11bebab",
+  "latency_s": 156.20699007599615,
+  "output": "```python\ndef nearest_slot(slots, target):\n    \"\"\"\n    Return the integer slot closest to target. Break distance ties by choosing the smaller slot.\n    Empty slots returns None. Input may be unsorted.\n    \n    Args:\n        slots: A list of integers representing available slots\n        target: An integer representing the target value to find the closest slot to\n    \n    Returns:\n        The integer slot closest to target, or None if slots is empty\n    \"\"\"\n    if not slots:\n        return None\n    \n    closest = None\n    min_distance = float('inf')\n    \n    for slot in slots:\n        distance = abs(slot - target)\n        # If distance is smaller, or if distance is equal but slot is smaller, update\n        if distance < min_distance or (distance == min_distance and slot < closest):\n            min_distance = distance\n            closest = slot\n    \n    return closest\n```",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "messages": [
+      {
+        "content": "Solve the task carefully and follow the output requirements.",
+        "role": "system"
+      },
+      {
+        "content": "Implement the specified Python function. Handle all edge cases in the contract.\nSignature: nearest_slot(slots, target)\nDocstring: Return the integer slot closest to target. Break distance ties by choosing the smaller slot. Empty slots returns None. Input may be unsorted.\nPublic examples:\nnearest_slot(*[[2, 8, 12], 7]) == 8\nnearest_slot(*[[1, 5], 3]) == 1\nReturn the complete function in one Python code block. Use only the standard library.",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "params": {
+      "max_tokens": 600,
+      "seed": 20261109,
+      "temperature": 0.7
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "```python\ndef nearest_slot(slots, target):\n    \"\"\"\n    Return the integer slot closest to target. Break distance ties by choosing the smaller slot.\n    Empty slots returns None. Input may be unsorted.\n    \n    Args:\n        slots: A list of integers representing available slots\n        target: An integer representing the target value to find the closest slot to\n    \n    Returns:\n        The integer slot closest to target, or None if slots is empty\n    \"\"\"\n    if not slots:\n        return None\n    \n    closest = None\n    min_distance = float('inf')\n    \n    for slot in slots:\n        distance = abs(slot - target)\n        # If distance is smaller, or if distance is equal but slot is smaller, update\n        if distance < min_distance or (distance == min_distance and slot < closest):\n            min_distance = distance\n            closest = slot\n    \n    return closest\n```",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794257375,
+    "id": "chatcmpl-rLDKmHmRHJUbSA11DOPFRNpv9MsN3qjj",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 19,
+      "predicted_ms": 155392.217,
+      "predicted_n": 184,
+      "predicted_per_second": 1.1776651593818241,
+      "predicted_per_token_ms": 849.1377978142077,
+      "prompt_ms": 791.584,
+      "prompt_n": 114,
+      "prompt_per_second": 144.0150382018838,
+      "prompt_per_token_ms": 6.943719298245614
+    },
+    "usage": {
+      "completion_tokens": 184,
+      "prompt_tokens": 133,
+      "prompt_tokens_details": {
+        "cached_tokens": 19
+      },
+      "total_tokens": 317
+    }
+  },
+  "successful_attempt_latency_s": 156.20698878499388
+}

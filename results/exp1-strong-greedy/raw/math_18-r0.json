@@ -1,0 +1,63 @@
+{
+  "key": "6ee0e03cb38e13af31266bd3619edf56d670fb42e5b6bb2abd5d04b4678d43af",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "A sensor clock gains 3 seconds per real hour. It is synchronized at noon Monday. What is its total gain in seconds at 06:00 Wednesday real time?\nFinish with a line: Answer: <number> (decimal, no units)."
+      }
+    ],
+    "params": {
+      "temperature": 0.0,
+      "seed": 20261109,
+      "max_tokens": 400
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "We are given:\n\n- A sensor clock **gains 3 seconds per real hour**.\n- It is synchronized at **noon Monday**.\n- We want to know its **total gain** at **06:00 Wednesday real time**.\n\n---\n\n### Step 1: Calculate the real time duration from Monday noon to Wednesday 06:00\n\n- From **Monday noon to Tuesday noon** = 24 hours\n- From **Tuesday noon to Wednesday noon** = 24 hours\n- From **Wednesday noon to Wednesday 06:00** = 6 hours earlier → so we go from Monday noon to **Wednesday 06:00** = 24 + 24 - 6 = **42 hours**\n\nWait: Let's do it step by step:\n\n- Monday noon → Tuesday noon: 24 hours  \n- Tuesday noon → Wednesday noon: 24 hours  \n- Wednesday noon → Wednesday 06:00: **6 hours before noon**, so total time = 24 + 24 - 6 = **42 hours**\n\n✅ So, total real time elapsed = **42 hours**\n\n---\n\n### Step 2: Compute total gain\n\nThe clock gains **3 seconds per real hour**.\n\nSo, over 42 real hours:\n\n$$\n\\text{Total gain} = 3 \\text{ seconds/hour} \\times 42 \\text{ hours} = 126 \\text{ seconds}\n$$\n\n---\n\nAnswer: 126"
+        }
+      }
+    ],
+    "created": 1794249438,
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 320,
+      "prompt_tokens": 76,
+      "total_tokens": 396,
+      "prompt_tokens_details": {
+        "cached_tokens": 19
+      }
+    },
+    "id": "chatcmpl-LWZexx9YvBFv4Po1cNt8Kluo8g4aHjLC",
+    "timings": {
+      "cache_n": 19,
+      "prompt_n": 57,
+      "prompt_ms": 458.742,
+      "prompt_per_token_ms": 8.048105263157895,
+      "prompt_per_second": 124.25284800606876,
+      "predicted_n": 320,
+      "predicted_ms": 40359.273,
+      "predicted_per_token_ms": 126.51809717868339,
+      "predicted_per_second": 7.904007587054405
+    }
+  },
+  "output": "We are given:\n\n- A sensor clock **gains 3 seconds per real hour**.\n- It is synchronized at **noon Monday**.\n- We want to know its **total gain** at **06:00 Wednesday real time**.\n\n---\n\n### Step 1: Calculate the real time duration from Monday noon to Wednesday 06:00\n\n- From **Monday noon to Tuesday noon** = 24 hours\n- From **Tuesday noon to Wednesday noon** = 24 hours\n- From **Wednesday noon to Wednesday 06:00** = 6 hours earlier → so we go from Monday noon to **Wednesday 06:00** = 24 + 24 - 6 = **42 hours**\n\nWait: Let's do it step by step:\n\n- Monday noon → Tuesday noon: 24 hours  \n- Tuesday noon → Wednesday noon: 24 hours  \n- Wednesday noon → Wednesday 06:00: **6 hours before noon**, so total time = 24 + 24 - 6 = **42 hours**\n\n✅ So, total real time elapsed = **42 hours**\n\n---\n\n### Step 2: Compute total gain\n\nThe clock gains **3 seconds per real hour**.\n\nSo, over 42 real hours:\n\n$$\n\\text{Total gain} = 3 \\text{ seconds/hour} \\times 42 \\text{ hours} = 126 \\text{ seconds}\n$$\n\n---\n\nAnswer: 126",
+  "latency_s": 40.85528626899759,
+  "successful_attempt_latency_s": 40.855285545003426,
+  "attempts": 1,
+  "cache_hit": false
+}

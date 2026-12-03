@@ -1,0 +1,63 @@
+{
+  "key": "3a153de0cbe1262fadc9588a3e17721ea9a310baf5d13b994e205596d30eae2c",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "Implement the specified Python function. Handle all edge cases in the contract.\nSignature: missing_ranges(values, low, high)\nDocstring: Return inclusive [start,end] ranges of all integers in [low,high] absent from values. Ignore duplicates and out-of-range values; output ascending ranges. If low > high return [].\nPublic examples:\nmissing_ranges(*[[2, 4], 1, 5]) == [[1, 1], [3, 3], [5, 5]]\nmissing_ranges(*[[1, 2, 3], 1, 3]) == []\nReturn the complete function in one Python code block. Use only the standard library."
+      }
+    ],
+    "params": {
+      "temperature": 0.7,
+      "seed": 20261110,
+      "max_tokens": 600
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```python\ndef missing_ranges(values, low, high):\n    \"\"\"\n    Return inclusive [start,end] ranges of all integers in [low,high] absent from values.\n    \n    Args:\n        values: List of integers (duplicates are ignored)\n        low: Lower bound (inclusive) of the range to check\n        high: Upper bound (inclusive) of the range to check\n    \n    Returns:\n        List of inclusive [start,end] ranges of missing integers in [low,high]\n        Returns empty list if low > high\n    \n    Examples:\n        missing_ranges(*[[2, 4], 1, 5]) == [[1, 1], [3, 3], [5, 5]]\n        missing_ranges(*[[1, 2, 3], 1, 3]) == []\n    \"\"\"\n    # Handle edge case: if low > high, return empty list\n    if low > high:\n        return []\n    \n    # Remove duplicates and filter out values outside [low, high]\n    unique_values = sorted(set(x for x in values if low <= x <= high))\n    \n    # If no valid values in range, return empty list\n    if not unique_values:\n        # Check if entire range is missing\n        return [[low, high]]\n    \n    # Build missing ranges\n    missing_ranges = []\n    \n    # Check range from low to first value\n    if low < unique_values[0]:\n        missing_ranges.append([low, unique_values[0] - 1])\n    \n    # Check ranges between consecutive values\n    for i in range(len(unique_values) - 1):\n        start = unique_values[i] + 1\n        end = unique_values[i + 1] - 1\n        if start <= end:\n            missing_ranges.append([start, end])\n    \n    # Check range from last value to high\n    if unique_values[-1] < high:\n        missing_ranges.append([unique_values[-1] + 1, high])\n    \n    return missing_ranges\n```"
+        }
+      }
+    ],
+    "created": 1794259496,
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 418,
+      "prompt_tokens": 163,
+      "total_tokens": 581,
+      "prompt_tokens_details": {
+        "cached_tokens": 19
+      }
+    },
+    "id": "chatcmpl-zGV8gzbE3GhamkNyDct9a1NK8WUZSzYj",
+    "timings": {
+      "cache_n": 19,
+      "prompt_n": 144,
+      "prompt_ms": 997.885,
+      "prompt_per_token_ms": 6.929756944444445,
+      "prompt_per_second": 144.30520550965292,
+      "predicted_n": 418,
+      "predicted_ms": 41348.962,
+      "predicted_per_token_ms": 99.15818225419665,
+      "predicted_per_second": 10.084896447944692
+    }
+  },
+  "output": "```python\ndef missing_ranges(values, low, high):\n    \"\"\"\n    Return inclusive [start,end] ranges of all integers in [low,high] absent from values.\n    \n    Args:\n        values: List of integers (duplicates are ignored)\n        low: Lower bound (inclusive) of the range to check\n        high: Upper bound (inclusive) of the range to check\n    \n    Returns:\n        List of inclusive [start,end] ranges of missing integers in [low,high]\n        Returns empty list if low > high\n    \n    Examples:\n        missing_ranges(*[[2, 4], 1, 5]) == [[1, 1], [3, 3], [5, 5]]\n        missing_ranges(*[[1, 2, 3], 1, 3]) == []\n    \"\"\"\n    # Handle edge case: if low > high, return empty list\n    if low > high:\n        return []\n    \n    # Remove duplicates and filter out values outside [low, high]\n    unique_values = sorted(set(x for x in values if low <= x <= high))\n    \n    # If no valid values in range, return empty list\n    if not unique_values:\n        # Check if entire range is missing\n        return [[low, high]]\n    \n    # Build missing ranges\n    missing_ranges = []\n    \n    # Check range from low to first value\n    if low < unique_values[0]:\n        missing_ranges.append([low, unique_values[0] - 1])\n    \n    # Check ranges between consecutive values\n    for i in range(len(unique_values) - 1):\n        start = unique_values[i] + 1\n        end = unique_values[i + 1] - 1\n        if start <= end:\n            missing_ranges.append([start, end])\n    \n    # Check range from last value to high\n    if unique_values[-1] < high:\n        missing_ranges.append([unique_values[-1] + 1, high])\n    \n    return missing_ranges\n```",
+  "latency_s": 42.37511684399942,
+  "successful_attempt_latency_s": 42.37511552200158,
+  "attempts": 1,
+  "cache_hit": false
+}

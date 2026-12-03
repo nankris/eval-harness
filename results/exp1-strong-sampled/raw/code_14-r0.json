@@ -1,0 +1,63 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "8e4ec3570c14ddb4e1e502e6cf6009cc54f22229793da7cca339a360edc0a638",
+  "latency_s": 20.316352021000057,
+  "output": "```python\ndef best_streak(values):\n    \"\"\"\n    Return the largest sum of a nonempty contiguous subarray.\n    \n    For empty input return None. Integers may all be negative.\n    \n    Args:\n        values: A list of integers\n        \n    Returns:\n        int: The maximum sum of a contiguous subarray, or None if input is empty\n    \"\"\"\n    if not values:\n        return None\n    \n    max_sum = values[0]\n    current_sum = values[0]\n    \n    for i in range(1, len(values)):\n        # Either extend the existing subarray or start a new one\n        current_sum = max(values[i], current_sum + values[i])\n        # Update the maximum sum if current sum is larger\n        max_sum = max(max_sum, current_sum)\n    \n    return max_sum\n```",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "messages": [
+      {
+        "content": "Solve the task carefully and follow the output requirements.",
+        "role": "system"
+      },
+      {
+        "content": "Implement the specified Python function. Handle all edge cases in the contract.\nSignature: best_streak(values)\nDocstring: Return the largest sum of a nonempty contiguous subarray. For empty input return None. Integers may all be negative.\nPublic examples:\nbest_streak(*[[2, -3, 4, 5, -2]]) == 9\nbest_streak(*[[1, 2, 3]]) == 6\nReturn the complete function in one Python code block. Use only the standard library.",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "params": {
+      "max_tokens": 600,
+      "seed": 20261109,
+      "temperature": 0.7
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "```python\ndef best_streak(values):\n    \"\"\"\n    Return the largest sum of a nonempty contiguous subarray.\n    \n    For empty input return None. Integers may all be negative.\n    \n    Args:\n        values: A list of integers\n        \n    Returns:\n        int: The maximum sum of a contiguous subarray, or None if input is empty\n    \"\"\"\n    if not values:\n        return None\n    \n    max_sum = values[0]\n    current_sum = values[0]\n    \n    for i in range(1, len(values)):\n        # Either extend the existing subarray or start a new one\n        current_sum = max(values[i], current_sum + values[i])\n        # Update the maximum sum if current sum is larger\n        max_sum = max(max_sum, current_sum)\n    \n    return max_sum\n```",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794257713,
+    "id": "chatcmpl-oW0gUftlbn0m2HXV3v0kDDWARstOeZZf",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 0,
+      "predicted_ms": 18527.334,
+      "predicted_n": 171,
+      "predicted_per_second": 9.175632068812492,
+      "predicted_per_token_ms": 108.98431764705882,
+      "prompt_ms": 1774.601,
+      "prompt_n": 132,
+      "prompt_per_second": 74.38291762486327,
+      "prompt_per_token_ms": 13.44394696969697
+    },
+    "usage": {
+      "completion_tokens": 171,
+      "prompt_tokens": 132,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 303
+    }
+  },
+  "successful_attempt_latency_s": 20.316349756001728
+}

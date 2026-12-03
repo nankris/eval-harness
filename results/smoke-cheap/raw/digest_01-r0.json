@@ -1,0 +1,66 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "85f399b7434e90eeae75fd9c055b0c069f00d164fb3c97dd57233952da4af8f3",
+  "latency_s": 70.90742835600395,
+  "output": "```json\n{\n  \"title\": \"Aster released a tiny language model with 12 supported languages.\",\n  \"bullets\": [\n    \"Birch opened 3 regional data centers for researchers.\",\n    \"Cobalt cut inference latency by 18 percent in its internal benchmark.\"\n  ]\n}\n```",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "messages": [
+      {
+        "content": "Solve the task carefully and follow the output requirements.",
+        "role": "system"
+      },
+      {
+        "content": "Write a concise daily digest for the morning lab notes desk. Use the supplied fictional facts.\nFictional news items:\nAster released a tiny language model with 12 supported languages.\nBirch opened 3 regional data centers for researchers.\nCobalt cut inference latency by 18 percent in its internal benchmark.\nDune announced a gaming headset; omit this consumer item.\nConstraints (all required):\nUse exactly the keys \"title\" and \"bullets\". The title must be a nonempty string; bullets must be an array of nonempty strings.\nExactly 2 bullets; each at most 12 whitespace-separated words.\nTitle at most 40 characters, including spaces.\nMention all of these whole terms in the bullets (case-insensitive): Aster, 12, Birch, 3.\nDo not mention any of these whole terms anywhere in title or bullets (case-insensitive): Dune.\nReturn only the JSON object, without Markdown fences or commentary.",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "params": {
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 500,
+      "seed": 20261109,
+      "temperature": 0.7
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "```json\n{\n  \"title\": \"Aster released a tiny language model with 12 supported languages.\",\n  \"bullets\": [\n    \"Birch opened 3 regional data centers for researchers.\",\n    \"Cobalt cut inference latency by 18 percent in its internal benchmark.\"\n  ]\n}\n```",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794246807,
+    "id": "chatcmpl-E7rlQGJ0Cc23JpUXCEBDij70TuYrKYnu",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 19,
+      "predicted_ms": 68916.156,
+      "predicted_n": 66,
+      "predicted_per_second": 0.9431750662355572,
+      "predicted_per_token_ms": 1060.248553846154,
+      "prompt_ms": 1965.333,
+      "prompt_n": 208,
+      "prompt_per_second": 105.8344819936367,
+      "prompt_per_token_ms": 9.448716346153846
+    },
+    "usage": {
+      "completion_tokens": 66,
+      "prompt_tokens": 227,
+      "prompt_tokens_details": {
+        "cached_tokens": 19
+      },
+      "total_tokens": 293
+    }
+  },
+  "successful_attempt_latency_s": 70.90742753799714
+}

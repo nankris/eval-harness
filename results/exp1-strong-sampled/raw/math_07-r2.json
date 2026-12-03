@@ -1,0 +1,63 @@
+{
+  "key": "74c8709e44430c90e2d7b80f8135a322b8f0f701caa569deaad1c759032a2635",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "A test set has 80 easy tasks and 40 hard tasks. A model passes 75% of easy tasks and 30% of hard tasks. What percentage of all tasks does it pass?\nFinish with a line: Answer: <number> (decimal, no units)."
+      }
+    ],
+    "params": {
+      "temperature": 0.7,
+      "seed": 20261111,
+      "max_tokens": 400
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "We are given:\n\n- 80 easy tasks, and the model passes 75% of them.\n- 40 hard tasks, and the model passes 30% of them.\n\nWe need to find the **overall percentage of tasks passed**.\n\n---\n\n**Step 1: Calculate number of easy tasks passed**\n\n75% of 80 =  \n$ 0.75 \\times 80 = 60 $\n\n**Step 2: Calculate number of hard tasks passed**\n\n30% of 40 =  \n$ 0.30 \\times 40 = 12 $\n\n**Step 3: Total tasks passed**\n\n$ 60 + 12 = 72 $\n\n**Step 4: Total number of tasks**\n\n$ 80 + 40 = 120 $\n\n**Step 5: Percentage of tasks passed**\n\n$ \\frac{72}{120} \\times 100 = 0.6 \\times 100 = 60\\% $\n\nAnswer: 60.0"
+        }
+      }
+    ],
+    "created": 1794260733,
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 227,
+      "prompt_tokens": 84,
+      "total_tokens": 311,
+      "prompt_tokens_details": {
+        "cached_tokens": 83
+      }
+    },
+    "id": "chatcmpl-YLwqHeQoybfGy3f1hEtpJ19UeOu4DXCl",
+    "timings": {
+      "cache_n": 83,
+      "prompt_n": 1,
+      "prompt_ms": 90.82,
+      "prompt_per_token_ms": 90.82,
+      "prompt_per_second": 11.010790574763268,
+      "predicted_n": 227,
+      "predicted_ms": 21313.27,
+      "predicted_per_token_ms": 94.30650442477877,
+      "predicted_per_second": 10.603722469616347
+    }
+  },
+  "output": "We are given:\n\n- 80 easy tasks, and the model passes 75% of them.\n- 40 hard tasks, and the model passes 30% of them.\n\nWe need to find the **overall percentage of tasks passed**.\n\n---\n\n**Step 1: Calculate number of easy tasks passed**\n\n75% of 80 =  \n$ 0.75 \\times 80 = 60 $\n\n**Step 2: Calculate number of hard tasks passed**\n\n30% of 40 =  \n$ 0.30 \\times 40 = 12 $\n\n**Step 3: Total tasks passed**\n\n$ 60 + 12 = 72 $\n\n**Step 4: Total number of tasks**\n\n$ 80 + 40 = 120 $\n\n**Step 5: Percentage of tasks passed**\n\n$ \\frac{72}{120} \\times 100 = 0.6 \\times 100 = 60\\% $\n\nAnswer: 60.0",
+  "latency_s": 21.590761417995964,
+  "successful_attempt_latency_s": 21.59075890499662,
+  "attempts": 1,
+  "cache_hit": false
+}

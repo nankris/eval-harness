@@ -1,0 +1,63 @@
+{
+  "key": "ec53ae1d404b89cccff4046ef2c8481b1b0c8b51433c03e71018233fe7233e34",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "A device priced at 320 credits is discounted 25%. A tax of 8% is then charged on the discounted price. What is the final price?\nFinish with a line: Answer: <number> (decimal, no units)."
+      }
+    ],
+    "params": {
+      "temperature": 0.7,
+      "seed": 20261111,
+      "max_tokens": 400
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Start with the original price:  \n320 credits.\n\nFirst, apply the 25% discount:\n\n25% of 320 = 0.25 × 320 = 80  \nDiscounted price = 320 − 80 = 240 credits.\n\nNext, apply an 8% tax on the discounted price:\n\n8% of 240 = 0.08 × 240 = 19.2  \nFinal price = 240 + 19.2 = 259.2\n\nAnswer: 259.2"
+        }
+      }
+    ],
+    "created": 1794260672,
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 133,
+      "prompt_tokens": 75,
+      "total_tokens": 208,
+      "prompt_tokens_details": {
+        "cached_tokens": 19
+      }
+    },
+    "id": "chatcmpl-x4bPtrGUS7CY78U1jR6VKZBL3ZLNvElY",
+    "timings": {
+      "cache_n": 19,
+      "prompt_n": 56,
+      "prompt_ms": 421.702,
+      "prompt_per_token_ms": 7.530392857142857,
+      "prompt_per_second": 132.79519660803126,
+      "predicted_n": 133,
+      "predicted_ms": 11967.629,
+      "predicted_per_token_ms": 90.66385606060607,
+      "predicted_per_second": 11.029753679697121
+    }
+  },
+  "output": "Start with the original price:  \n320 credits.\n\nFirst, apply the 25% discount:\n\n25% of 320 = 0.25 × 320 = 80  \nDiscounted price = 320 − 80 = 240 credits.\n\nNext, apply an 8% tax on the discounted price:\n\n8% of 240 = 0.08 × 240 = 19.2  \nFinal price = 240 + 19.2 = 259.2\n\nAnswer: 259.2",
+  "latency_s": 12.418680219001544,
+  "successful_attempt_latency_s": 12.418678228998033,
+  "attempts": 1,
+  "cache_hit": false
+}

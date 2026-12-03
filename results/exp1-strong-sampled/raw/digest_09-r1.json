@@ -1,0 +1,63 @@
+{
+  "key": "67efbb9dd74073dd80212a8d5a98ccaf906260fed046eaf617cde47d0c768233",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "Write a concise daily digest for the accessible computing desk. Use the supplied fictional facts.\nFictional news items:\nKnoll added captions in 11 languages.\nLotus launched keyboard navigation fixes.\nMesa tested screen reader compatibility.\nNimbus announced a sales contest.\nOrbit previewed an unrelated logo redesign.\nConstraints (all required):\nUse exactly the keys \"title\" and \"bullets\". The title must be a nonempty string; bullets must be an array of nonempty strings.\nExactly 3 bullets; each at most 7 whitespace-separated words.\nTitle at most 34 characters, including spaces.\nMention all of these whole terms in the bullets (case-insensitive): Knoll, 11, Lotus, Mesa.\nDo not mention any of these whole terms anywhere in title or bullets (case-insensitive): Nimbus, Orbit.\nBullet order: bullet 1 must mention Knoll; bullet 2 must mention Lotus; bullet 3 must mention Mesa.\nReturn only the JSON object, without Markdown fences or commentary."
+      }
+    ],
+    "params": {
+      "temperature": 0.7,
+      "seed": 20261110,
+      "max_tokens": 500
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"title\": \"Accessibility Updates Today\",\n  \"bullets\": [\n    \"Knoll added captions in 11 languages\",\n    \"Lotus launched keyboard navigation fixes\",\n    \"Mesa tested screen reader compatibility\"\n  ]\n}"
+        }
+      }
+    ],
+    "created": 1794259381,
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 50,
+      "prompt_tokens": 233,
+      "total_tokens": 283,
+      "prompt_tokens_details": {
+        "cached_tokens": 19
+      }
+    },
+    "id": "chatcmpl-mAgioV5ksoKFo4lFC9hNFGigDCSTj2Ov",
+    "timings": {
+      "cache_n": 19,
+      "prompt_n": 214,
+      "prompt_ms": 1745.924,
+      "prompt_per_token_ms": 8.158523364485982,
+      "prompt_per_second": 122.57120012096746,
+      "predicted_n": 50,
+      "predicted_ms": 5547.055,
+      "predicted_per_token_ms": 113.20520408163266,
+      "predicted_per_second": 8.83351616308113
+    }
+  },
+  "output": "{\n  \"title\": \"Accessibility Updates Today\",\n  \"bullets\": [\n    \"Knoll added captions in 11 languages\",\n    \"Lotus launched keyboard navigation fixes\",\n    \"Mesa tested screen reader compatibility\"\n  ]\n}",
+  "latency_s": 7.344398314999125,
+  "successful_attempt_latency_s": 7.34439745000418,
+  "attempts": 1,
+  "cache_hit": false
+}

@@ -1,0 +1,66 @@
+{
+  "key": "05b7b62b98fb257bf5e5d65aaa0c165a3ebce8c0840addc64205ba9f712f4c30",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "Write a concise daily digest for the research bulletin desk. Use the supplied fictional facts.\nFictional news items:\nRill replicated an audio study across 5 microphones.\nSable shared reproducibility scripts.\nTern opened registration for a research seminar.\nUmber released a decorative keyboard.\nConstraints (all required):\nUse exactly the keys \"title\" and \"bullets\". The title must be a nonempty string; bullets must be an array of nonempty strings.\nExactly 2 bullets; each at most 9 whitespace-separated words.\nTitle at most 32 characters, including spaces.\nMention all of these whole terms in the bullets (case-insensitive): Rill, 5, Sable.\nDo not mention any of these whole terms anywhere in title or bullets (case-insensitive): Umber.\nReturn only the JSON object, without Markdown fences or commentary."
+      }
+    ],
+    "params": {
+      "temperature": 0.7,
+      "seed": 20261111,
+      "max_tokens": 500,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```json\n{\n  \"title\": \"Rill replicated an audio study across 5 microphones, Sable shared reproducibility scripts, and Tern opened registration for a research seminar.\",\n  \"bullets\": [\n    \"Rill replicated an audio study across 5 microphones.\",\n    \"Sable shared reproducibility scripts.\"\n  ]\n}\n```"
+        }
+      }
+    ],
+    "created": 1794248200,
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 74,
+      "prompt_tokens": 205,
+      "total_tokens": 279,
+      "prompt_tokens_details": {
+        "cached_tokens": 204
+      }
+    },
+    "id": "chatcmpl-3YrxLtng2K43cjfqlYxCIDq7tdDhpMru",
+    "timings": {
+      "cache_n": 204,
+      "prompt_n": 1,
+      "prompt_ms": 26.917,
+      "prompt_per_token_ms": 26.917,
+      "prompt_per_second": 37.15124270906862,
+      "predicted_n": 74,
+      "predicted_ms": 2122.94,
+      "predicted_per_token_ms": 29.0813698630137,
+      "predicted_per_second": 34.38627563661714
+    }
+  },
+  "output": "```json\n{\n  \"title\": \"Rill replicated an audio study across 5 microphones, Sable shared reproducibility scripts, and Tern opened registration for a research seminar.\",\n  \"bullets\": [\n    \"Rill replicated an audio study across 5 microphones.\",\n    \"Sable shared reproducibility scripts.\"\n  ]\n}\n```",
+  "latency_s": 2.1792684419997386,
+  "successful_attempt_latency_s": 2.179267339000944,
+  "attempts": 1,
+  "cache_hit": false
+}

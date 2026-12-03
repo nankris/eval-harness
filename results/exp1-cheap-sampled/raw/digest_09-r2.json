@@ -1,0 +1,66 @@
+{
+  "key": "d4839794913e0c3b1160dd42c2804cc2d4e32184cee8507c39f2988abff7f78f",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "Write a concise daily digest for the accessible computing desk. Use the supplied fictional facts.\nFictional news items:\nKnoll added captions in 11 languages.\nLotus launched keyboard navigation fixes.\nMesa tested screen reader compatibility.\nNimbus announced a sales contest.\nOrbit previewed an unrelated logo redesign.\nConstraints (all required):\nUse exactly the keys \"title\" and \"bullets\". The title must be a nonempty string; bullets must be an array of nonempty strings.\nExactly 3 bullets; each at most 7 whitespace-separated words.\nTitle at most 34 characters, including spaces.\nMention all of these whole terms in the bullets (case-insensitive): Knoll, 11, Lotus, Mesa.\nDo not mention any of these whole terms anywhere in title or bullets (case-insensitive): Nimbus, Orbit.\nBullet order: bullet 1 must mention Knoll; bullet 2 must mention Lotus; bullet 3 must mention Mesa.\nReturn only the JSON object, without Markdown fences or commentary."
+      }
+    ],
+    "params": {
+      "temperature": 0.7,
+      "seed": 20261111,
+      "max_tokens": 500,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"title\": \"Knoll added captions in 11 languages, Lotus launched keyboard navigation fixes, and Mesa tested screen reader compatibility.\", \"bullets\": [\"Knoll added captions in 11 languages.\", \"Lotus launched keyboard navigation fixes.\", \"Mesa tested screen reader compatibility.\"]}"
+        }
+      }
+    ],
+    "created": 1794248237,
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 60,
+      "prompt_tokens": 237,
+      "total_tokens": 297,
+      "prompt_tokens_details": {
+        "cached_tokens": 236
+      }
+    },
+    "id": "chatcmpl-dYgldWRysgwbaftXsR9A1gdQSPASiiCT",
+    "timings": {
+      "cache_n": 236,
+      "prompt_n": 1,
+      "prompt_ms": 29.16,
+      "prompt_per_token_ms": 29.16,
+      "prompt_per_second": 34.29355281207133,
+      "predicted_n": 60,
+      "predicted_ms": 2249.151,
+      "predicted_per_token_ms": 38.121203389830505,
+      "predicted_per_second": 26.232120475681715
+    }
+  },
+  "output": "{\"title\": \"Knoll added captions in 11 languages, Lotus launched keyboard navigation fixes, and Mesa tested screen reader compatibility.\", \"bullets\": [\"Knoll added captions in 11 languages.\", \"Lotus launched keyboard navigation fixes.\", \"Mesa tested screen reader compatibility.\"]}",
+  "latency_s": 2.3131654349999735,
+  "successful_attempt_latency_s": 2.3131646260007983,
+  "attempts": 1,
+  "cache_hit": false
+}

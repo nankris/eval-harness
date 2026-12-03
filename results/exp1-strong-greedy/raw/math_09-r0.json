@@ -1,0 +1,63 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "b1834910fe74f98a8be65270860256aba41da0f6be0c9de565c665e901619911",
+  "latency_s": 36.95936637699924,
+  "output": "To find the **average speed** for the entire trip, we use the formula:\n\n$$\n\\text{Average speed} = \\frac{\\text{Total distance}}{\\text{Total time}}\n$$\n\n---\n\n**Step 1: Total distance**\n\nThe engineer drives 90 km at 45 km/h and then 90 km at 90 km/h.\n\nTotal distance = 90 km + 90 km = **180 km**\n\n---\n\n**Step 2: Total time**\n\nTime = Distance ÷ Speed\n\n- Time for first 90 km at 45 km/h:\n  $$\n  \\frac{90}{45} = 2 \\text{ hours}\n  $$\n\n- Time for second 90 km at 90 km/h:\n  $$\n  \\frac{90}{90} = 1 \\text{ hour}\n  $$\n\nTotal time = 2 + 1 = **3 hours**\n\n---\n\n**Step 3: Average speed**\n\n$$\n\\text{Average speed} = \\frac{180}{3} = 60 \\text{ km/h}\n$$\n\nAnswer: 60",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "messages": [
+      {
+        "content": "Solve the task carefully and follow the output requirements.",
+        "role": "system"
+      },
+      {
+        "content": "An engineer drives 90 km at 45 km/h and then 90 km at 90 km/h. What is the average speed in km/h for the whole trip?\nFinish with a line: Answer: <number> (decimal, no units).",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "params": {
+      "max_tokens": 400,
+      "seed": 20261109,
+      "temperature": 0.0
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "To find the **average speed** for the entire trip, we use the formula:\n\n$$\n\\text{Average speed} = \\frac{\\text{Total distance}}{\\text{Total time}}\n$$\n\n---\n\n**Step 1: Total distance**\n\nThe engineer drives 90 km at 45 km/h and then 90 km at 90 km/h.\n\nTotal distance = 90 km + 90 km = **180 km**\n\n---\n\n**Step 2: Total time**\n\nTime = Distance ÷ Speed\n\n- Time for first 90 km at 45 km/h:\n  $$\n  \\frac{90}{45} = 2 \\text{ hours}\n  $$\n\n- Time for second 90 km at 90 km/h:\n  $$\n  \\frac{90}{90} = 1 \\text{ hour}\n  $$\n\nTotal time = 2 + 1 = **3 hours**\n\n---\n\n**Step 3: Average speed**\n\n$$\n\\text{Average speed} = \\frac{180}{3} = 60 \\text{ km/h}\n$$\n\nAnswer: 60",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794247985,
+    "id": "chatcmpl-p5ljDkHNB9QkKzm8A0DM9LHvshman37g",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 19,
+      "predicted_ms": 36427.914,
+      "predicted_n": 248,
+      "predicted_per_second": 6.780514525207236,
+      "predicted_per_token_ms": 147.48143319838056,
+      "prompt_ms": 488.837,
+      "prompt_n": 60,
+      "prompt_per_second": 122.74029993637961,
+      "prompt_per_token_ms": 8.147283333333332
+    },
+    "usage": {
+      "completion_tokens": 248,
+      "prompt_tokens": 79,
+      "prompt_tokens_details": {
+        "cached_tokens": 19
+      },
+      "total_tokens": 327
+    }
+  },
+  "successful_attempt_latency_s": 36.95936570900085
+}

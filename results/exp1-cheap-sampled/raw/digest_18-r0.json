@@ -1,0 +1,66 @@
+{
+  "key": "ddac2bff0636f94cd80e02c20980db1698d2a682ea9c8d557f6862e78a55edb7",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "Write a concise daily digest for the agent tooling report desk. Use the supplied fictional facts.\nFictional news items:\nOlive limited each agent to 15 tool calls.\nPoplar added a human review checkpoint.\nRedwood logged failed tool invocations.\nSequoia tested 32 recovery scenarios.\nTeak proposed unrestricted shell access; omit this proposal.\nWalnut advertised a token giveaway.\nAsh delayed its product launch.\nConstraints (all required):\nUse exactly the keys \"title\" and \"bullets\". The title must be a nonempty string; bullets must be an array of nonempty strings.\nExactly 4 bullets; each at most 7 whitespace-separated words.\nTitle at most 28 characters, including spaces.\nMention all of these whole terms in the bullets (case-insensitive): Olive, 15, Poplar, Redwood, Sequoia, 32.\nDo not mention any of these whole terms anywhere in title or bullets (case-insensitive): Teak, Walnut, Ash.\nBullet order: bullet 1 must mention Olive; bullet 2 must mention Poplar; bullet 3 must mention Redwood; bullet 4 must mention Sequoia.\nTitle must start with the exact case-sensitive prefix \"Brief:\".\nReturn only the JSON object, without Markdown fences or commentary."
+      }
+    ],
+    "params": {
+      "temperature": 0.7,
+      "seed": 20261109,
+      "max_tokens": 500,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```json\n{\n  \"title\": \"Brief: Daily Tooling Report\",\n  \"bullets\": [\n    \"Olive limited each agent to 15 tool calls.\",\n    \"Poplar added a human review checkpoint.\",\n    \"Redwood logged failed tool invocations.\",\n    \"Sequoia tested 32 recovery scenarios.\"\n  ]\n}\n```"
+        }
+      }
+    ],
+    "created": 1794247916,
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 73,
+      "prompt_tokens": 296,
+      "total_tokens": 369,
+      "prompt_tokens_details": {
+        "cached_tokens": 295
+      }
+    },
+    "id": "chatcmpl-Ri40W0TWRxYyg0oZldZykiPSiLKZTfrq",
+    "timings": {
+      "cache_n": 295,
+      "prompt_n": 1,
+      "prompt_ms": 33.068,
+      "prompt_per_token_ms": 33.068,
+      "prompt_per_second": 30.240716100157254,
+      "predicted_n": 73,
+      "predicted_ms": 2535.543,
+      "predicted_per_token_ms": 35.215875000000004,
+      "predicted_per_second": 28.3962843461933
+    }
+  },
+  "output": "```json\n{\n  \"title\": \"Brief: Daily Tooling Report\",\n  \"bullets\": [\n    \"Olive limited each agent to 15 tool calls.\",\n    \"Poplar added a human review checkpoint.\",\n    \"Redwood logged failed tool invocations.\",\n    \"Sequoia tested 32 recovery scenarios.\"\n  ]\n}\n```",
+  "latency_s": 2.620452746996307,
+  "successful_attempt_latency_s": 2.620452025999839,
+  "attempts": 1,
+  "cache_hit": false
+}

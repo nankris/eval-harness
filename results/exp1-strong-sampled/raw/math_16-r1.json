@@ -1,0 +1,63 @@
+{
+  "key": "c4a0366a4dbcbcc638a7cbd2ebe8bca796314020cbad0970705c483e3ba5deea",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "A file shrinks by 20%, then grows by 25%, then shrinks by 10%. Its final size is 450 MB. What was its original size in MB?\nFinish with a line: Answer: <number> (decimal, no units)."
+      }
+    ],
+    "params": {
+      "temperature": 0.7,
+      "seed": 20261110,
+      "max_tokens": 400
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "We are told that a file undergoes a series of size changes:\n\n1. Shrinks by 20% → becomes 80% of original  \n2. Grows by 25% → becomes 125% of the current size  \n3. Shrinks by 10% → becomes 90% of the current size  \n\nFinal size = 450 MB\n\nLet the original size be **x** MB.\n\n---\n\n**Step 1:** After shrinking by 20%  \nNew size = $ x \\times (1 - 0.20) = 0.80x $\n\n**Step 2:** After growing by 25%  \nNew size = $ 0.80x \\times (1 + 0.25) = 0.80x \\times 1.25 = 1.00x $\n\n**Step 3:** After shrinking by 10%  \nFinal size = $ 1.00x \\times (1 - 0.10) = 0.90x $\n\nWe are told the final size is 450 MB:\n\n$$\n0.90x = 450\n$$\n\nSolve for $ x $:\n\n$$\nx = \\frac{450}{0.90} = 500\n$$\n\nAnswer: 500"
+        }
+      }
+    ],
+    "created": 1794259750,
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 294,
+      "prompt_tokens": 82,
+      "total_tokens": 376,
+      "prompt_tokens_details": {
+        "cached_tokens": 19
+      }
+    },
+    "id": "chatcmpl-uh970osn7BljEiaHAEIgq7OtFZvogiuw",
+    "timings": {
+      "cache_n": 19,
+      "prompt_n": 63,
+      "prompt_ms": 477.524,
+      "prompt_per_token_ms": 7.579746031746032,
+      "prompt_per_second": 131.93054171099254,
+      "predicted_n": 294,
+      "predicted_ms": 26734.201,
+      "predicted_per_token_ms": 91.24300682593856,
+      "predicted_per_second": 10.9597440372353
+    }
+  },
+  "output": "We are told that a file undergoes a series of size changes:\n\n1. Shrinks by 20% → becomes 80% of original  \n2. Grows by 25% → becomes 125% of the current size  \n3. Shrinks by 10% → becomes 90% of the current size  \n\nFinal size = 450 MB\n\nLet the original size be **x** MB.\n\n---\n\n**Step 1:** After shrinking by 20%  \nNew size = $ x \\times (1 - 0.20) = 0.80x $\n\n**Step 2:** After growing by 25%  \nNew size = $ 0.80x \\times (1 + 0.25) = 0.80x \\times 1.25 = 1.00x $\n\n**Step 3:** After shrinking by 10%  \nFinal size = $ 1.00x \\times (1 - 0.10) = 0.90x $\n\nWe are told the final size is 450 MB:\n\n$$\n0.90x = 450\n$$\n\nSolve for $ x $:\n\n$$\nx = \\frac{450}{0.90} = 500\n$$\n\nAnswer: 500",
+  "latency_s": 27.247586051002145,
+  "successful_attempt_latency_s": 27.24758473199472,
+  "attempts": 1,
+  "cache_hit": false
+}

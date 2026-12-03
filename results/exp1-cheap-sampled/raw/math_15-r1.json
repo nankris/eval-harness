@@ -1,0 +1,66 @@
+{
+  "key": "82410511da38207959f2bd932c67f698807288407de3bf95238df791c235d380",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "An experiment independently succeeds with probability 0.8 on each attempt. What is the probability of exactly two successes in three attempts? Give a decimal between 0 and 1.\nFinish with a line: Answer: <number> (decimal, no units)."
+      }
+    ],
+    "params": {
+      "temperature": 0.7,
+      "seed": 20261110,
+      "max_tokens": 400,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "The probability of exactly two successes in three attempts is calculated using the binomial probability formula:\n\n$$\nP(X = k) = \\binom{n}{k} p^k (1-p)^{n-k}\n$$\n\nWhere:\n- $ n = 3 $ (number of trials),\n- $ k = 2 $ (number of successes),\n- $ p = 0.8 $ (probability of success).\n\n$$\nP(X = 2) = \\binom{3}{2} (0.8)^2 (0.2)^1 = 3 \\times 0.64 \\times 0.2 = 0.384\n$$\n\nAnswer: 0.384 (decimal, no units)."
+        }
+      }
+    ],
+    "created": 1794248072,
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 156,
+      "prompt_tokens": 80,
+      "total_tokens": 236,
+      "prompt_tokens_details": {
+        "cached_tokens": 79
+      }
+    },
+    "id": "chatcmpl-wYyWSRiDDQhE2ldp1UkEB9BzDqFtxsbY",
+    "timings": {
+      "cache_n": 79,
+      "prompt_n": 1,
+      "prompt_ms": 26.854,
+      "prompt_per_token_ms": 26.854,
+      "prompt_per_second": 37.23840023832576,
+      "predicted_n": 156,
+      "predicted_ms": 4409.527,
+      "predicted_per_token_ms": 28.44856129032258,
+      "predicted_per_second": 35.151162471621106
+    }
+  },
+  "output": "The probability of exactly two successes in three attempts is calculated using the binomial probability formula:\n\n$$\nP(X = k) = \\binom{n}{k} p^k (1-p)^{n-k}\n$$\n\nWhere:\n- $ n = 3 $ (number of trials),\n- $ k = 2 $ (number of successes),\n- $ p = 0.8 $ (probability of success).\n\n$$\nP(X = 2) = \\binom{3}{2} (0.8)^2 (0.2)^1 = 3 \\times 0.64 \\times 0.2 = 0.384\n$$\n\nAnswer: 0.384 (decimal, no units).",
+  "latency_s": 4.473602982005104,
+  "successful_attempt_latency_s": 4.473601935998886,
+  "attempts": 1,
+  "cache_hit": false
+}

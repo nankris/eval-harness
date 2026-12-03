@@ -1,0 +1,66 @@
+{
+  "key": "2aea3c671efc31395c6a5b6c939389b8ae99d50b86870d22e1e87487bf03ed54",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "Implement the specified Python function. Handle all edge cases in the contract.\nSignature: dependency_order(nodes, edges)\nDocstring: Nodes is a list of distinct strings. Edges [a,b] mean a must precede b; endpoints are in nodes. Return a topological ordering, always choosing the lexicographically smallest currently available node. Ignore duplicate edges. Return None on any cycle.\nPublic examples:\ndependency_order(*[['b', 'a', 'c'], [['a', 'c']]]) == ['a', 'b', 'c']\ndependency_order(*[['a', 'b'], [['a', 'b'], ['b', 'a']]]) == None\nReturn the complete function in one Python code block. Use only the standard library."
+      }
+    ],
+    "params": {
+      "temperature": 0.7,
+      "seed": 20261109,
+      "max_tokens": 600,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```python\ndef dependency_order(nodes, edges):\n    \"\"\"Returns a topological order of nodes where a must precede b. Returns None if there is a cycle.\n\n    Args:\n        nodes: A list of distinct strings representing the nodes.\n        edges: A list of pairs, where each pair [a, b] indicates a must precede b. \n            This list contains all the edges, and edges may have duplicates.\n\n    Returns:\n        A list of lexicographically smallest nodes in topological order.\n        Returns None if there is a cycle.\n    \"\"\"\n    # Create a graph from the edges\n    graph = {}\n    for edge in edges:\n        if edge[0] not in graph:\n            graph[edge[0]] = []\n        graph[edge[0]].append(edge[1])\n    \n    # Use a priority queue (heapq) to always pick the smallest available node\n    import heapq\n    \n    heap = list(nodes)\n    visited = set()\n    \n    # While there are nodes to process\n    while heap:\n        node = heapq.heappop(heap)\n        if node in visited:\n            continue\n        \n        visited.add(node)\n        # Add the node to the result\n        result.append(node)\n        # Add all neighbors to the heap (as they must come after the node)\n        for neighbor in graph[node]:\n            if neighbor not in heap:\n                heapq.heappush(heap, neighbor)\n    \n    # If there are no nodes left in the heap, return the result\n    return result if len(result) == len(nodes) else None\n```"
+        }
+      }
+    ],
+    "created": 1794247938,
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 321,
+      "prompt_tokens": 179,
+      "total_tokens": 500,
+      "prompt_tokens_details": {
+        "cached_tokens": 178
+      }
+    },
+    "id": "chatcmpl-l0AezixZoAyO7WnMaY0SHW5nj1pfUWRY",
+    "timings": {
+      "cache_n": 178,
+      "prompt_n": 1,
+      "prompt_ms": 29.201,
+      "prompt_per_token_ms": 29.201,
+      "prompt_per_second": 34.24540255470703,
+      "predicted_n": 321,
+      "predicted_ms": 11576.552,
+      "predicted_per_token_ms": 36.176725,
+      "predicted_per_second": 27.64208202926053
+    }
+  },
+  "output": "```python\ndef dependency_order(nodes, edges):\n    \"\"\"Returns a topological order of nodes where a must precede b. Returns None if there is a cycle.\n\n    Args:\n        nodes: A list of distinct strings representing the nodes.\n        edges: A list of pairs, where each pair [a, b] indicates a must precede b. \n            This list contains all the edges, and edges may have duplicates.\n\n    Returns:\n        A list of lexicographically smallest nodes in topological order.\n        Returns None if there is a cycle.\n    \"\"\"\n    # Create a graph from the edges\n    graph = {}\n    for edge in edges:\n        if edge[0] not in graph:\n            graph[edge[0]] = []\n        graph[edge[0]].append(edge[1])\n    \n    # Use a priority queue (heapq) to always pick the smallest available node\n    import heapq\n    \n    heap = list(nodes)\n    visited = set()\n    \n    # While there are nodes to process\n    while heap:\n        node = heapq.heappop(heap)\n        if node in visited:\n            continue\n        \n        visited.add(node)\n        # Add the node to the result\n        result.append(node)\n        # Add all neighbors to the heap (as they must come after the node)\n        for neighbor in graph[node]:\n            if neighbor not in heap:\n                heapq.heappush(heap, neighbor)\n    \n    # If there are no nodes left in the heap, return the result\n    return result if len(result) == len(nodes) else None\n```",
+  "latency_s": 11.654637608000485,
+  "successful_attempt_latency_s": 11.654636681996635,
+  "attempts": 1,
+  "cache_hit": false
+}

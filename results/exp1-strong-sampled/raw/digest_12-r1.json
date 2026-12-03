@@ -1,0 +1,63 @@
+{
+  "key": "f1d12fe52252ad804b2da65460b77b43d8249e5b90ed8679c4340cb1a6ebe506",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "Write a concise daily digest for the climate compute notes desk. Use the supplied fictional facts.\nFictional news items:\nAurora reduced cooling water use by 16 percent.\nBramble measured hourly power demand.\nCirrus shared a workload scheduler.\nDrift published a procurement calendar.\nEstuary advertised carbon claims without measurements.\nConstraints (all required):\nUse exactly the keys \"title\" and \"bullets\". The title must be a nonempty string; bullets must be an array of nonempty strings.\nExactly 3 bullets; each at most 8 whitespace-separated words.\nTitle at most 34 characters, including spaces.\nMention all of these whole terms in the bullets (case-insensitive): Aurora, 16, Bramble, Cirrus.\nDo not mention any of these whole terms anywhere in title or bullets (case-insensitive): Estuary, Drift.\nBullet order: bullet 1 must mention Aurora; bullet 2 must mention Bramble; bullet 3 must mention Cirrus.\nReturn only the JSON object, without Markdown fences or commentary."
+      }
+    ],
+    "params": {
+      "temperature": 0.7,
+      "seed": 20261110,
+      "max_tokens": 500
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"title\": \"Climate Compute Updates\",\n  \"bullets\": [\n    \"Aurora reduced cooling water use by 16 percent\",\n    \"Bramble measured hourly power demand\",\n    \"Cirrus shared a workload scheduler\"\n  ]\n}"
+        }
+      }
+    ],
+    "created": 1794259544,
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 55,
+      "prompt_tokens": 242,
+      "total_tokens": 297,
+      "prompt_tokens_details": {
+        "cached_tokens": 19
+      }
+    },
+    "id": "chatcmpl-NYpqWyQm9Ph3Y1AQy1bKCfgVpWqWqftI",
+    "timings": {
+      "cache_n": 19,
+      "prompt_n": 223,
+      "prompt_ms": 1526.579,
+      "prompt_per_token_ms": 6.845645739910314,
+      "prompt_per_second": 146.0782573322442,
+      "predicted_n": 55,
+      "predicted_ms": 7300.273,
+      "predicted_per_token_ms": 135.19024074074073,
+      "predicted_per_second": 7.396983647049912
+    }
+  },
+  "output": "{\n  \"title\": \"Climate Compute Updates\",\n  \"bullets\": [\n    \"Aurora reduced cooling water use by 16 percent\",\n    \"Bramble measured hourly power demand\",\n    \"Cirrus shared a workload scheduler\"\n  ]\n}",
+  "latency_s": 8.862341680003738,
+  "successful_attempt_latency_s": 8.8623408390049,
+  "attempts": 1,
+  "cache_hit": false
+}

@@ -1,0 +1,66 @@
+{
+  "key": "b7cc518c0560e923d5997caad9624a60f4b9df1e0ad33001f755f0cc1612502a",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "Implement the specified Python function. Handle all edge cases in the contract.\nSignature: version_compare(left, right)\nDocstring: Versions contain nonnegative decimal components separated by dots. Compare numerically, padding missing trailing components with zeros. Return -1, 0, or 1.\nPublic examples:\nversion_compare(*['1.2', '1.10']) == -1\nversion_compare(*['2.0', '2']) == 0\nReturn the complete function in one Python code block. Use only the standard library."
+      }
+    ],
+    "params": {
+      "temperature": 0.0,
+      "seed": 20261109,
+      "max_tokens": 600,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```python\ndef version_compare(left, right):\n    # Convert both strings to version strings with dots\n    left_parts = left.split('.')\n    right_parts = right.split('.')\n    \n    # Compare each part\n    for i in range(max(len(left_parts), len(right_parts))):\n        part_left = left_parts[i] if i < len(left_parts) else '0'\n        part_right = right_parts[i] if i < len(right_parts) else '0'\n        \n        # Compare the parts\n        if part_left < part_right:\n            return -1\n        elif part_left > part_right:\n            return 1\n    \n    # If all parts are equal, return 0\n    return 0\n```"
+        }
+      }
+    ],
+    "created": 1794247610,
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 146,
+      "prompt_tokens": 137,
+      "total_tokens": 283,
+      "prompt_tokens_details": {
+        "cached_tokens": 19
+      }
+    },
+    "id": "chatcmpl-NROKzwE9FU8b18kjFaT7AccFClwuw2Pl",
+    "timings": {
+      "cache_n": 19,
+      "prompt_n": 118,
+      "prompt_ms": 458.346,
+      "prompt_per_token_ms": 3.8842881355932204,
+      "prompt_per_second": 257.4474305437377,
+      "predicted_n": 146,
+      "predicted_ms": 4590.311,
+      "predicted_per_token_ms": 31.657317241379307,
+      "predicted_per_second": 31.58827364856107
+    }
+  },
+  "output": "```python\ndef version_compare(left, right):\n    # Convert both strings to version strings with dots\n    left_parts = left.split('.')\n    right_parts = right.split('.')\n    \n    # Compare each part\n    for i in range(max(len(left_parts), len(right_parts))):\n        part_left = left_parts[i] if i < len(left_parts) else '0'\n        part_right = right_parts[i] if i < len(right_parts) else '0'\n        \n        # Compare the parts\n        if part_left < part_right:\n            return -1\n        elif part_left > part_right:\n            return 1\n    \n    # If all parts are equal, return 0\n    return 0\n```",
+  "latency_s": 5.069844400997681,
+  "successful_attempt_latency_s": 5.06984315700538,
+  "attempts": 1,
+  "cache_hit": false
+}

@@ -1,0 +1,66 @@
+{
+  "key": "c51dd15697209a8ab0a5384b4d39e1c4b54a67c6d70379ebda29c0d9e069112b",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "A test set has 80 easy tasks and 40 hard tasks. A model passes 75% of easy tasks and 30% of hard tasks. What percentage of all tasks does it pass?\nFinish with a line: Answer: <number> (decimal, no units)."
+      }
+    ],
+    "params": {
+      "temperature": 0.7,
+      "seed": 20261111,
+      "max_tokens": 400,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "A model passes 75% of easy tasks and 30% of hard tasks. The total number of tasks is 80 + 40 = 120. The total percentage it passes is:\n\n$$\n(75\\% \\times 80) + (30\\% \\times 40) = 60 + 12 = 72\\%\n$$\n\nAnswer: 72.00 (decimal, no units)."
+        }
+      }
+    ],
+    "created": 1794248212,
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 101,
+      "prompt_tokens": 88,
+      "total_tokens": 189,
+      "prompt_tokens_details": {
+        "cached_tokens": 87
+      }
+    },
+    "id": "chatcmpl-CtsaVNNg7FA4dAiISguHoVyCvM856S4y",
+    "timings": {
+      "cache_n": 87,
+      "prompt_n": 1,
+      "prompt_ms": 26.953,
+      "prompt_per_token_ms": 26.953,
+      "prompt_per_second": 37.101621340852596,
+      "predicted_n": 101,
+      "predicted_ms": 2640.505,
+      "predicted_per_token_ms": 26.405050000000003,
+      "predicted_per_second": 37.871543511563125
+    }
+  },
+  "output": "A model passes 75% of easy tasks and 30% of hard tasks. The total number of tasks is 80 + 40 = 120. The total percentage it passes is:\n\n$$\n(75\\% \\times 80) + (30\\% \\times 40) = 60 + 12 = 72\\%\n$$\n\nAnswer: 72.00 (decimal, no units).",
+  "latency_s": 2.7045905670020147,
+  "successful_attempt_latency_s": 2.7045894710026914,
+  "attempts": 1,
+  "cache_hit": false
+}

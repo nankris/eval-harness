@@ -1,0 +1,66 @@
+{
+  "key": "232402f32651a199707d2c531ebbd2fc021fd793198c2aa63fe9aad2cebc1744",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "A database has 5000 records. On day 1, 12% are deleted and 300 new records are added. On day 2, 10% of the resulting records are deleted and 170 new records are added. How many records remain?\nFinish with a line: Answer: <number> (decimal, no units)."
+      }
+    ],
+    "params": {
+      "temperature": 0.0,
+      "seed": 20261109,
+      "max_tokens": 400,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "On day 1, 12% of 5000 records are deleted:  \n$$ 5000 \\times 0.12 = 600 $$  \nRemaining records:  \n$$ 5000 - 600 = 4400 $$\n\nOn day 2, 10% of 4400 records are deleted:  \n$$ 4400 \\times 0.10 = 440 $$  \nRemaining records:  \n$$ 4400 - 440 = 3960 $$\n\nAnswer: <3960> (decimal, no units)."
+        }
+      }
+    ],
+    "created": 1794247728,
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 141,
+      "prompt_tokens": 105,
+      "total_tokens": 246,
+      "prompt_tokens_details": {
+        "cached_tokens": 19
+      }
+    },
+    "id": "chatcmpl-5vC57Dnfx7cvWXTQ19UwyJuVmpNipKk5",
+    "timings": {
+      "cache_n": 19,
+      "prompt_n": 86,
+      "prompt_ms": 395.569,
+      "prompt_per_token_ms": 4.599639534883721,
+      "prompt_per_second": 217.4083408962785,
+      "predicted_n": 141,
+      "predicted_ms": 4286.639,
+      "predicted_per_token_ms": 30.618850000000002,
+      "predicted_per_second": 32.6596198093658
+    }
+  },
+  "output": "On day 1, 12% of 5000 records are deleted:  \n$$ 5000 \\times 0.12 = 600 $$  \nRemaining records:  \n$$ 5000 - 600 = 4400 $$\n\nOn day 2, 10% of 4400 records are deleted:  \n$$ 4400 \\times 0.10 = 440 $$  \nRemaining records:  \n$$ 4400 - 440 = 3960 $$\n\nAnswer: <3960> (decimal, no units).",
+  "latency_s": 4.717584436002653,
+  "successful_attempt_latency_s": 4.717583716002991,
+  "attempts": 1,
+  "cache_hit": false
+}

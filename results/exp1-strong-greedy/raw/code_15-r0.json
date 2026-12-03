@@ -1,0 +1,63 @@
+{
+  "key": "aad852e1fba01a015babb7b534598ae8918505641c15619bf1c71559aa6d7f22",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "Implement the specified Python function. Handle all edge cases in the contract.\nSignature: stable_top(values, k)\nDocstring: Return at most k distinct integers ranked by descending frequency, breaking frequency ties by first appearance in values. If k <= 0 return [].\nPublic examples:\nstable_top(*[[3, 1, 3, 2, 1, 3], 2]) == [3, 1]\nstable_top(*[[9, 8, 7], 2]) == [9, 8]\nReturn the complete function in one Python code block. Use only the standard library."
+      }
+    ],
+    "params": {
+      "temperature": 0.0,
+      "seed": 20261109,
+      "max_tokens": 600
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```python\ndef stable_top(values, k):\n    \"\"\"\n    Return at most k distinct integers ranked by descending frequency, breaking frequency ties by first appearance in values.\n    If k <= 0 return [].\n    \n    Args:\n        values: List of integers\n        k: Maximum number of distinct integers to return\n        \n    Returns:\n        List of integers ranked by descending frequency, with ties broken by first appearance\n    \"\"\"\n    if k <= 0:\n        return []\n    \n    if not values:\n        return []\n    \n    # Count frequency and track first appearance\n    freq_count = {}\n    first_appearance = {}\n    \n    for i, val in enumerate(values):\n        if val not in freq_count:\n            freq_count[val] = 0\n            first_appearance[val] = i\n        freq_count[val] += 1\n    \n    # Create list of (frequency, first_appearance, value) tuples\n    entries = []\n    for val in freq_count:\n        entries.append((freq_count[val], first_appearance[val], val))\n    \n    # Sort by frequency (descending), then by first appearance (ascending)\n    entries.sort(key=lambda x: (-x[0], x[1]))\n    \n    # Return at most k values\n    result = []\n    for freq, first_appearance, val in entries:\n        if len(result) < k:\n            result.append(val)\n        else:\n            break\n    \n    return result\n```"
+        }
+      }
+    ],
+    "created": 1794249236,
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 294,
+      "prompt_tokens": 149,
+      "total_tokens": 443,
+      "prompt_tokens_details": {
+        "cached_tokens": 19
+      }
+    },
+    "id": "chatcmpl-EB9vEb0G0XJfu8zi6k8bqLQYFU5HLn2F",
+    "timings": {
+      "cache_n": 19,
+      "prompt_n": 130,
+      "prompt_ms": 1765.977,
+      "prompt_per_token_ms": 13.584438461538463,
+      "prompt_per_second": 73.61364275978679,
+      "predicted_n": 294,
+      "predicted_ms": 30011.416,
+      "predicted_per_token_ms": 102.4280409556314,
+      "predicted_per_second": 9.762951538174672
+    }
+  },
+  "output": "```python\ndef stable_top(values, k):\n    \"\"\"\n    Return at most k distinct integers ranked by descending frequency, breaking frequency ties by first appearance in values.\n    If k <= 0 return [].\n    \n    Args:\n        values: List of integers\n        k: Maximum number of distinct integers to return\n        \n    Returns:\n        List of integers ranked by descending frequency, with ties broken by first appearance\n    \"\"\"\n    if k <= 0:\n        return []\n    \n    if not values:\n        return []\n    \n    # Count frequency and track first appearance\n    freq_count = {}\n    first_appearance = {}\n    \n    for i, val in enumerate(values):\n        if val not in freq_count:\n            freq_count[val] = 0\n            first_appearance[val] = i\n        freq_count[val] += 1\n    \n    # Create list of (frequency, first_appearance, value) tuples\n    entries = []\n    for val in freq_count:\n        entries.append((freq_count[val], first_appearance[val], val))\n    \n    # Sort by frequency (descending), then by first appearance (ascending)\n    entries.sort(key=lambda x: (-x[0], x[1]))\n    \n    # Return at most k values\n    result = []\n    for freq, first_appearance, val in entries:\n        if len(result) < k:\n            result.append(val)\n        else:\n            break\n    \n    return result\n```",
+  "latency_s": 31.864794042005087,
+  "successful_attempt_latency_s": 31.86479099599819,
+  "attempts": 1,
+  "cache_hit": false
+}

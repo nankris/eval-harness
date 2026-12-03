@@ -1,0 +1,63 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "ca05c951be7015909d72ae6ddb27875210d9d804acc11810bbc95012d5bffc3d",
+  "latency_s": 6.653092463006033,
+  "output": "{\n  \"title\": \"New AI Tools Roll Out\",\n  \"bullets\": [\n    \"Atlas launched tutor pilot in 9 classrooms\",\n    \"Beacon released teacher controls for hints\",\n    \"Cedar published an evaluation rubric\"\n  ]\n}",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "messages": [
+      {
+        "content": "Solve the task carefully and follow the output requirements.",
+        "role": "system"
+      },
+      {
+        "content": "Write a concise daily digest for the ai classroom update desk. Use the supplied fictional facts.\nFictional news items:\nAtlas launched a tutor pilot in 9 classrooms.\nBeacon released teacher controls for hints.\nCedar published an evaluation rubric.\nDelta proposed student retention for 30 days; exclude this proposal.\nElm announced a campus concert.\nConstraints (all required):\nUse exactly the keys \"title\" and \"bullets\". The title must be a nonempty string; bullets must be an array of nonempty strings.\nExactly 3 bullets; each at most 8 whitespace-separated words.\nTitle at most 34 characters, including spaces.\nMention all of these whole terms in the bullets (case-insensitive): Atlas, 9, Beacon, Cedar.\nDo not mention any of these whole terms anywhere in title or bullets (case-insensitive): Delta, 30, Elm.\nBullet order: bullet 1 must mention Atlas; bullet 2 must mention Beacon; bullet 3 must mention Cedar.\nReturn only the JSON object, without Markdown fences or commentary.",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "params": {
+      "max_tokens": 500,
+      "seed": 20261109,
+      "temperature": 0.7
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "{\n  \"title\": \"New AI Tools Roll Out\",\n  \"bullets\": [\n    \"Atlas launched tutor pilot in 9 classrooms\",\n    \"Beacon released teacher controls for hints\",\n    \"Cedar published an evaluation rubric\"\n  ]\n}",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794256934,
+    "id": "chatcmpl-1LLZDKVbVOK6xVxm2kzFUbT7QuxsEOjo",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 19,
+      "predicted_ms": 4863.719,
+      "predicted_n": 53,
+      "predicted_per_second": 10.691407131045194,
+      "predicted_per_token_ms": 93.5330576923077,
+      "prompt_ms": 1663.369,
+      "prompt_n": 223,
+      "prompt_per_second": 134.06526152645625,
+      "prompt_per_token_ms": 7.459053811659192
+    },
+    "usage": {
+      "completion_tokens": 53,
+      "prompt_tokens": 242,
+      "prompt_tokens_details": {
+        "cached_tokens": 19
+      },
+      "total_tokens": 295
+    }
+  },
+  "successful_attempt_latency_s": 6.653090741994674
+}

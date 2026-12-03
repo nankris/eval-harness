@@ -1,0 +1,66 @@
+{
+  "key": "a52b00833234eda8da67b327ae3ffd901dd5e178892ace1cd3fbc403ed7939e4",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "Write a concise daily digest for the edge deployment notes desk. Use the supplied fictional facts.\nFictional news items:\nLagoon ran an offline assistant on 2 gigabytes of memory.\nMarsh reduced package size to 90 megabytes.\nNectar added local audit logs.\nOsprey released rollback tooling.\nPebble announced a cloud-only demo, outside this brief.\nRaven revealed a new company slogan.\nConstraints (all required):\nUse exactly the keys \"title\" and \"bullets\". The title must be a nonempty string; bullets must be an array of nonempty strings.\nExactly 4 bullets; each at most 6 whitespace-separated words.\nTitle at most 28 characters, including spaces.\nMention all of these whole terms in the bullets (case-insensitive): Lagoon, 2, Marsh, 90, Nectar, Osprey.\nDo not mention any of these whole terms anywhere in title or bullets (case-insensitive): Pebble, Raven.\nBullet order: bullet 1 must mention Lagoon; bullet 2 must mention Marsh; bullet 3 must mention Nectar; bullet 4 must mention Osprey.\nTitle must start with the exact case-sensitive prefix \"Brief:\".\nReturn only the JSON object, without Markdown fences or commentary."
+      }
+    ],
+    "params": {
+      "temperature": 0.7,
+      "seed": 20261110,
+      "max_tokens": 500,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"title\": \"Brief: Edge Deployment Notes\",\n  \"bullets\": [\n    \"Lagoon ran an offline assistant on 2 gigabytes of memory.\",\n    \"Marsh reduced package size to 90 megabytes.\",\n    \"Nectar added local audit logs.\",\n    \"Osprey released rollback tooling.\"\n  ]\n}"
+        }
+      }
+    ],
+    "created": 1794248067,
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 70,
+      "prompt_tokens": 291,
+      "total_tokens": 361,
+      "prompt_tokens_details": {
+        "cached_tokens": 290
+      }
+    },
+    "id": "chatcmpl-nSEXcbgKB0lLqon6uu9Ywjgsni1eW1qQ",
+    "timings": {
+      "cache_n": 290,
+      "prompt_n": 1,
+      "prompt_ms": 34.779,
+      "prompt_per_token_ms": 34.779,
+      "prompt_per_second": 28.752983121998906,
+      "predicted_n": 70,
+      "predicted_ms": 2408.255,
+      "predicted_per_token_ms": 34.9022463768116,
+      "predicted_per_second": 28.651450946847405
+    }
+  },
+  "output": "{\n  \"title\": \"Brief: Edge Deployment Notes\",\n  \"bullets\": [\n    \"Lagoon ran an offline assistant on 2 gigabytes of memory.\",\n    \"Marsh reduced package size to 90 megabytes.\",\n    \"Nectar added local audit logs.\",\n    \"Osprey released rollback tooling.\"\n  ]\n}",
+  "latency_s": 2.482112726000196,
+  "successful_attempt_latency_s": 2.4821118939944427,
+  "attempts": 1,
+  "cache_hit": false
+}

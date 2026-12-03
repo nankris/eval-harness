@@ -1,0 +1,66 @@
+{
+  "key": "0abbbf5fc4dd3efadadb9b66ebdac0e6b924cefad77bad18232205f07ac9808a",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "A file shrinks by 20%, then grows by 25%, then shrinks by 10%. Its final size is 450 MB. What was its original size in MB?\nFinish with a line: Answer: <number> (decimal, no units)."
+      }
+    ],
+    "params": {
+      "temperature": 0.7,
+      "seed": 20261110,
+      "max_tokens": 400,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let $ x $ be the original size of the file in MB. After the first operation, the file shrinks by 20%, so the size becomes $ 0.8x $. Then, it grows by 25%, making it $ 1.25 \\times 0.8x = 1.0x $. Finally, it shrinks by 10%, so the size is $ 0.9 \\times 1.0x = 0.9x $.\n\nWe are told that the final size is 450 MB, so:\n\n$$\n0.9x = 450\n$$\n\nSolving for $ x $:\n\n$$\nx = \\frac{450}{0.9} = 500\n$$\n\nAnswer: 500.0 (decimal, no units)."
+        }
+      }
+    ],
+    "created": 1794248088,
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 179,
+      "prompt_tokens": 86,
+      "total_tokens": 265,
+      "prompt_tokens_details": {
+        "cached_tokens": 19
+      }
+    },
+    "id": "chatcmpl-bEPXQ70sMUjUTWiU1uz7Qd8UohIcIQjV",
+    "timings": {
+      "cache_n": 19,
+      "prompt_n": 67,
+      "prompt_ms": 365.572,
+      "prompt_per_token_ms": 5.456298507462686,
+      "prompt_per_second": 183.2744302080028,
+      "predicted_n": 179,
+      "predicted_ms": 5490.724,
+      "predicted_per_token_ms": 30.84676404494382,
+      "predicted_per_second": 32.41831131923586
+    }
+  },
+  "output": "Let $ x $ be the original size of the file in MB. After the first operation, the file shrinks by 20%, so the size becomes $ 0.8x $. Then, it grows by 25%, making it $ 1.25 \\times 0.8x = 1.0x $. Finally, it shrinks by 10%, so the size is $ 0.9 \\times 1.0x = 0.9x $.\n\nWe are told that the final size is 450 MB, so:\n\n$$\n0.9x = 450\n$$\n\nSolving for $ x $:\n\n$$\nx = \\frac{450}{0.9} = 500\n$$\n\nAnswer: 500.0 (decimal, no units).",
+  "latency_s": 5.900167845997203,
+  "successful_attempt_latency_s": 5.900165444996674,
+  "attempts": 1,
+  "cache_hit": false
+}

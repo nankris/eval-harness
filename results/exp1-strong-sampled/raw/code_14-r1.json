@@ -1,0 +1,63 @@
+{
+  "key": "8ce8ea8bdfe3e848e09df3c0cf3118f84ce2e40118214c3de7e0ce1176a84cee",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "Implement the specified Python function. Handle all edge cases in the contract.\nSignature: best_streak(values)\nDocstring: Return the largest sum of a nonempty contiguous subarray. For empty input return None. Integers may all be negative.\nPublic examples:\nbest_streak(*[[2, -3, 4, 5, -2]]) == 9\nbest_streak(*[[1, 2, 3]]) == 6\nReturn the complete function in one Python code block. Use only the standard library."
+      }
+    ],
+    "params": {
+      "temperature": 0.7,
+      "seed": 20261110,
+      "max_tokens": 600
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```python\ndef best_streak(values):\n    \"\"\"\n    Return the largest sum of a nonempty contiguous subarray.\n    \n    For empty input return None. Integers may all be negative.\n    \n    Args:\n        values: A list of integers\n        \n    Returns:\n        int: The maximum sum of a contiguous subarray, or None if input is empty\n    \"\"\"\n    if not values:\n        return None\n    \n    max_sum = values[0]\n    current_sum = values[0]\n    \n    for i in range(1, len(values)):\n        # Either extend the existing subarray or start a new one\n        current_sum = max(values[i], current_sum + values[i])\n        # Update the maximum sum if current sum is larger\n        max_sum = max(max_sum, current_sum)\n    \n    return max_sum\n```"
+        }
+      }
+    ],
+    "created": 1794259652,
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 171,
+      "prompt_tokens": 132,
+      "total_tokens": 303,
+      "prompt_tokens_details": {
+        "cached_tokens": 19
+      }
+    },
+    "id": "chatcmpl-NS7BGXt0QLuy8sOMiOTM68TCDAnvkWzg",
+    "timings": {
+      "cache_n": 19,
+      "prompt_n": 113,
+      "prompt_ms": 829.971,
+      "prompt_per_token_ms": 7.344876106194691,
+      "prompt_per_second": 136.14933533822267,
+      "predicted_n": 171,
+      "predicted_ms": 14916.646,
+      "predicted_per_token_ms": 87.74497647058824,
+      "predicted_per_second": 11.39666383448397
+    }
+  },
+  "output": "```python\ndef best_streak(values):\n    \"\"\"\n    Return the largest sum of a nonempty contiguous subarray.\n    \n    For empty input return None. Integers may all be negative.\n    \n    Args:\n        values: A list of integers\n        \n    Returns:\n        int: The maximum sum of a contiguous subarray, or None if input is empty\n    \"\"\"\n    if not values:\n        return None\n    \n    max_sum = values[0]\n    current_sum = values[0]\n    \n    for i in range(1, len(values)):\n        # Either extend the existing subarray or start a new one\n        current_sum = max(values[i], current_sum + values[i])\n        # Update the maximum sum if current sum is larger\n        max_sum = max(max_sum, current_sum)\n    \n    return max_sum\n```",
+  "latency_s": 15.808762685999682,
+  "successful_attempt_latency_s": 15.80876056499983,
+  "attempts": 1,
+  "cache_hit": false
+}

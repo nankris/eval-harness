@@ -1,0 +1,63 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "e7b668bd550d7643ecd81497ac073d12786a67f114fbb66feb83608e5fb7619d",
+  "latency_s": 179.21089337900048,
+  "output": "We are given:\n\n- A sensor clock **gains 3 seconds per real hour**.\n- It is synchronized at **noon Monday**.\n- We want to know the **total gain** in seconds at **06:00 Wednesday real time**.\n\n---\n\n### Step 1: Calculate the time span from noon Monday to 06:00 Wednesday\n\n- **Monday noon** to **Tuesday noon** = 24 hours\n- **Tuesday noon** to **Wednesday noon** = 24 hours\n- From **Wednesday noon** to **06:00 Wednesday** = 6 hours **before** noon → so we go back 6 hours\n\nSo total real time from **Monday noon to 06:00 Wednesday**:\n\n= (24 + 24) - 6 = **42 hours**\n\n---\n\n### Step 2: Compute total gain\n\nThe clock gains **3 seconds per real hour**.\n\nSo over 42 real hours:\n\nTotal gain = 3 seconds/hour × 42 hours = **126 seconds**\n\n---\n\nAnswer: 126",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "messages": [
+      {
+        "content": "Solve the task carefully and follow the output requirements.",
+        "role": "system"
+      },
+      {
+        "content": "A sensor clock gains 3 seconds per real hour. It is synchronized at noon Monday. What is its total gain in seconds at 06:00 Wednesday real time?\nFinish with a line: Answer: <number> (decimal, no units).",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "params": {
+      "max_tokens": 400,
+      "seed": 20261109,
+      "temperature": 0.7
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "We are given:\n\n- A sensor clock **gains 3 seconds per real hour**.\n- It is synchronized at **noon Monday**.\n- We want to know the **total gain** in seconds at **06:00 Wednesday real time**.\n\n---\n\n### Step 1: Calculate the time span from noon Monday to 06:00 Wednesday\n\n- **Monday noon** to **Tuesday noon** = 24 hours\n- **Tuesday noon** to **Wednesday noon** = 24 hours\n- From **Wednesday noon** to **06:00 Wednesday** = 6 hours **before** noon → so we go back 6 hours\n\nSo total real time from **Monday noon to 06:00 Wednesday**:\n\n= (24 + 24) - 6 = **42 hours**\n\n---\n\n### Step 2: Compute total gain\n\nThe clock gains **3 seconds per real hour**.\n\nSo over 42 real hours:\n\nTotal gain = 3 seconds/hour × 42 hours = **126 seconds**\n\n---\n\nAnswer: 126",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794258142,
+    "id": "chatcmpl-u58uE8tzOtYCIg1SWyyv96hfC99THQuy",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 19,
+      "predicted_ms": 178647.384,
+      "predicted_n": 232,
+      "predicted_per_second": 1.2930500006649972,
+      "predicted_per_token_ms": 773.3652987012987,
+      "prompt_ms": 518.702,
+      "prompt_n": 57,
+      "prompt_per_second": 109.88968617819096,
+      "prompt_per_token_ms": 9.100035087719299
+    },
+    "usage": {
+      "completion_tokens": 232,
+      "prompt_tokens": 76,
+      "prompt_tokens_details": {
+        "cached_tokens": 19
+      },
+      "total_tokens": 308
+    }
+  },
+  "successful_attempt_latency_s": 179.2108926620058
+}

@@ -1,0 +1,63 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "2519d1ff9985986edf3a3345651e79d73b3655b91f59d1ae1e465494bd41ac71",
+  "latency_s": 19.990917360999447,
+  "output": "We are given:\n\n- First 1500 requests: 0.04 credits per request  \n- Additional requests (beyond 1500): 0.025 credits per request  \n- Total requests: 2340  \n\n### Step 1: Calculate cost for first 1500 requests  \n$$\n1500 \\times 0.04 = 60 \\text{ credits}\n$$\n\n### Step 2: Calculate number of additional requests  \n$$\n2340 - 1500 = 840 \\text{ requests}\n$$\n\n### Step 3: Cost for additional 840 requests  \n$$\n840 \\times 0.025 = 21 \\text{ credits}\n$$\n\n### Step 4: Total bill  \n$$\n60 + 21 = 81 \\text{ credits}\n$$\n\nAnswer: 81",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "messages": [
+      {
+        "content": "Solve the task carefully and follow the output requirements.",
+        "role": "system"
+      },
+      {
+        "content": "A service bills 0.04 credits per request for the first 1500 requests and 0.025 credits for each additional request. What is the bill for 2340 requests?\nFinish with a line: Answer: <number> (decimal, no units).",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "params": {
+      "max_tokens": 400,
+      "seed": 20261109,
+      "temperature": 0.0
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "We are given:\n\n- First 1500 requests: 0.04 credits per request  \n- Additional requests (beyond 1500): 0.025 credits per request  \n- Total requests: 2340  \n\n### Step 1: Calculate cost for first 1500 requests  \n$$\n1500 \\times 0.04 = 60 \\text{ credits}\n$$\n\n### Step 2: Calculate number of additional requests  \n$$\n2340 - 1500 = 840 \\text{ requests}\n$$\n\n### Step 3: Cost for additional 840 requests  \n$$\n840 \\times 0.025 = 21 \\text{ credits}\n$$\n\n### Step 4: Total bill  \n$$\n60 + 21 = 81 \\text{ credits}\n$$\n\nAnswer: 81",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794248047,
+    "id": "chatcmpl-fOhcLURime0FsAcJa0FazRDgSFqxBwhP",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 19,
+      "predicted_ms": 19295.795,
+      "predicted_n": 200,
+      "predicted_per_second": 10.31312780841629,
+      "predicted_per_token_ms": 96.96379396984923,
+      "prompt_ms": 660.671,
+      "prompt_n": 66,
+      "prompt_per_second": 99.89843658946737,
+      "prompt_per_token_ms": 10.010166666666667
+    },
+    "usage": {
+      "completion_tokens": 200,
+      "prompt_tokens": 85,
+      "prompt_tokens_details": {
+        "cached_tokens": 19
+      },
+      "total_tokens": 285
+    }
+  },
+  "successful_attempt_latency_s": 19.990916710004967
+}

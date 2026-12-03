@@ -1,0 +1,63 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "46012ab0ded0b2829460210329e683746460c077332f3c961a94c42da8f012ff",
+  "latency_s": 14.002661024998815,
+  "output": "{\n  \"title\": \"Infrastructure Updates Today\",\n  \"bullets\": [\n    \"Vale reduced backup recovery to 14 minutes\",\n    \"Willow added 2 availability zones\",\n    \"Xeno resolved storage outage\"\n  ]\n}",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "messages": [
+      {
+        "content": "Solve the task carefully and follow the output requirements.",
+        "role": "system"
+      },
+      {
+        "content": "Write a concise daily digest for the infrastructure watch desk. Use the supplied fictional facts.\nFictional news items:\nVale lowered backup recovery time to 14 minutes.\nWillow added 2 availability zones.\nXeno reported a resolved storage outage.\nYarrow published an energy dashboard.\nZephyr promoted a limited edition mug.\nConstraints (all required):\nUse exactly the keys \"title\" and \"bullets\". The title must be a nonempty string; bullets must be an array of nonempty strings.\nExactly 3 bullets; each at most 8 whitespace-separated words.\nTitle at most 32 characters, including spaces.\nMention all of these whole terms in the bullets (case-insensitive): Vale, 14, Willow, 2, Xeno.\nDo not mention any of these whole terms anywhere in title or bullets (case-insensitive): Zephyr, Yarrow.\nBullet order: bullet 1 must mention Vale; bullet 2 must mention Willow; bullet 3 must mention Xeno.\nReturn only the JSON object, without Markdown fences or commentary.",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "params": {
+      "max_tokens": 500,
+      "seed": 20261109,
+      "temperature": 0.7
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "{\n  \"title\": \"Infrastructure Updates Today\",\n  \"bullets\": [\n    \"Vale reduced backup recovery to 14 minutes\",\n    \"Willow added 2 availability zones\",\n    \"Xeno resolved storage outage\"\n  ]\n}",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794254002,
+    "id": "chatcmpl-rfSt0nPK7s0nriN3oaqVbgOBLoQnbv5w",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 19,
+      "predicted_ms": 11828.546,
+      "predicted_n": 51,
+      "predicted_per_second": 4.227062227259378,
+      "predicted_per_token_ms": 236.57092,
+      "prompt_ms": 2123.058,
+      "prompt_n": 224,
+      "prompt_per_second": 105.50818677586764,
+      "prompt_per_token_ms": 9.4779375
+    },
+    "usage": {
+      "completion_tokens": 51,
+      "prompt_tokens": 243,
+      "prompt_tokens_details": {
+        "cached_tokens": 19
+      },
+      "total_tokens": 294
+    }
+  },
+  "successful_attempt_latency_s": 14.002660218000528
+}

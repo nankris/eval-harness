@@ -1,0 +1,63 @@
+{
+  "key": "f55b7711fb227badec994b018dd00aa236b5a596d6773b7022f84dba749608b3",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "Implement the specified Python function. Handle all edge cases in the contract.\nSignature: sum_between(values, low, high)\nDocstring: Return the sum of integers in values inclusively between low and high. Return 0 when low > high. Do not mutate values.\nPublic examples:\nsum_between(*[[1, 4, 7], 2, 7]) == 11\nsum_between(*[[-3, 0, 3], -3, 0]) == -3\nReturn the complete function in one Python code block. Use only the standard library."
+      }
+    ],
+    "params": {
+      "temperature": 0.7,
+      "seed": 20261111,
+      "max_tokens": 600
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```python\ndef sum_between(values, low, high):\n    \"\"\"\n    Return the sum of integers in values inclusively between low and high.\n    Return 0 when low > high. Do not mutate values.\n    \n    Args:\n        values: A list of integers or a single integer\n        low: The lower bound (inclusive)\n        high: The upper bound (inclusive)\n    \n    Returns:\n        The sum of integers in values that are between low and high (inclusive)\n    \"\"\"\n    # Handle edge case where low > high\n    if low > high:\n        return 0\n    \n    # Convert values to a list if it's a single integer\n    if isinstance(values, int):\n        values = [values]\n    \n    # Sum integers in values that are between low and high (inclusive)\n    total = 0\n    for value in values:\n        if isinstance(value, int) and low <= value <= high:\n            total += value\n    \n    return total\n```"
+        }
+      }
+    ],
+    "created": 1794260327,
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 200,
+      "prompt_tokens": 143,
+      "total_tokens": 343,
+      "prompt_tokens_details": {
+        "cached_tokens": 19
+      }
+    },
+    "id": "chatcmpl-6993Ew18ZxIOEelgWy7B8FMEBh480etF",
+    "timings": {
+      "cache_n": 19,
+      "prompt_n": 124,
+      "prompt_ms": 914.202,
+      "prompt_per_token_ms": 7.372596774193548,
+      "prompt_per_second": 135.63741930120477,
+      "predicted_n": 200,
+      "predicted_ms": 17874.978,
+      "predicted_per_token_ms": 89.82401005025125,
+      "predicted_per_second": 11.132880834874316
+    }
+  },
+  "output": "```python\ndef sum_between(values, low, high):\n    \"\"\"\n    Return the sum of integers in values inclusively between low and high.\n    Return 0 when low > high. Do not mutate values.\n    \n    Args:\n        values: A list of integers or a single integer\n        low: The lower bound (inclusive)\n        high: The upper bound (inclusive)\n    \n    Returns:\n        The sum of integers in values that are between low and high (inclusive)\n    \"\"\"\n    # Handle edge case where low > high\n    if low > high:\n        return 0\n    \n    # Convert values to a list if it's a single integer\n    if isinstance(values, int):\n        values = [values]\n    \n    # Sum integers in values that are between low and high (inclusive)\n    total = 0\n    for value in values:\n        if isinstance(value, int) and low <= value <= high:\n            total += value\n    \n    return total\n```",
+  "latency_s": 18.811848447003285,
+  "successful_attempt_latency_s": 18.811847151999245,
+  "attempts": 1,
+  "cache_hit": false
+}

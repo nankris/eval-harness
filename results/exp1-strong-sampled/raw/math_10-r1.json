@@ -1,0 +1,63 @@
+{
+  "key": "738359e0f76d585ad43131012a42d68ebd292cb921ea7a3b70f1f521e229c429",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "A service bills 0.04 credits per request for the first 1500 requests and 0.025 credits for each additional request. What is the bill for 2340 requests?\nFinish with a line: Answer: <number> (decimal, no units)."
+      }
+    ],
+    "params": {
+      "temperature": 0.7,
+      "seed": 20261110,
+      "max_tokens": 400
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "We are given:\n\n- First 1500 requests: 0.04 credits per request  \n- Each additional request (beyond 1500): 0.025 credits per request  \n- Total requests: 2340  \n\n---\n\nStep 1: Calculate cost for the first 1500 requests  \n$$\n1500 \\times 0.04 = 60 \\text{ credits}\n$$\n\nStep 2: Find number of additional requests  \n$$\n2340 - 1500 = 840 \\text{ requests}\n$$\n\nStep 3: Cost for additional 840 requests  \n$$\n840 \\times 0.025 = 21 \\text{ credits}\n$$\n\nStep 4: Total bill  \n$$\n60 + 21 = 81 \\text{ credits}\n$$\n\nAnswer: 81"
+        }
+      }
+    ],
+    "created": 1794259399,
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 199,
+      "prompt_tokens": 85,
+      "total_tokens": 284,
+      "prompt_tokens_details": {
+        "cached_tokens": 19
+      }
+    },
+    "id": "chatcmpl-jxzhS0S42RFKa1xsOb7GdeEGptQVTKkT",
+    "timings": {
+      "cache_n": 19,
+      "prompt_n": 66,
+      "prompt_ms": 695.212,
+      "prompt_per_token_ms": 10.533515151515152,
+      "prompt_per_second": 94.93507016564732,
+      "predicted_n": 199,
+      "predicted_ms": 17548.736,
+      "predicted_per_token_ms": 88.6299797979798,
+      "predicted_per_second": 11.282863905411762
+    }
+  },
+  "output": "We are given:\n\n- First 1500 requests: 0.04 credits per request  \n- Each additional request (beyond 1500): 0.025 credits per request  \n- Total requests: 2340  \n\n---\n\nStep 1: Calculate cost for the first 1500 requests  \n$$\n1500 \\times 0.04 = 60 \\text{ credits}\n$$\n\nStep 2: Find number of additional requests  \n$$\n2340 - 1500 = 840 \\text{ requests}\n$$\n\nStep 3: Cost for additional 840 requests  \n$$\n840 \\times 0.025 = 21 \\text{ credits}\n$$\n\nStep 4: Total bill  \n$$\n60 + 21 = 81 \\text{ credits}\n$$\n\nAnswer: 81",
+  "latency_s": 18.276062719000038,
+  "successful_attempt_latency_s": 18.276061024000228,
+  "attempts": 1,
+  "cache_hit": false
+}

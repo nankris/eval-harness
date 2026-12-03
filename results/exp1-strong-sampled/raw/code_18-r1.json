@@ -1,0 +1,63 @@
+{
+  "key": "b3d0f31d763d5f7b88f6220b364e3c822afeebaca27010882d3a06ef2ef77916",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "Implement the specified Python function. Handle all edge cases in the contract.\nSignature: flatten_paths(tree)\nDocstring: Tree is a dict with string keys and integer leaves or nested dicts. Keys contain no dots. Return a dict mapping dot-joined leaf paths to values. Empty nested dicts contribute no entries.\nPublic examples:\nflatten_paths(*[{'a': {'b': 2}, 'c': 3}]) == {'a.b': 2, 'c': 3}\nflatten_paths(*[{'x': 1}]) == {'x': 1}\nReturn the complete function in one Python code block. Use only the standard library."
+      }
+    ],
+    "params": {
+      "temperature": 0.7,
+      "seed": 20261110,
+      "max_tokens": 600
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```python\ndef flatten_paths(tree):\n    \"\"\"\n    Convert a nested dictionary into a flat dictionary where keys are dot-joined paths.\n    \n    Args:\n        tree: A dictionary with string keys and either integer leaves or nested dictionaries.\n              Keys contain no dots.\n    \n    Returns:\n        A dictionary mapping dot-joined leaf paths to values. Empty nested dictionaries contribute no entries.\n    \n    Examples:\n        flatten_paths({'a': {'b': 2}, 'c': 3}) == {'a.b': 2, 'c': 3}\n        flatten_paths({'x': 1}) == {'x': 1}\n    \"\"\"\n    result = {}\n    \n    def traverse(node, path=\"\"):\n        if isinstance(node, dict):\n            for key, value in node.items():\n                new_path = path + \".\" + key if path else key\n                if isinstance(value, dict):\n                    traverse(value, new_path)\n                else:\n                    result[new_path] = value\n        # If node is not a dict, it's a leaf (value), so we add it to result\n        # This handles the case where we have a leaf value at the top level\n    \n    traverse(tree)\n    return result\n```"
+        }
+      }
+    ],
+    "created": 1794260138,
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 248,
+      "prompt_tokens": 156,
+      "total_tokens": 404,
+      "prompt_tokens_details": {
+        "cached_tokens": 19
+      }
+    },
+    "id": "chatcmpl-iuspsJymWhRSf8NBnV23LbrMagpic0Uk",
+    "timings": {
+      "cache_n": 19,
+      "prompt_n": 137,
+      "prompt_ms": 1074.756,
+      "prompt_per_token_ms": 7.8449343065693435,
+      "prompt_per_second": 127.47079337077439,
+      "predicted_n": 248,
+      "predicted_ms": 22819.993,
+      "predicted_per_token_ms": 92.38863562753036,
+      "predicted_per_second": 10.823842058146118
+    }
+  },
+  "output": "```python\ndef flatten_paths(tree):\n    \"\"\"\n    Convert a nested dictionary into a flat dictionary where keys are dot-joined paths.\n    \n    Args:\n        tree: A dictionary with string keys and either integer leaves or nested dictionaries.\n              Keys contain no dots.\n    \n    Returns:\n        A dictionary mapping dot-joined leaf paths to values. Empty nested dictionaries contribute no entries.\n    \n    Examples:\n        flatten_paths({'a': {'b': 2}, 'c': 3}) == {'a.b': 2, 'c': 3}\n        flatten_paths({'x': 1}) == {'x': 1}\n    \"\"\"\n    result = {}\n    \n    def traverse(node, path=\"\"):\n        if isinstance(node, dict):\n            for key, value in node.items():\n                new_path = path + \".\" + key if path else key\n                if isinstance(value, dict):\n                    traverse(value, new_path)\n                else:\n                    result[new_path] = value\n        # If node is not a dict, it's a leaf (value), so we add it to result\n        # This handles the case where we have a leaf value at the top level\n    \n    traverse(tree)\n    return result\n```",
+  "latency_s": 23.93919052399724,
+  "successful_attempt_latency_s": 23.9391888320024,
+  "attempts": 1,
+  "cache_hit": false
+}

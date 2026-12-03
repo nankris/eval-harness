@@ -1,0 +1,63 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "02c9fc2ae9bad76018d7e27172699227a5be74d944c9c06dcf9ca90046540790",
+  "latency_s": 167.94581949100393,
+  "output": "```python\ndef sum_between(values, low, high):\n    \"\"\"\n    Return the sum of integers in values inclusively between low and high.\n    Return 0 when low > high. Do not mutate values.\n    \n    Args:\n        values: A list of integers or a single integer\n        low: The lower bound (inclusive)\n        high: The upper bound (inclusive)\n    \n    Returns:\n        The sum of integers in values that are between low and high (inclusive)\n    \"\"\"\n    # Handle edge case where low > high\n    if low > high:\n        return 0\n    \n    # Convert values to a list if it's already a single integer\n    if isinstance(values, int):\n        values = [values]\n    \n    # Sum values that are between low and high (inclusive)\n    total = 0\n    for value in values:\n        if low <= value <= high:\n            total += value\n    \n    return total\n```",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "messages": [
+      {
+        "content": "Solve the task carefully and follow the output requirements.",
+        "role": "system"
+      },
+      {
+        "content": "Implement the specified Python function. Handle all edge cases in the contract.\nSignature: sum_between(values, low, high)\nDocstring: Return the sum of integers in values inclusively between low and high. Return 0 when low > high. Do not mutate values.\nPublic examples:\nsum_between(*[[1, 4, 7], 2, 7]) == 11\nsum_between(*[[-3, 0, 3], -3, 0]) == -3\nReturn the complete function in one Python code block. Use only the standard library.",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "params": {
+      "max_tokens": 600,
+      "seed": 20261109,
+      "temperature": 0.7
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "```python\ndef sum_between(values, low, high):\n    \"\"\"\n    Return the sum of integers in values inclusively between low and high.\n    Return 0 when low > high. Do not mutate values.\n    \n    Args:\n        values: A list of integers or a single integer\n        low: The lower bound (inclusive)\n        high: The upper bound (inclusive)\n    \n    Returns:\n        The sum of integers in values that are between low and high (inclusive)\n    \"\"\"\n    # Handle edge case where low > high\n    if low > high:\n        return 0\n    \n    # Convert values to a list if it's already a single integer\n    if isinstance(values, int):\n        values = [values]\n    \n    # Sum values that are between low and high (inclusive)\n    total = 0\n    for value in values:\n        if low <= value <= high:\n            total += value\n    \n    return total\n```",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794250140,
+    "id": "chatcmpl-VhwzoAIyD2CXAnWwqyKHHNevLZ4rEZmt",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 19,
+      "predicted_ms": 166047.608,
+      "predicted_n": 193,
+      "predicted_per_second": 1.156294886223233,
+      "predicted_per_token_ms": 864.8312916666667,
+      "prompt_ms": 1874.062,
+      "prompt_n": 124,
+      "prompt_per_second": 66.16643419481319,
+      "prompt_per_token_ms": 15.11340322580645
+    },
+    "usage": {
+      "completion_tokens": 193,
+      "prompt_tokens": 143,
+      "prompt_tokens_details": {
+        "cached_tokens": 19
+      },
+      "total_tokens": 336
+    }
+  },
+  "successful_attempt_latency_s": 167.94581892000133
+}

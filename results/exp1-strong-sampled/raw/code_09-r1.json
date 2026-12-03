@@ -1,0 +1,63 @@
+{
+  "key": "c4bf8d13cbb7f951b2496cd9a6be3da5ed0d28ae303e4ba19211fc44a050d8b3",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "Implement the specified Python function. Handle all edge cases in the contract.\nSignature: version_compare(left, right)\nDocstring: Versions contain nonnegative decimal components separated by dots. Compare numerically, padding missing trailing components with zeros. Return -1, 0, or 1.\nPublic examples:\nversion_compare(*['1.2', '1.10']) == -1\nversion_compare(*['2.0', '2']) == 0\nReturn the complete function in one Python code block. Use only the standard library."
+      }
+    ],
+    "params": {
+      "temperature": 0.7,
+      "seed": 20261110,
+      "max_tokens": 600
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```python\ndef version_compare(left, right):\n    \"\"\"\n    Compare two version strings numerically.\n    \n    Versions contain nonnegative decimal components separated by dots.\n    Missing trailing components are padded with zeros.\n    Return -1 if left < right, 0 if left == right, 1 if left > right.\n    \n    Args:\n        left: String version (e.g., '1.2')\n        right: String version (e.g., '1.10')\n    \n    Returns:\n        -1 if left < right, 0 if equal, 1 if left > right\n    \"\"\"\n    # Split versions into components\n    left_components = left.split('.')\n    right_components = right.split('.')\n    \n    # Pad both versions with zeros to the same length\n    max_len = max(len(left_components), len(right_components))\n    left_padded = [int(x) if x else 0 for x in left_components] + [0] * (max_len - len(left_components))\n    right_padded = [int(x) if x else 0 for x in right_components] + [0] * (max_len - len(right_components))\n    \n    # Compare each component numerically\n    for i in range(max_len):\n        if left_padded[i] < right_padded[i]:\n            return -1\n        elif left_padded[i] > right_padded[i]:\n            return 1\n    \n    # All components are equal\n    return 0\n```"
+        }
+      }
+    ],
+    "created": 1794259373,
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 303,
+      "prompt_tokens": 133,
+      "total_tokens": 436,
+      "prompt_tokens_details": {
+        "cached_tokens": 19
+      }
+    },
+    "id": "chatcmpl-h1XxZIwEDOKZ54ZKnnt1p4xdtPQu3ecx",
+    "timings": {
+      "cache_n": 19,
+      "prompt_n": 114,
+      "prompt_ms": 904.56,
+      "prompt_per_token_ms": 7.934736842105263,
+      "prompt_per_second": 126.02812417086761,
+      "predicted_n": 303,
+      "predicted_ms": 28602.849,
+      "predicted_per_token_ms": 94.71142052980132,
+      "predicted_per_second": 10.558388781481174
+    }
+  },
+  "output": "```python\ndef version_compare(left, right):\n    \"\"\"\n    Compare two version strings numerically.\n    \n    Versions contain nonnegative decimal components separated by dots.\n    Missing trailing components are padded with zeros.\n    Return -1 if left < right, 0 if left == right, 1 if left > right.\n    \n    Args:\n        left: String version (e.g., '1.2')\n        right: String version (e.g., '1.10')\n    \n    Returns:\n        -1 if left < right, 0 if equal, 1 if left > right\n    \"\"\"\n    # Split versions into components\n    left_components = left.split('.')\n    right_components = right.split('.')\n    \n    # Pad both versions with zeros to the same length\n    max_len = max(len(left_components), len(right_components))\n    left_padded = [int(x) if x else 0 for x in left_components] + [0] * (max_len - len(left_components))\n    right_padded = [int(x) if x else 0 for x in right_components] + [0] * (max_len - len(right_components))\n    \n    # Compare each component numerically\n    for i in range(max_len):\n        if left_padded[i] < right_padded[i]:\n            return -1\n        elif left_padded[i] > right_padded[i]:\n            return 1\n    \n    # All components are equal\n    return 0\n```",
+  "latency_s": 29.5456965869962,
+  "successful_attempt_latency_s": 29.545695198998146,
+  "attempts": 1,
+  "cache_hit": false
+}

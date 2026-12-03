@@ -1,0 +1,66 @@
+{
+  "key": "a9f7d97e87e7424a071ded70a96d9d40f634c910c024e8de439014ce6637f4fa",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "Implement the specified Python function. Handle all edge cases in the contract.\nSignature: pair_count(values, target)\nDocstring: Count pairs of distinct indices i < j with values[i] + values[j] == target. Count duplicate values by index, not just unique value pairs.\nPublic examples:\npair_count(*[[1, 2, 3, 4], 5]) == 2\npair_count(*[[2, 2, 2], 4]) == 3\nReturn the complete function in one Python code block. Use only the standard library."
+      }
+    ],
+    "params": {
+      "temperature": 0.7,
+      "seed": 20261111,
+      "max_tokens": 600,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```python\nfrom typing import List, Tuple\n\ndef pair_count(values: List[int], target: int) -> int:\n    \"\"\"\n    Count pairs of distinct indices i < j with values[i] + values[j] == target.\n    \n    Args:\n        values: A list of integers.\n        target: An integer representing the sum to check.\n    \n    Returns:\n        The number of valid pairs (i < j) such that their sum is equal to the target.\n    \"\"\"\n    count = 0\n    n = len(values)\n    for i in range(n):\n        for j in range(i + 1, n):\n            if values[i] + values[j] == target:\n                count += 1\n    return count\n```"
+        }
+      }
+    ],
+    "created": 1794248569,
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 152,
+      "prompt_tokens": 144,
+      "total_tokens": 296,
+      "prompt_tokens_details": {
+        "cached_tokens": 143
+      }
+    },
+    "id": "chatcmpl-QSo5ZEt3ixpWuyc6baoTwNBTWjlJhemu",
+    "timings": {
+      "cache_n": 143,
+      "prompt_n": 1,
+      "prompt_ms": 27.534,
+      "prompt_per_token_ms": 27.534,
+      "prompt_per_second": 36.318733202585896,
+      "predicted_n": 152,
+      "predicted_ms": 4503.835,
+      "predicted_per_token_ms": 29.826721854304637,
+      "predicted_per_second": 33.52698311550046
+    }
+  },
+  "output": "```python\nfrom typing import List, Tuple\n\ndef pair_count(values: List[int], target: int) -> int:\n    \"\"\"\n    Count pairs of distinct indices i < j with values[i] + values[j] == target.\n    \n    Args:\n        values: A list of integers.\n        target: An integer representing the sum to check.\n    \n    Returns:\n        The number of valid pairs (i < j) such that their sum is equal to the target.\n    \"\"\"\n    count = 0\n    n = len(values)\n    for i in range(n):\n        for j in range(i + 1, n):\n            if values[i] + values[j] == target:\n                count += 1\n    return count\n```",
+  "latency_s": 4.618313651997596,
+  "successful_attempt_latency_s": 4.618312086000515,
+  "attempts": 1,
+  "cache_hit": false
+}

@@ -1,0 +1,66 @@
+{
+  "key": "c9dc17726131ffdb640faa9ef641094128e8062bdbfcf1b712096561bfbd45f8",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "Write a concise daily digest for the robotics desk desk. Use the supplied fictional facts.\nFictional news items:\nJuniper tested 6 warehouse robots in a supervised trial.\nKite released a robot safety checklist.\nLumen opened a robotics museum exhibition.\nMica announced a new office lease.\nConstraints (all required):\nUse exactly the keys \"title\" and \"bullets\". The title must be a nonempty string; bullets must be an array of nonempty strings.\nExactly 2 bullets; each at most 10 whitespace-separated words.\nTitle at most 30 characters, including spaces.\nMention all of these whole terms in the bullets (case-insensitive): Juniper, 6, Kite.\nDo not mention any of these whole terms anywhere in title or bullets (case-insensitive): Mica.\nReturn only the JSON object, without Markdown fences or commentary."
+      }
+    ],
+    "params": {
+      "temperature": 0.7,
+      "seed": 20261109,
+      "max_tokens": 500,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"title\":\"Juniper tested 6 warehouse robots in a supervised trial\",\"bullets\":[\"Kite released a robot safety checklist\",\"Lumen opened a robotics museum exhibition\"]}"
+        }
+      }
+    ],
+    "created": 1794247755,
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 35,
+      "prompt_tokens": 206,
+      "total_tokens": 241,
+      "prompt_tokens_details": {
+        "cached_tokens": 205
+      }
+    },
+    "id": "chatcmpl-VVyeGx1Fb9cYmW3N1y0mD62HrX7sOWyM",
+    "timings": {
+      "cache_n": 205,
+      "prompt_n": 1,
+      "prompt_ms": 38.079,
+      "prompt_per_token_ms": 38.079,
+      "prompt_per_second": 26.261193833871687,
+      "predicted_n": 35,
+      "predicted_ms": 1225.028,
+      "predicted_per_token_ms": 36.030235294117645,
+      "predicted_per_second": 27.754467652984257
+    }
+  },
+  "output": "{\"title\":\"Juniper tested 6 warehouse robots in a supervised trial\",\"bullets\":[\"Kite released a robot safety checklist\",\"Lumen opened a robotics museum exhibition\"]}",
+  "latency_s": 1.3109558599971933,
+  "successful_attempt_latency_s": 1.3109547670028405,
+  "attempts": 1,
+  "cache_hit": false
+}

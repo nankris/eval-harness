@@ -1,0 +1,66 @@
+{
+  "key": "e6bbc0995808d6ca4fdf22696c05a477c967b8ac2f69c3fd3544e7adedd0a167",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "Write a concise daily digest for the open tools update desk. Use the supplied fictional facts.\nFictional news items:\nForge published its compiler under an open license.\nGrove added 8 languages to its documentation site.\nHarbor scheduled maintenance for Friday.\nIris teased an unreleased phone case.\nConstraints (all required):\nUse exactly the keys \"title\" and \"bullets\". The title must be a nonempty string; bullets must be an array of nonempty strings.\nExactly 2 bullets; each at most 10 whitespace-separated words.\nTitle at most 32 characters, including spaces.\nMention all of these whole terms in the bullets (case-insensitive): Forge, Grove, 8.\nDo not mention any of these whole terms anywhere in title or bullets (case-insensitive): Iris.\nReturn only the JSON object, without Markdown fences or commentary."
+      }
+    ],
+    "params": {
+      "temperature": 0.7,
+      "seed": 20261109,
+      "max_tokens": 500,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"title\": \"Forge and Grove Update Desk\", \"bullets\": [\"Forge published its compiler under an open license.\", \"Grove added 8 languages to its documentation site.\"]}"
+        }
+      }
+    ],
+    "created": 1794247751,
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 38,
+      "prompt_tokens": 204,
+      "total_tokens": 242,
+      "prompt_tokens_details": {
+        "cached_tokens": 203
+      }
+    },
+    "id": "chatcmpl-pnAGO9ICw8PrVckbBw9qCsFcmnUH97t8",
+    "timings": {
+      "cache_n": 203,
+      "prompt_n": 1,
+      "prompt_ms": 28.715,
+      "prompt_per_token_ms": 28.715,
+      "prompt_per_second": 34.82500435312554,
+      "predicted_n": 38,
+      "predicted_ms": 1053.193,
+      "predicted_per_token_ms": 28.464675675675675,
+      "predicted_per_second": 35.13126274101708
+    }
+  },
+  "output": "{\"title\": \"Forge and Grove Update Desk\", \"bullets\": [\"Forge published its compiler under an open license.\", \"Grove added 8 languages to its documentation site.\"]}",
+  "latency_s": 1.1243710790004116,
+  "successful_attempt_latency_s": 1.124370268000348,
+  "attempts": 1,
+  "cache_hit": false
+}

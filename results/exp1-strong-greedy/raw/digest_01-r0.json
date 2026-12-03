@@ -1,0 +1,63 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "9cd9c90809c7fde5c8baddd6c5ad0b838706a1617e839aed6c430a042eeeceea",
+  "latency_s": 10.167933434997394,
+  "output": "{\n  \"title\": \"AI & Data Center Updates\",\n  \"bullets\": [\n    \"Aster launched a model with 12 languages supported, enhancing global accessibility for researchers using Birch's 3 new regional data centers.\",\n    \"Cobalt reduced inference latency by 18%, supporting efficient operations across Aster's 12-language model and Birch's 3 data center hubs.\"\n  ]\n}",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "messages": [
+      {
+        "content": "Solve the task carefully and follow the output requirements.",
+        "role": "system"
+      },
+      {
+        "content": "Write a concise daily digest for the morning lab notes desk. Use the supplied fictional facts.\nFictional news items:\nAster released a tiny language model with 12 supported languages.\nBirch opened 3 regional data centers for researchers.\nCobalt cut inference latency by 18 percent in its internal benchmark.\nDune announced a gaming headset; omit this consumer item.\nConstraints (all required):\nUse exactly the keys \"title\" and \"bullets\". The title must be a nonempty string; bullets must be an array of nonempty strings.\nExactly 2 bullets; each at most 12 whitespace-separated words.\nTitle at most 40 characters, including spaces.\nMention all of these whole terms in the bullets (case-insensitive): Aster, 12, Birch, 3.\nDo not mention any of these whole terms anywhere in title or bullets (case-insensitive): Dune.\nReturn only the JSON object, without Markdown fences or commentary.",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "params": {
+      "max_tokens": 500,
+      "seed": 20261109,
+      "temperature": 0.0
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "{\n  \"title\": \"AI & Data Center Updates\",\n  \"bullets\": [\n    \"Aster launched a model with 12 languages supported, enhancing global accessibility for researchers using Birch's 3 new regional data centers.\",\n    \"Cobalt reduced inference latency by 18%, supporting efficient operations across Aster's 12-language model and Birch's 3 data center hubs.\"\n  ]\n}",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794247575,
+    "id": "chatcmpl-9p7sDJjsfz211kK8lL5rKROXU0vwydeX",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 19,
+      "predicted_ms": 8382.371,
+      "predicted_n": 84,
+      "predicted_per_second": 9.901733053810194,
+      "predicted_per_token_ms": 100.99242168674698,
+      "prompt_ms": 1717.182,
+      "prompt_n": 204,
+      "prompt_per_second": 118.79928860190708,
+      "prompt_per_token_ms": 8.417558823529411
+    },
+    "usage": {
+      "completion_tokens": 84,
+      "prompt_tokens": 223,
+      "prompt_tokens_details": {
+        "cached_tokens": 19
+      },
+      "total_tokens": 307
+    }
+  },
+  "successful_attempt_latency_s": 10.167932475997077
+}

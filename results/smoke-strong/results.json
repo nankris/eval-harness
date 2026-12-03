@@ -1,0 +1,179 @@
+[
+  {
+    "id": "math_01",
+    "category": "math",
+    "difficulty": "easy",
+    "model": "strong",
+    "model_name": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "base_url": "http://127.0.0.1:8082/v1",
+    "repeat": 0,
+    "temperature": 0.7,
+    "seed": 20261109,
+    "pass": true,
+    "score": 1.0,
+    "latency_s": 79.80925897599809,
+    "prompt_tokens": 71,
+    "completion_tokens": 64,
+    "public_tests_pass": null,
+    "raw_output_path": "/workspace/experiments/eval-harness/results/smoke-strong/raw/math_01-r0.json",
+    "cache_hit": true,
+    "cache_key": "a62307d8000577f4b8c391d8756166e44855df8c9b01bb1a46d0e5f51d828bf7",
+    "timings": {
+      "cache_n": 1,
+      "predicted_ms": 75198.719,
+      "predicted_n": 64,
+      "predicted_per_second": 0.8377802286765018,
+      "predicted_per_token_ms": 1193.6304603174603,
+      "prompt_ms": 4584.991,
+      "prompt_n": 70,
+      "prompt_per_second": 15.267205540861475,
+      "prompt_per_token_ms": 65.49987142857142
+    },
+    "usage": {
+      "completion_tokens": 64,
+      "prompt_tokens": 71,
+      "prompt_tokens_details": {
+        "cached_tokens": 1
+      },
+      "total_tokens": 135
+    },
+    "finish_reason": "stop",
+    "verifier_ms": 0.23965400032466277,
+    "verification": {
+      "pass": true,
+      "score": 1.0,
+      "checks": {
+        "numeric_answer": true
+      },
+      "extracted_number": 137.0,
+      "verifier_ms": 0.23965400032466277
+    },
+    "run_id": "7346b34f3ad7d3cb"
+  },
+  {
+    "id": "code_01",
+    "category": "code",
+    "difficulty": "easy",
+    "model": "strong",
+    "model_name": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "base_url": "http://127.0.0.1:8082/v1",
+    "repeat": 0,
+    "temperature": 0.7,
+    "seed": 20261109,
+    "pass": true,
+    "score": 1.0,
+    "latency_s": 16.245013200998073,
+    "prompt_tokens": 143,
+    "completion_tokens": 196,
+    "public_tests_pass": true,
+    "raw_output_path": "/workspace/experiments/eval-harness/results/smoke-strong/raw/code_01-r0.json",
+    "cache_hit": true,
+    "cache_key": "02c9fc2ae9bad76018d7e27172699227a5be74d944c9c06dcf9ca90046540790",
+    "timings": {
+      "cache_n": 19,
+      "predicted_ms": 15433.603,
+      "predicted_n": 196,
+      "predicted_per_second": 12.634768433527803,
+      "predicted_per_token_ms": 79.14668205128204,
+      "prompt_ms": 792.691,
+      "prompt_n": 124,
+      "prompt_per_second": 156.42917605977613,
+      "prompt_per_token_ms": 6.39266935483871
+    },
+    "usage": {
+      "completion_tokens": 196,
+      "prompt_tokens": 143,
+      "prompt_tokens_details": {
+        "cached_tokens": 19
+      },
+      "total_tokens": 339
+    },
+    "finish_reason": "stop",
+    "verifier_ms": 21.63063799525844,
+    "verification": {
+      "pass": true,
+      "score": 1.0,
+      "checks": {
+        "hidden_1": true,
+        "hidden_2": true,
+        "hidden_3": true,
+        "hidden_4": true,
+        "hidden_5": true,
+        "hidden_6": true
+      },
+      "public_tests_pass": true,
+      "public_checks": [
+        true,
+        true
+      ],
+      "error": null,
+      "verifier_ms": 21.63063799525844
+    },
+    "run_id": "7346b34f3ad7d3cb"
+  },
+  {
+    "id": "digest_01",
+    "category": "digest",
+    "difficulty": "easy",
+    "model": "strong",
+    "model_name": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "base_url": "http://127.0.0.1:8082/v1",
+    "repeat": 0,
+    "temperature": 0.7,
+    "seed": 20261109,
+    "pass": false,
+    "score": 0.9166666666666666,
+    "latency_s": 6.298632466001436,
+    "prompt_tokens": 223,
+    "completion_tokens": 65,
+    "public_tests_pass": null,
+    "raw_output_path": "/workspace/experiments/eval-harness/results/smoke-strong/raw/digest_01-r0.json",
+    "cache_hit": true,
+    "cache_key": "7b82d9ffa70d93d29f54abb86e3374f01ae439d216f2299ce76ee2b4884b78dc",
+    "timings": {
+      "cache_n": 19,
+      "predicted_ms": 4972.976,
+      "predicted_n": 65,
+      "predicted_per_second": 12.869557383747681,
+      "predicted_per_token_ms": 77.70275,
+      "prompt_ms": 1288.872,
+      "prompt_n": 204,
+      "prompt_per_second": 158.2779360557138,
+      "prompt_per_token_ms": 6.3180000000000005
+    },
+    "usage": {
+      "completion_tokens": 65,
+      "prompt_tokens": 223,
+      "prompt_tokens_details": {
+        "cached_tokens": 19
+      },
+      "total_tokens": 288
+    },
+    "finish_reason": "stop",
+    "verifier_ms": 0.27546100318431854,
+    "verification": {
+      "pass": false,
+      "score": 0.9166666666666666,
+      "checks": {
+        "valid_json": true,
+        "exact_keys": true,
+        "title_string": true,
+        "title_length": true,
+        "bullet_strings": true,
+        "bullet_count": true,
+        "word_limit": false,
+        "required:Aster": true,
+        "required:12": true,
+        "required:Birch": true,
+        "required:3": true,
+        "forbidden:Dune": true
+      },
+      "runtime_checks": {
+        "valid_json": true,
+        "bullet_count": true
+      },
+      "verifier_ms": 0.27546100318431854
+    },
+    "run_id": "7346b34f3ad7d3cb"
+  }
+]

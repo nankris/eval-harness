@@ -1,0 +1,66 @@
+{
+  "key": "3ed19f7b77aa69cdbfb9062148d3a8e9429f8279d9f1b7895c1666abf8468f4c",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "Implement the specified Python function. Handle all edge cases in the contract.\nSignature: best_streak(values)\nDocstring: Return the largest sum of a nonempty contiguous subarray. For empty input return None. Integers may all be negative.\nPublic examples:\nbest_streak(*[[2, -3, 4, 5, -2]]) == 9\nbest_streak(*[[1, 2, 3]]) == 6\nReturn the complete function in one Python code block. Use only the standard library."
+      }
+    ],
+    "params": {
+      "temperature": 0.7,
+      "seed": 20261110,
+      "max_tokens": 600,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```python\ndef best_streak(values):\n    if not values:\n        return None\n\n    max_sum = values[0]\n    current_sum = values[0]\n    for i in range(1, len(values)):\n        current_sum += values[i]\n        max_sum = max(max_sum, current_sum)\n\n    return max_sum\n```"
+        }
+      }
+    ],
+    "created": 1794248065,
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 70,
+      "prompt_tokens": 136,
+      "total_tokens": 206,
+      "prompt_tokens_details": {
+        "cached_tokens": 135
+      }
+    },
+    "id": "chatcmpl-2LtaUtJf5U4LZTzYR9L6pr8JvDAUVWbR",
+    "timings": {
+      "cache_n": 135,
+      "prompt_n": 1,
+      "prompt_ms": 26.548,
+      "prompt_per_token_ms": 26.548,
+      "prompt_per_second": 37.66762091306313,
+      "predicted_n": 70,
+      "predicted_ms": 1871.728,
+      "predicted_per_token_ms": 27.12649275362319,
+      "predicted_per_second": 36.86433071471923
+    }
+  },
+  "output": "```python\ndef best_streak(values):\n    if not values:\n        return None\n\n    max_sum = values[0]\n    current_sum = values[0]\n    for i in range(1, len(values)):\n        current_sum += values[i]\n        max_sum = max(max_sum, current_sum)\n\n    return max_sum\n```",
+  "latency_s": 1.9228613300001598,
+  "successful_attempt_latency_s": 1.9228604300005827,
+  "attempts": 1,
+  "cache_hit": false
+}

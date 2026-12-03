@@ -1,0 +1,7 @@
+model,temperature,id,repeats,pass_rate,flip
+cheap,0.7,math_01,1,1,
+cheap,0.7,code_01,1,0,
+cheap,0.7,digest_01,1,0,
+strong,0.7,math_01,1,1,
+strong,0.7,code_01,1,1,
+strong,0.7,digest_01,1,0,

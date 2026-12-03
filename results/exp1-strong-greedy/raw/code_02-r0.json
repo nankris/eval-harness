@@ -1,0 +1,63 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "c6e9eab037ce606d5d3fad65b55725774eeb1d3a098add3309c4df993bafcb26",
+  "latency_s": 17.032311510003638,
+  "output": "```python\ndef collapse_runs(text):\n    \"\"\"\n    Return text with every maximal run of the same character replaced by one character.\n    Case and whitespace are significant.\n    \n    Args:\n        text (str): Input string with potentially repeated characters\n        \n    Returns:\n        str: String with consecutive duplicate characters reduced to a single instance\n        \n    Examples:\n        collapse_runs('aaabbcaa') == 'abca'\n        collapse_runs('book') == 'bok'\n    \"\"\"\n    if not text:\n        return \"\"\n    \n    result = []\n    current_char = text[0]\n    result.append(current_char)\n    \n    for char in text[1:]:\n        if char != current_char:\n            result.append(char)\n            current_char = char\n    \n    return ''.join(result)\n```",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "messages": [
+      {
+        "content": "Solve the task carefully and follow the output requirements.",
+        "role": "system"
+      },
+      {
+        "content": "Implement the specified Python function. Handle all edge cases in the contract.\nSignature: collapse_runs(text)\nDocstring: Return text with every maximal run of the same character replaced by one character. Case and whitespace are significant.\nPublic examples:\ncollapse_runs(*['aaabbcaa']) == 'abca'\ncollapse_runs(*['book']) == 'bok'\nReturn the complete function in one Python code block. Use only the standard library.",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "params": {
+      "max_tokens": 600,
+      "seed": 20261109,
+      "temperature": 0.0
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "```python\ndef collapse_runs(text):\n    \"\"\"\n    Return text with every maximal run of the same character replaced by one character.\n    Case and whitespace are significant.\n    \n    Args:\n        text (str): Input string with potentially repeated characters\n        \n    Returns:\n        str: String with consecutive duplicate characters reduced to a single instance\n        \n    Examples:\n        collapse_runs('aaabbcaa') == 'abca'\n        collapse_runs('book') == 'bok'\n    \"\"\"\n    if not text:\n        return \"\"\n    \n    result = []\n    current_char = text[0]\n    result.append(current_char)\n    \n    for char in text[1:]:\n        if char != current_char:\n            result.append(char)\n            current_char = char\n    \n    return ''.join(result)\n```",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794247600,
+    "id": "chatcmpl-3IOuducFXsNCay5O9HjlzzLGoHTDuJZQ",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 19,
+      "predicted_ms": 16219.82,
+      "predicted_n": 157,
+      "predicted_per_second": 9.617862590337008,
+      "predicted_per_token_ms": 103.97320512820512,
+      "prompt_ms": 787.748,
+      "prompt_n": 92,
+      "prompt_per_second": 116.78861767976561,
+      "prompt_per_token_ms": 8.562478260869566
+    },
+    "usage": {
+      "completion_tokens": 157,
+      "prompt_tokens": 111,
+      "prompt_tokens_details": {
+        "cached_tokens": 19
+      },
+      "total_tokens": 268
+    }
+  },
+  "successful_attempt_latency_s": 17.032309294998413
+}

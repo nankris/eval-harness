@@ -1,0 +1,63 @@
+{
+  "key": "785a57fbd09c5213aadfcc9151c2d3a362ba7a6a5d1a1f99cb0a24fb26c8f1d8",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "Implement the specified Python function. Handle all edge cases in the contract.\nSignature: decode_runs(text)\nDocstring: Decode concatenated runs consisting of a single ASCII letter followed by a positive decimal count (multiple digits allowed, no leading zeros). Empty string decodes to empty string. Return None for any invalid encoding. Counts are at most 100.\nPublic examples:\ndecode_runs(*['a2B3']) == 'aaBBB'\ndecode_runs(*['z1']) == 'z'\nReturn the complete function in one Python code block. Use only the standard library."
+      }
+    ],
+    "params": {
+      "temperature": 0.7,
+      "seed": 20261111,
+      "max_tokens": 600
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```python\ndef decode_runs(text):\n    \"\"\"\n    Decode concatenated runs consisting of a single ASCII letter followed by a positive decimal count.\n    \n    Each run consists of a letter followed by a positive decimal count (1-100), \n    where the letter is repeated count times.\n    \n    Empty string decodes to empty string.\n    Returns None for any invalid encoding.\n    \n    Args:\n        text (str): The encoded string containing letter-count pairs\n        \n    Returns:\n        str: Decoded string, or None if invalid\n    \"\"\"\n    if not text:\n        return \"\"\n    \n    result = []\n    i = 0\n    n = len(text)\n    \n    while i < n:\n        # Check if current character is a letter\n        if not (text[i].isalpha() and text[i].isascii()):\n            return None\n            \n        letter = text[i]\n        i += 1\n        \n        # Extract count (positive decimal, at most 100)\n        count_str = \"\"\n        while i < n and text[i].isdigit():\n            count_str += text[i]\n            i += 1\n        \n        # If no digit found after letter, invalid\n        if not count_str:\n            return None\n            \n        # Convert count to integer\n        try:\n            count = int(count_str)\n        except ValueError:\n            return None\n            \n        # Validate count (must be positive and at most 100)\n        if count <= 0 or count > 100:\n            return None\n            \n        # Append the letter repeated 'count' times\n        result.append(letter * count)\n    \n    return \"\".join(result)\n```"
+        }
+      }
+    ],
+    "created": 1794261101,
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 336,
+      "prompt_tokens": 140,
+      "total_tokens": 476,
+      "prompt_tokens_details": {
+        "cached_tokens": 139
+      }
+    },
+    "id": "chatcmpl-3S1wi79RwjJDFcNBLIav1hX2tploMpFO",
+    "timings": {
+      "cache_n": 139,
+      "prompt_n": 1,
+      "prompt_ms": 95.707,
+      "prompt_per_token_ms": 95.707,
+      "prompt_per_second": 10.448556531915116,
+      "predicted_n": 336,
+      "predicted_ms": 29958.598,
+      "predicted_per_token_ms": 89.42865074626866,
+      "predicted_per_second": 11.182098708357445
+    }
+  },
+  "output": "```python\ndef decode_runs(text):\n    \"\"\"\n    Decode concatenated runs consisting of a single ASCII letter followed by a positive decimal count.\n    \n    Each run consists of a letter followed by a positive decimal count (1-100), \n    where the letter is repeated count times.\n    \n    Empty string decodes to empty string.\n    Returns None for any invalid encoding.\n    \n    Args:\n        text (str): The encoded string containing letter-count pairs\n        \n    Returns:\n        str: Decoded string, or None if invalid\n    \"\"\"\n    if not text:\n        return \"\"\n    \n    result = []\n    i = 0\n    n = len(text)\n    \n    while i < n:\n        # Check if current character is a letter\n        if not (text[i].isalpha() and text[i].isascii()):\n            return None\n            \n        letter = text[i]\n        i += 1\n        \n        # Extract count (positive decimal, at most 100)\n        count_str = \"\"\n        while i < n and text[i].isdigit():\n            count_str += text[i]\n            i += 1\n        \n        # If no digit found after letter, invalid\n        if not count_str:\n            return None\n            \n        # Convert count to integer\n        try:\n            count = int(count_str)\n        except ValueError:\n            return None\n            \n        # Validate count (must be positive and at most 100)\n        if count <= 0 or count > 100:\n            return None\n            \n        # Append the letter repeated 'count' times\n        result.append(letter * count)\n    \n    return \"\".join(result)\n```",
+  "latency_s": 30.16219860399724,
+  "successful_attempt_latency_s": 30.1621960880002,
+  "attempts": 1,
+  "cache_hit": false
+}

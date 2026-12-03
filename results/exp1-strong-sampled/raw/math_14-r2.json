@@ -1,0 +1,63 @@
+{
+  "key": "0ab4e3ce0cf2643e2995a0636cad59528aa91c2af79ca82dd6b7f5ca17239da5",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "A 200-liter coolant mixture contains 30% concentrate. How many liters of pure concentrate must be added to make the mixture 44% concentrate? Assume volumes add.\nFinish with a line: Answer: <number> (decimal, no units)."
+      }
+    ],
+    "params": {
+      "temperature": 0.7,
+      "seed": 20261111,
+      "max_tokens": 400
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "We are given:\n\n- Initial mixture: 200 liters, 30% concentrate.\n- We want to add **pure concentrate** (100% concentrate) to make the mixture **44% concentrate**.\n- Volumes are additive.\n\n---\n\nLet $ x $ = number of liters of pure concentrate to add.\n\n---\n\n**Step 1: Amount of concentrate before adding**\n\nInitial concentrate = $ 30\\% $ of 200 liters =  \n$ 0.30 \\times 200 = 60 $ liters.\n\n---\n\n**After adding $ x $ liters of pure concentrate:**\n\n- Total volume = $ 200 + x $ liters.\n- Total concentrate = $ 60 + x $ liters.\n- We want this to be **44%** of the new total volume.\n\nSo:\n\n$$\n\\frac{60 + x}{200 + x} = 0.44\n$$\n\n---\n\n**Step 2: Solve the equation**\n\n$$\n60 + x = 0.44(200 + x)\n$$\n\n$$\n60 + x = 88 + 0.44x\n$$\n\nSubtract $ 0.44x $ from both sides:\n\n$$\n60 + 0.56x = 88\n$$\n\nSubtract 60:\n\n$$\n0.56x = 28\n$$\n\nDivide by 0.56:\n\n$$\nx = \\frac{28}{0.56} = 50\n$$\n\n---\n\nAnswer: 50"
+        }
+      }
+    ],
+    "created": 1794261142,
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 342,
+      "prompt_tokens": 78,
+      "total_tokens": 420,
+      "prompt_tokens_details": {
+        "cached_tokens": 19
+      }
+    },
+    "id": "chatcmpl-dZJU0FubOL4z79DcT3i281BroNJpCFhJ",
+    "timings": {
+      "cache_n": 19,
+      "prompt_n": 59,
+      "prompt_ms": 481.939,
+      "prompt_per_token_ms": 8.168457627118645,
+      "prompt_per_second": 122.42213226155177,
+      "predicted_n": 342,
+      "predicted_ms": 34723.814,
+      "predicted_per_token_ms": 101.82936656891495,
+      "predicted_per_second": 9.820349803739877
+    }
+  },
+  "output": "We are given:\n\n- Initial mixture: 200 liters, 30% concentrate.\n- We want to add **pure concentrate** (100% concentrate) to make the mixture **44% concentrate**.\n- Volumes are additive.\n\n---\n\nLet $ x $ = number of liters of pure concentrate to add.\n\n---\n\n**Step 1: Amount of concentrate before adding**\n\nInitial concentrate = $ 30\\% $ of 200 liters =  \n$ 0.30 \\times 200 = 60 $ liters.\n\n---\n\n**After adding $ x $ liters of pure concentrate:**\n\n- Total volume = $ 200 + x $ liters.\n- Total concentrate = $ 60 + x $ liters.\n- We want this to be **44%** of the new total volume.\n\nSo:\n\n$$\n\\frac{60 + x}{200 + x} = 0.44\n$$\n\n---\n\n**Step 2: Solve the equation**\n\n$$\n60 + x = 0.44(200 + x)\n$$\n\n$$\n60 + x = 88 + 0.44x\n$$\n\nSubtract $ 0.44x $ from both sides:\n\n$$\n60 + 0.56x = 88\n$$\n\nSubtract 60:\n\n$$\n0.56x = 28\n$$\n\nDivide by 0.56:\n\n$$\nx = \\frac{28}{0.56} = 50\n$$\n\n---\n\nAnswer: 50",
+  "latency_s": 35.240891182998894,
+  "successful_attempt_latency_s": 35.2408888630016,
+  "attempts": 1,
+  "cache_hit": false
+}

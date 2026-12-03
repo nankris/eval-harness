@@ -1,0 +1,63 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "90ee5c81deb8962590be0079962c46ae3cccd7f9824ac041d3cd084fae3542dc",
+  "latency_s": 18.562114305997966,
+  "output": "We are given:\n\n- First 1500 requests: $0.04$ credit per request  \n- Each additional request beyond 1500: $0.025$ credit per request  \n- Total requests: 2340  \n\n### Step 1: Find number of requests beyond 1500  \n$2340 - 1500 = 840$ additional requests\n\n### Step 2: Compute cost for first 1500 requests  \n$1500 \\times 0.04 = 60.00$ credits\n\n### Step 3: Compute cost for 840 additional requests  \n$840 \\times 0.025 = 21.00$ credits\n\n### Step 4: Total bill  \n$60.00 + 21.00 = 81.00$ credits\n\nAnswer: 81.00",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "messages": [
+      {
+        "content": "Solve the task carefully and follow the output requirements.",
+        "role": "system"
+      },
+      {
+        "content": "A service bills 0.04 credits per request for the first 1500 requests and 0.025 credits for each additional request. What is the bill for 2340 requests?\nFinish with a line: Answer: <number> (decimal, no units).",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "params": {
+      "max_tokens": 400,
+      "seed": 20261109,
+      "temperature": 0.7
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "We are given:\n\n- First 1500 requests: $0.04$ credit per request  \n- Each additional request beyond 1500: $0.025$ credit per request  \n- Total requests: 2340  \n\n### Step 1: Find number of requests beyond 1500  \n$2340 - 1500 = 840$ additional requests\n\n### Step 2: Compute cost for first 1500 requests  \n$1500 \\times 0.04 = 60.00$ credits\n\n### Step 3: Compute cost for 840 additional requests  \n$840 \\times 0.025 = 21.00$ credits\n\n### Step 4: Total bill  \n$60.00 + 21.00 = 81.00$ credits\n\nAnswer: 81.00",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794257086,
+    "id": "chatcmpl-cQDr38PtX511HyqWZaglBzasnDanvBzt",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 19,
+      "predicted_ms": 17900.54,
+      "predicted_n": 206,
+      "predicted_per_second": 11.452168482068139,
+      "predicted_per_token_ms": 87.31970731707318,
+      "prompt_ms": 599.384,
+      "prompt_n": 66,
+      "prompt_per_second": 110.11304939738132,
+      "prompt_per_token_ms": 9.081575757575758
+    },
+    "usage": {
+      "completion_tokens": 206,
+      "prompt_tokens": 85,
+      "prompt_tokens_details": {
+        "cached_tokens": 19
+      },
+      "total_tokens": 291
+    }
+  },
+  "successful_attempt_latency_s": 18.562113391999446
+}

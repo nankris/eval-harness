@@ -1,0 +1,66 @@
+{
+  "key": "f0e20cd92864c105b57c99f9b279127d6abe970e57ffc1447ad6f17cb1ca6c24",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "Write a concise daily digest for the infrastructure watch desk. Use the supplied fictional facts.\nFictional news items:\nVale lowered backup recovery time to 14 minutes.\nWillow added 2 availability zones.\nXeno reported a resolved storage outage.\nYarrow published an energy dashboard.\nZephyr promoted a limited edition mug.\nConstraints (all required):\nUse exactly the keys \"title\" and \"bullets\". The title must be a nonempty string; bullets must be an array of nonempty strings.\nExactly 3 bullets; each at most 8 whitespace-separated words.\nTitle at most 32 characters, including spaces.\nMention all of these whole terms in the bullets (case-insensitive): Vale, 14, Willow, 2, Xeno.\nDo not mention any of these whole terms anywhere in title or bullets (case-insensitive): Zephyr, Yarrow.\nBullet order: bullet 1 must mention Vale; bullet 2 must mention Willow; bullet 3 must mention Xeno.\nReturn only the JSON object, without Markdown fences or commentary."
+      }
+    ],
+    "params": {
+      "temperature": 0.7,
+      "seed": 20261110,
+      "max_tokens": 500,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"title\": \"Daily Infrastructure Update\",\n  \"bullets\": [\n    \"Vale lowered backup recovery time to 14 minutes.\",\n    \"Willow added 2 availability zones.\",\n    \"Xeno reported a resolved storage outage.\"\n  ]\n}"
+        }
+      }
+    ],
+    "created": 1794247981,
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 54,
+      "prompt_tokens": 247,
+      "total_tokens": 301,
+      "prompt_tokens_details": {
+        "cached_tokens": 246
+      }
+    },
+    "id": "chatcmpl-7P4u5NobDUS7vE7BEN5TdAvGzMprsoAh",
+    "timings": {
+      "cache_n": 246,
+      "prompt_n": 1,
+      "prompt_ms": 45.546,
+      "prompt_per_token_ms": 45.546,
+      "prompt_per_second": 21.955824880340753,
+      "predicted_n": 54,
+      "predicted_ms": 2970.394,
+      "predicted_per_token_ms": 56.04516981132075,
+      "predicted_per_second": 17.84275082699467
+    }
+  },
+  "output": "{\n  \"title\": \"Daily Infrastructure Update\",\n  \"bullets\": [\n    \"Vale lowered backup recovery time to 14 minutes.\",\n    \"Willow added 2 availability zones.\",\n    \"Xeno reported a resolved storage outage.\"\n  ]\n}",
+  "latency_s": 3.0962225159964873,
+  "successful_attempt_latency_s": 3.0962215540057514,
+  "attempts": 1,
+  "cache_hit": false
+}

@@ -1,0 +1,63 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "d378282093a5dd33c14fddbb9283bb88e799b67dd41c0b7367883cb7509554e2",
+  "latency_s": 11.660188811998523,
+  "output": "{\n  \"title\": \"Security Updates Summary\",\n  \"bullets\": [\n    \"Fjord patched 4 parser defects\",\n    \"Glint rotated signing keys after a drill\",\n    \"Haven published a dependency audit\"\n  ]\n}",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "messages": [
+      {
+        "content": "Solve the task carefully and follow the output requirements.",
+        "role": "system"
+      },
+      {
+        "content": "Write a concise daily digest for the security patch digest desk. Use the supplied fictional facts.\nFictional news items:\nFjord patched 4 parser defects.\nGlint rotated signing keys after a drill.\nHaven published a dependency audit.\nIndigo scheduled an employee picnic.\nJade withdrew an unverified vulnerability rumor.\nConstraints (all required):\nUse exactly the keys \"title\" and \"bullets\". The title must be a nonempty string; bullets must be an array of nonempty strings.\nExactly 3 bullets; each at most 7 whitespace-separated words.\nTitle at most 32 characters, including spaces.\nMention all of these whole terms in the bullets (case-insensitive): Fjord, 4, Glint, Haven.\nDo not mention any of these whole terms anywhere in title or bullets (case-insensitive): Indigo, Jade.\nBullet order: bullet 1 must mention Fjord; bullet 2 must mention Glint; bullet 3 must mention Haven.\nReturn only the JSON object, without Markdown fences or commentary.",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "params": {
+      "max_tokens": 500,
+      "seed": 20261109,
+      "temperature": 0.7
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "{\n  \"title\": \"Security Updates Summary\",\n  \"bullets\": [\n    \"Fjord patched 4 parser defects\",\n    \"Glint rotated signing keys after a drill\",\n    \"Haven published a dependency audit\"\n  ]\n}",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794257012,
+    "id": "chatcmpl-4knIDRtsj4Mk2AkPlBTO6fhT6u9zRdAL",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 19,
+      "predicted_ms": 7756.882,
+      "predicted_n": 51,
+      "predicted_per_second": 6.445888953834801,
+      "predicted_per_token_ms": 155.13764,
+      "prompt_ms": 3388.124,
+      "prompt_n": 220,
+      "prompt_per_second": 64.93268841400139,
+      "prompt_per_token_ms": 15.400563636363636
+    },
+    "usage": {
+      "completion_tokens": 51,
+      "prompt_tokens": 239,
+      "prompt_tokens_details": {
+        "cached_tokens": 19
+      },
+      "total_tokens": 290
+    }
+  },
+  "successful_attempt_latency_s": 11.660186995999538
+}

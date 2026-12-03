@@ -1,0 +1,63 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "3650c8be05ccb5e5b3430f934097f1fd9e6642cef9cc0d336ede020bffcb067b",
+  "latency_s": 6.904458680997777,
+  "output": "{\n  \"title\": \"Daily Lab Updates\",\n  \"bullets\": [\n    \"Prism measured 22 watts\",\n    \"Quill shared thermal tests\",\n    \"Reed shipped 7 samples\"\n  ]\n}",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "messages": [
+      {
+        "content": "Solve the task carefully and follow the output requirements.",
+        "role": "system"
+      },
+      {
+        "content": "Write a concise daily digest for the chip lab report desk. Use the supplied fictional facts.\nFictional news items:\nPrism measured 22 watts on its prototype accelerator.\nQuill shared thermal testing procedures.\nReed shipped 7 engineering samples.\nSpruce projected sales without evidence; exclude the projection.\nThistle opened a staff cafeteria.\nConstraints (all required):\nUse exactly the keys \"title\" and \"bullets\". The title must be a nonempty string; bullets must be an array of nonempty strings.\nExactly 3 bullets; each at most 7 whitespace-separated words.\nTitle at most 30 characters, including spaces.\nMention all of these whole terms in the bullets (case-insensitive): Prism, 22, Quill, Reed, 7.\nDo not mention any of these whole terms anywhere in title or bullets (case-insensitive): Spruce, Thistle.\nBullet order: bullet 1 must mention Prism; bullet 2 must mention Quill; bullet 3 must mention Reed.\nReturn only the JSON object, without Markdown fences or commentary.",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "params": {
+      "max_tokens": 500,
+      "seed": 20261109,
+      "temperature": 0.7
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "{\n  \"title\": \"Daily Lab Updates\",\n  \"bullets\": [\n    \"Prism measured 22 watts\",\n    \"Quill shared thermal tests\",\n    \"Reed shipped 7 samples\"\n  ]\n}",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794257126,
+    "id": "chatcmpl-wQtmFjeoQnvyBdqedWm01ZEDwH0ufc6A",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 19,
+      "predicted_ms": 4500.059,
+      "predicted_n": 47,
+      "predicted_per_second": 10.222088199288052,
+      "predicted_per_token_ms": 97.8273695652174,
+      "prompt_ms": 2347.927,
+      "prompt_n": 225,
+      "prompt_per_second": 95.82921445172698,
+      "prompt_per_token_ms": 10.435231111111111
+    },
+    "usage": {
+      "completion_tokens": 47,
+      "prompt_tokens": 244,
+      "prompt_tokens_details": {
+        "cached_tokens": 19
+      },
+      "total_tokens": 291
+    }
+  },
+  "successful_attempt_latency_s": 6.904457791999448
+}

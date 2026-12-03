@@ -1,0 +1,63 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "bcd21196a19b0db68f632e1182fc2812e0545b1b5d4369f2de4b4c2bb8566040",
+  "latency_s": 21.287645955002517,
+  "output": "```python\ndef pair_count(values, target):\n    \"\"\"\n    Count pairs of distinct indices i < j with values[i] + values[j] == target.\n    Count duplicate values by index, not just unique value pairs.\n    \n    Args:\n        values: List of integers\n        target: Integer target sum for pairs\n        \n    Returns:\n        Integer count of pairs (i, j) where i < j and values[i] + values[j] == target\n    \"\"\"\n    if not values or len(values) < 2:\n        return 0\n    \n    count = 0\n    n = len(values)\n    \n    # Check all pairs where i < j\n    for i in range(n):\n        for j in range(i + 1, n):\n            if values[i] + values[j] == target:\n                count += 1\n    \n    return count\n```",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "messages": [
+      {
+        "content": "Solve the task carefully and follow the output requirements.",
+        "role": "system"
+      },
+      {
+        "content": "Implement the specified Python function. Handle all edge cases in the contract.\nSignature: pair_count(values, target)\nDocstring: Count pairs of distinct indices i < j with values[i] + values[j] == target. Count duplicate values by index, not just unique value pairs.\nPublic examples:\npair_count(*[[1, 2, 3, 4], 5]) == 2\npair_count(*[[2, 2, 2], 4]) == 3\nReturn the complete function in one Python code block. Use only the standard library.",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "params": {
+      "max_tokens": 600,
+      "seed": 20261109,
+      "temperature": 0.7
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "```python\ndef pair_count(values, target):\n    \"\"\"\n    Count pairs of distinct indices i < j with values[i] + values[j] == target.\n    Count duplicate values by index, not just unique value pairs.\n    \n    Args:\n        values: List of integers\n        target: Integer target sum for pairs\n        \n    Returns:\n        Integer count of pairs (i, j) where i < j and values[i] + values[j] == target\n    \"\"\"\n    if not values or len(values) < 2:\n        return 0\n    \n    count = 0\n    n = len(values)\n    \n    # Check all pairs where i < j\n    for i in range(n):\n        for j in range(i + 1, n):\n            if values[i] + values[j] == target:\n                count += 1\n    \n    return count\n```",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794258326,
+    "id": "chatcmpl-o0LKgAv2tKkWXw9HCTHgBtjbPfqcHmAK",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 19,
+      "predicted_ms": 20250.751,
+      "predicted_n": 178,
+      "predicted_per_second": 8.740416589982269,
+      "predicted_per_token_ms": 114.41102259887006,
+      "prompt_ms": 957.698,
+      "prompt_n": 121,
+      "prompt_per_second": 126.34463056203522,
+      "prompt_per_token_ms": 7.914859504132231
+    },
+    "usage": {
+      "completion_tokens": 178,
+      "prompt_tokens": 140,
+      "prompt_tokens_details": {
+        "cached_tokens": 19
+      },
+      "total_tokens": 318
+    }
+  },
+  "successful_attempt_latency_s": 21.28764446200512
+}

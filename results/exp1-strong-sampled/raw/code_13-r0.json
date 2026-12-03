@@ -1,0 +1,63 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "244a3a3ba125a240bc6b62743914779ef6c5bbc7e674b1b4ad55fcc7b07ae1d8",
+  "latency_s": 73.73346709900216,
+  "output": "```python\ndef decode_runs(text):\n    \"\"\"\n    Decode concatenated runs consisting of a single ASCII letter followed by a positive decimal count.\n    \n    Each run consists of a letter followed by a positive decimal count (1-100). \n    The count can have multiple digits (no leading zeros).\n    \n    Examples:\n        decode_runs('a2B3') == 'aaBBB'\n        decode_runs('z1') == 'z'\n    \n    Edge cases:\n        - Empty string returns empty string.\n        - Invalid encoding (e.g., missing letter, invalid count, count > 100, non-digit count) returns None.\n        - Count must be a positive decimal (1-100), no leading zeros.\n    \n    Returns:\n        str: Decoded string, or None if invalid.\n    \"\"\"\n    if not text:\n        return \"\"\n    \n    result = []\n    i = 0\n    n = len(text)\n    \n    while i < n:\n        # Check if we have a letter\n        if not text[i].isalpha():\n            return None\n        \n        letter = text[i]\n        i += 1\n        \n        # Extract count (positive decimal, at most 100)\n        count_str = \"\"\n        while i < n and text[i].isdigit():\n            count_str += text[i]\n            i += 1\n        \n        # If no digits found after letter, invalid\n        if not count_str:\n            return None\n        \n        # Validate count: must be positive, at most 100\n        count = int(count_str)\n        if count <= 0 or count > 100:\n            return None\n        \n        # Append the letter 'count' times\n        result.append(letter * count)\n    \n    return \"\".join(result)\n```",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "messages": [
+      {
+        "content": "Solve the task carefully and follow the output requirements.",
+        "role": "system"
+      },
+      {
+        "content": "Implement the specified Python function. Handle all edge cases in the contract.\nSignature: decode_runs(text)\nDocstring: Decode concatenated runs consisting of a single ASCII letter followed by a positive decimal count (multiple digits allowed, no leading zeros). Empty string decodes to empty string. Return None for any invalid encoding. Counts are at most 100.\nPublic examples:\ndecode_runs(*['a2B3']) == 'aaBBB'\ndecode_runs(*['z1']) == 'z'\nReturn the complete function in one Python code block. Use only the standard library.",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "params": {
+      "max_tokens": 600,
+      "seed": 20261109,
+      "temperature": 0.7
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "```python\ndef decode_runs(text):\n    \"\"\"\n    Decode concatenated runs consisting of a single ASCII letter followed by a positive decimal count.\n    \n    Each run consists of a letter followed by a positive decimal count (1-100). \n    The count can have multiple digits (no leading zeros).\n    \n    Examples:\n        decode_runs('a2B3') == 'aaBBB'\n        decode_runs('z1') == 'z'\n    \n    Edge cases:\n        - Empty string returns empty string.\n        - Invalid encoding (e.g., missing letter, invalid count, count > 100, non-digit count) returns None.\n        - Count must be a positive decimal (1-100), no leading zeros.\n    \n    Returns:\n        str: Decoded string, or None if invalid.\n    \"\"\"\n    if not text:\n        return \"\"\n    \n    result = []\n    i = 0\n    n = len(text)\n    \n    while i < n:\n        # Check if we have a letter\n        if not text[i].isalpha():\n            return None\n        \n        letter = text[i]\n        i += 1\n        \n        # Extract count (positive decimal, at most 100)\n        count_str = \"\"\n        while i < n and text[i].isdigit():\n            count_str += text[i]\n            i += 1\n        \n        # If no digits found after letter, invalid\n        if not count_str:\n            return None\n        \n        # Validate count: must be positive, at most 100\n        count = int(count_str)\n        if count <= 0 or count > 100:\n            return None\n        \n        # Append the letter 'count' times\n        result.append(letter * count)\n    \n    return \"\".join(result)\n```",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794257571,
+    "id": "chatcmpl-eC7Wn8gBzYwYVnFVs5vwmog4PAroacCG",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 19,
+      "predicted_ms": 72556.565,
+      "predicted_n": 367,
+      "predicted_per_second": 5.044340233030601,
+      "predicted_per_token_ms": 198.24198087431694,
+      "prompt_ms": 1115.728,
+      "prompt_n": 121,
+      "prompt_per_second": 108.44937117290235,
+      "prompt_per_token_ms": 9.220892561983472
+    },
+    "usage": {
+      "completion_tokens": 367,
+      "prompt_tokens": 140,
+      "prompt_tokens_details": {
+        "cached_tokens": 19
+      },
+      "total_tokens": 507
+    }
+  },
+  "successful_attempt_latency_s": 73.73346563299856
+}

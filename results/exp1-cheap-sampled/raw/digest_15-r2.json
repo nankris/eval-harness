@@ -1,0 +1,66 @@
+{
+  "key": "68b8863ac4e8ba2ad8dabeb89f4f265371e8530a6c38943442743e5c4b8c31d7",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "Write a concise daily digest for the speech systems watch desk. Use the supplied fictional facts.\nFictional news items:\nSorrel tested speech recognition with 45 speakers.\nTamarind released accent coverage statistics.\nUpland cut median latency to 80 milliseconds.\nVerbena added local transcription export.\nWattle withdrew its accuracy announcement.\nXenia launched a music merchandise store.\nConstraints (all required):\nUse exactly the keys \"title\" and \"bullets\". The title must be a nonempty string; bullets must be an array of nonempty strings.\nExactly 4 bullets; each at most 6 whitespace-separated words.\nTitle at most 28 characters, including spaces.\nMention all of these whole terms in the bullets (case-insensitive): Sorrel, 45, Tamarind, Upland, 80, Verbena.\nDo not mention any of these whole terms anywhere in title or bullets (case-insensitive): Wattle, Xenia.\nBullet order: bullet 1 must mention Sorrel; bullet 2 must mention Tamarind; bullet 3 must mention Upland; bullet 4 must mention Verbena.\nTitle must start with the exact case-sensitive prefix \"Brief:\".\nReturn only the JSON object, without Markdown fences or commentary."
+      }
+    ],
+    "params": {
+      "temperature": 0.7,
+      "seed": 20261111,
+      "max_tokens": 500,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```json\n{\n  \"Brief:\" : \"Sorrel tested speech recognition with 45 speakers.\\nTamarind released accent coverage statistics.\\nUpland cut median latency to 80 milliseconds.\\nVerbena added local transcription export.\",\n  \"bullets\": []\n}\n```"
+        }
+      }
+    ],
+    "created": 1794248530,
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 61,
+      "prompt_tokens": 290,
+      "total_tokens": 351,
+      "prompt_tokens_details": {
+        "cached_tokens": 289
+      }
+    },
+    "id": "chatcmpl-z5sYO2qD8tUYEDxe0ZRRKlrE9rWrKesP",
+    "timings": {
+      "cache_n": 289,
+      "prompt_n": 1,
+      "prompt_ms": 37.585,
+      "prompt_per_token_ms": 37.585,
+      "prompt_per_second": 26.606358919781826,
+      "predicted_n": 61,
+      "predicted_ms": 5524.437,
+      "predicted_per_token_ms": 92.07395,
+      "predicted_per_second": 10.860835230811755
+    }
+  },
+  "output": "```json\n{\n  \"Brief:\" : \"Sorrel tested speech recognition with 45 speakers.\\nTamarind released accent coverage statistics.\\nUpland cut median latency to 80 milliseconds.\\nVerbena added local transcription export.\",\n  \"bullets\": []\n}\n```",
+  "latency_s": 5.64012363999791,
+  "successful_attempt_latency_s": 5.640122318000067,
+  "attempts": 1,
+  "cache_hit": false
+}

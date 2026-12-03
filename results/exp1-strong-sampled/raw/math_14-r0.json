@@ -1,0 +1,63 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "2c35742b51354949772a1ced74a7422f52b349b46681aef919f7865e5bf538db",
+  "latency_s": 57.39415244999691,
+  "output": "We are given:\n\n- Initial mixture: 200 liters, 30% concentrate.\n- We want to add **pure concentrate** (100% concentrate) to make the mixture **44% concentrate**.\n- Volumes are additive.\n\nLet $ x $ = number of liters of pure concentrate to add.\n\n---\n\n**Step 1: Amount of concentrate before adding**\n\nInitial concentrate:  \n$ 0.30 \\times 200 = 60 $ liters\n\nAfter adding $ x $ liters of pure concentrate, the total volume becomes:  \n$ 200 + x $ liters\n\nTotal concentrate after addition:  \n$ 60 + x $ liters\n\nWe want this to be **44%** of the new mixture:\n\n$$\n\\frac{60 + x}{200 + x} = 0.44\n$$\n\n---\n\n**Step 2: Solve the equation**\n\n$$\n60 + x = 0.44(200 + x)\n$$\n\n$$\n60 + x = 88 + 0.44x\n$$\n\nSubtract $ 0.44x $ from both sides:\n\n$$\n60 + 0.56x = 88\n$$\n\nSubtract 60:\n\n$$\n0.56x = 28\n$$\n\nDivide by 0.56:\n\n$$\nx = \\frac{28}{0.56} = 50\n$$\n\n---\n\nAnswer: 50",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "messages": [
+      {
+        "content": "Solve the task carefully and follow the output requirements.",
+        "role": "system"
+      },
+      {
+        "content": "A 200-liter coolant mixture contains 30% concentrate. How many liters of pure concentrate must be added to make the mixture 44% concentrate? Assume volumes add.\nFinish with a line: Answer: <number> (decimal, no units).",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "params": {
+      "max_tokens": 400,
+      "seed": 20261109,
+      "temperature": 0.7
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "We are given:\n\n- Initial mixture: 200 liters, 30% concentrate.\n- We want to add **pure concentrate** (100% concentrate) to make the mixture **44% concentrate**.\n- Volumes are additive.\n\nLet $ x $ = number of liters of pure concentrate to add.\n\n---\n\n**Step 1: Amount of concentrate before adding**\n\nInitial concentrate:  \n$ 0.30 \\times 200 = 60 $ liters\n\nAfter adding $ x $ liters of pure concentrate, the total volume becomes:  \n$ 200 + x $ liters\n\nTotal concentrate after addition:  \n$ 60 + x $ liters\n\nWe want this to be **44%** of the new mixture:\n\n$$\n\\frac{60 + x}{200 + x} = 0.44\n$$\n\n---\n\n**Step 2: Solve the equation**\n\n$$\n60 + x = 0.44(200 + x)\n$$\n\n$$\n60 + x = 88 + 0.44x\n$$\n\nSubtract $ 0.44x $ from both sides:\n\n$$\n60 + 0.56x = 88\n$$\n\nSubtract 60:\n\n$$\n0.56x = 28\n$$\n\nDivide by 0.56:\n\n$$\nx = \\frac{28}{0.56} = 50\n$$\n\n---\n\nAnswer: 50",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794257640,
+    "id": "chatcmpl-tZD6PW7IODDsri8deZKK0pykco8eS3Dy",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 19,
+      "predicted_ms": 56639.755,
+      "predicted_n": 324,
+      "predicted_per_second": 5.702708283254404,
+      "predicted_per_token_ms": 175.35527863777088,
+      "prompt_ms": 644.052,
+      "prompt_n": 59,
+      "prompt_per_second": 91.60750995261252,
+      "prompt_per_token_ms": 10.91613559322034
+    },
+    "usage": {
+      "completion_tokens": 324,
+      "prompt_tokens": 78,
+      "prompt_tokens_details": {
+        "cached_tokens": 19
+      },
+      "total_tokens": 402
+    }
+  },
+  "successful_attempt_latency_s": 57.39415178200579
+}

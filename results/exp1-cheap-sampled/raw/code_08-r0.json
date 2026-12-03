@@ -1,0 +1,66 @@
+{
+  "key": "b5857d17ac306217694f662e1a4dd6c655180a64715a38f2f424ec10f26e4928",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "Implement the specified Python function. Handle all edge cases in the contract.\nSignature: window_peaks(values, width)\nDocstring: Return the maximum of every contiguous window of size width. If width <= 0 or width > len(values), return [].\nPublic examples:\nwindow_peaks(*[[1, 4, 2, 3], 2]) == [4, 4, 3]\nwindow_peaks(*[[5, 1, 7], 3]) == [7]\nReturn the complete function in one Python code block. Use only the standard library."
+      }
+    ],
+    "params": {
+      "temperature": 0.7,
+      "seed": 20261109,
+      "max_tokens": 600,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```python\ndef window_peaks(values, width):\n    \"\"\"\n    Return the maximum of every contiguous window of size `width`.\n\n    Parameters:\n        values (list): List of integers.\n        width (int): The window size.\n\n    Returns:\n        list: A list of maximum values of each contiguous window of size `width`.\n\n    Raises:\n        ValueError: If `width <= 0` or `width > len(values)`.\n\n    Examples:\n        window_peaks(*[[1, 4, 2, 3], 2]) == [4, 4, 3]\n        window_peaks(*[[5, 1, 7], 3]) == [7]\n    \"\"\"\n    if width <= 0 or width > len(values):\n        return []\n    \n    result = []\n    for i in range(len(values) - width + 1):\n        result.append(max(values[i:i + width]))\n    \n    return result\n```"
+        }
+      }
+    ],
+    "created": 1794247813,
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 195,
+      "prompt_tokens": 147,
+      "total_tokens": 342,
+      "prompt_tokens_details": {
+        "cached_tokens": 146
+      }
+    },
+    "id": "chatcmpl-WdsifTF9Kr0oYcOTNzZTRLRgDkpcyXWa",
+    "timings": {
+      "cache_n": 146,
+      "prompt_n": 1,
+      "prompt_ms": 28.608,
+      "prompt_per_token_ms": 28.608,
+      "prompt_per_second": 34.955257270693515,
+      "predicted_n": 195,
+      "predicted_ms": 7934.128,
+      "predicted_per_token_ms": 40.897567010309274,
+      "predicted_per_second": 24.451332269910445
+    }
+  },
+  "output": "```python\ndef window_peaks(values, width):\n    \"\"\"\n    Return the maximum of every contiguous window of size `width`.\n\n    Parameters:\n        values (list): List of integers.\n        width (int): The window size.\n\n    Returns:\n        list: A list of maximum values of each contiguous window of size `width`.\n\n    Raises:\n        ValueError: If `width <= 0` or `width > len(values)`.\n\n    Examples:\n        window_peaks(*[[1, 4, 2, 3], 2]) == [4, 4, 3]\n        window_peaks(*[[5, 1, 7], 3]) == [7]\n    \"\"\"\n    if width <= 0 or width > len(values):\n        return []\n    \n    result = []\n    for i in range(len(values) - width + 1):\n        result.append(max(values[i:i + width]))\n    \n    return result\n```",
+  "latency_s": 8.007369685001322,
+  "successful_attempt_latency_s": 8.007368962003966,
+  "attempts": 1,
+  "cache_hit": false
+}

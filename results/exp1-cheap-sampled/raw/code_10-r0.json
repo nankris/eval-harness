@@ -1,0 +1,66 @@
+{
+  "key": "ed62c3c49f8a20beef0e426b6f0e3a7a10a5112ef70c62f91e3fd07f164bc7f2",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "Implement the specified Python function. Handle all edge cases in the contract.\nSignature: dedupe_latest(values)\nDocstring: Return integers keeping only their last occurrence, in order of those last occurrences.\nPublic examples:\ndedupe_latest(*[[1, 2, 1, 3, 2]]) == [1, 3, 2]\ndedupe_latest(*[[4, 5, 6]]) == [4, 5, 6]\nReturn the complete function in one Python code block. Use only the standard library."
+      }
+    ],
+    "params": {
+      "temperature": 0.7,
+      "seed": 20261109,
+      "max_tokens": 600,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```python\ndef dedupe_latest(values):\n    \"\"\"\n    Return integers keeping only their last occurrence, in order of those last occurrences.\n\n    Args:\n        values: A list of integers.\n\n    Returns:\n        A list containing only the integers that appear at their last occurrence, in order.\n\n    Examples:\n        dedupe_latest(*[[1, 2, 1, 3, 2]]) == [1, 3, 2]\n        dedupe_latest(*[[4, 5, 6]]) == [4, 5, 6]\n    \"\"\"\n    result = []\n    seen = set()\n    for num in values:\n        if num not in seen:\n            seen.add(num)\n            result.append(num)\n    return result\n```"
+        }
+      }
+    ],
+    "created": 1794247834,
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 155,
+      "prompt_tokens": 138,
+      "total_tokens": 293,
+      "prompt_tokens_details": {
+        "cached_tokens": 137
+      }
+    },
+    "id": "chatcmpl-VZXa1A4shxb4yVplD9Vy4GsvxxnBKzNe",
+    "timings": {
+      "cache_n": 137,
+      "prompt_n": 1,
+      "prompt_ms": 33.257,
+      "prompt_per_token_ms": 33.257,
+      "prompt_per_second": 30.06885768409658,
+      "predicted_n": 155,
+      "predicted_ms": 6215.13,
+      "predicted_per_token_ms": 40.35798701298701,
+      "predicted_per_second": 24.778242772073952
+    }
+  },
+  "output": "```python\ndef dedupe_latest(values):\n    \"\"\"\n    Return integers keeping only their last occurrence, in order of those last occurrences.\n\n    Args:\n        values: A list of integers.\n\n    Returns:\n        A list containing only the integers that appear at their last occurrence, in order.\n\n    Examples:\n        dedupe_latest(*[[1, 2, 1, 3, 2]]) == [1, 3, 2]\n        dedupe_latest(*[[4, 5, 6]]) == [4, 5, 6]\n    \"\"\"\n    result = []\n    seen = set()\n    for num in values:\n        if num not in seen:\n            seen.add(num)\n            result.append(num)\n    return result\n```",
+  "latency_s": 6.284550125004898,
+  "successful_attempt_latency_s": 6.284549164003693,
+  "attempts": 1,
+  "cache_hit": false
+}

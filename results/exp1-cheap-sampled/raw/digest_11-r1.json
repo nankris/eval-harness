@@ -1,0 +1,66 @@
+{
+  "key": "b14a6b35fbf7416a9fed1709573d82009499dc6cde3dd1c286c553baa93dac0f",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "Write a concise daily digest for the search quality desk desk. Use the supplied fictional facts.\nFictional news items:\nUlna evaluated retrieval on 160 queries.\nViolet published error annotations.\nWren added language filters.\nXylem retracted its earlier ranking claim.\nYew hosted an investor dinner.\nZinc archived an old benchmark.\nConstraints (all required):\nUse exactly the keys \"title\" and \"bullets\". The title must be a nonempty string; bullets must be an array of nonempty strings.\nExactly 3 bullets; each at most 7 whitespace-separated words.\nTitle at most 32 characters, including spaces.\nMention all of these whole terms in the bullets (case-insensitive): Ulna, 160, Violet, Wren.\nDo not mention any of these whole terms anywhere in title or bullets (case-insensitive): Xylem, Yew, Zinc.\nBullet order: bullet 1 must mention Ulna; bullet 2 must mention Violet; bullet 3 must mention Wren.\nReturn only the JSON object, without Markdown fences or commentary."
+      }
+    ],
+    "params": {
+      "temperature": 0.7,
+      "seed": 20261110,
+      "max_tokens": 500,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```json\n{\n  \"title\": \"Daily Search Quality Desk Update\",\n  \"bullets\": [\n    \"Ulna evaluated retrieval on 160 queries.\",\n    \"Violet published error annotations.\",\n    \"Wren added language filters.\"\n  ]\n}\n```"
+        }
+      }
+    ],
+    "created": 1794248035,
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 56,
+      "prompt_tokens": 256,
+      "total_tokens": 312,
+      "prompt_tokens_details": {
+        "cached_tokens": 255
+      }
+    },
+    "id": "chatcmpl-HxXDYpTgUqZQRHPunXoIZkN5TAfeGgGU",
+    "timings": {
+      "cache_n": 255,
+      "prompt_n": 1,
+      "prompt_ms": 34.025,
+      "prompt_per_token_ms": 34.025,
+      "prompt_per_second": 29.39015429831007,
+      "predicted_n": 56,
+      "predicted_ms": 1873.94,
+      "predicted_per_token_ms": 34.071636363636365,
+      "predicted_per_second": 29.349925824732914
+    }
+  },
+  "output": "```json\n{\n  \"title\": \"Daily Search Quality Desk Update\",\n  \"bullets\": [\n    \"Ulna evaluated retrieval on 160 queries.\",\n    \"Violet published error annotations.\",\n    \"Wren added language filters.\"\n  ]\n}\n```",
+  "latency_s": 1.9581301689977408,
+  "successful_attempt_latency_s": 1.9581293459996232,
+  "attempts": 1,
+  "cache_hit": false
+}

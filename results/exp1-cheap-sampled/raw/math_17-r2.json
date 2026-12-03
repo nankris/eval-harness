@@ -1,0 +1,66 @@
+{
+  "key": "ec57cad9ba1bb218b92127561ad83ea0ce5b73579681c987ab3104b7c7652974",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "A project has 6 developers who finish 3 equal-sized modules per developer per week. After 2 weeks, 2 developers leave. The project requires 84 modules in total. How many additional weeks are needed at the unchanged per-developer rate?\nFinish with a line: Answer: <number> (decimal, no units)."
+      }
+    ],
+    "params": {
+      "temperature": 0.7,
+      "seed": 20261111,
+      "max_tokens": 400,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Answer: 2.00 (decimal, no units)."
+        }
+      }
+    ],
+    "created": 1794248550,
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 14,
+      "prompt_tokens": 96,
+      "total_tokens": 110,
+      "prompt_tokens_details": {
+        "cached_tokens": 95
+      }
+    },
+    "id": "chatcmpl-rPDCKDHJmL3FrXJtg2MlP5wNBXP3uGXe",
+    "timings": {
+      "cache_n": 95,
+      "prompt_n": 1,
+      "prompt_ms": 28.308,
+      "prompt_per_token_ms": 28.308,
+      "prompt_per_second": 35.32570298148933,
+      "predicted_n": 14,
+      "predicted_ms": 353.555,
+      "predicted_per_token_ms": 27.196538461538463,
+      "predicted_per_second": 36.76938524416286
+    }
+  },
+  "output": "Answer: 2.00 (decimal, no units).",
+  "latency_s": 0.522674581996398,
+  "successful_attempt_latency_s": 0.5226732459996128,
+  "attempts": 1,
+  "cache_hit": false
+}

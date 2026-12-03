@@ -1,0 +1,63 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "65896dee415339752b4cb756d73cfdb78548bf4e9ce3aa50195a8bcaef02206c",
+  "latency_s": 7.348865509004099,
+  "output": "{\n  \"title\": \"Satellite, Weather, and Search Updates\",\n  \"bullets\": [\n    \"Nori released 240 labeled satellite images\",\n    \"Opal corrected weather timestamps in archive\",\n    \"Pine launched a dataset search portal\"\n  ]\n}",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "messages": [
+      {
+        "content": "Solve the task carefully and follow the output requirements.",
+        "role": "system"
+      },
+      {
+        "content": "Write a concise daily digest for the data newsletter desk. Use the supplied fictional facts.\nFictional news items:\nNori published a dataset with 240 labeled satellite images.\nOpal corrected timestamps in its public weather archive.\nPine launched a dataset search portal.\nQuartz sponsored a sailing tournament.\nConstraints (all required):\nUse exactly the keys \"title\" and \"bullets\". The title must be a nonempty string; bullets must be an array of nonempty strings.\nExactly 3 bullets; each at most 10 whitespace-separated words.\nTitle at most 36 characters, including spaces.\nMention all of these whole terms in the bullets (case-insensitive): Nori, 240, Opal, Pine.\nDo not mention any of these whole terms anywhere in title or bullets (case-insensitive): Quartz.\nReturn only the JSON object, without Markdown fences or commentary.",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "params": {
+      "max_tokens": 500,
+      "seed": 20261109,
+      "temperature": 0.0
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "{\n  \"title\": \"Satellite, Weather, and Search Updates\",\n  \"bullets\": [\n    \"Nori released 240 labeled satellite images\",\n    \"Opal corrected weather timestamps in archive\",\n    \"Pine launched a dataset search portal\"\n  ]\n}",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794247690,
+    "id": "chatcmpl-i515OmNn8CIAigwXS4eWsVrUuovA5HS2",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 19,
+      "predicted_ms": 5540.996,
+      "predicted_n": 58,
+      "predicted_per_second": 10.286959239818978,
+      "predicted_per_token_ms": 97.21045614035089,
+      "prompt_ms": 1773.714,
+      "prompt_n": 189,
+      "prompt_per_second": 106.55607386534695,
+      "prompt_per_token_ms": 9.384730158730159
+    },
+    "usage": {
+      "completion_tokens": 58,
+      "prompt_tokens": 208,
+      "prompt_tokens_details": {
+        "cached_tokens": 19
+      },
+      "total_tokens": 266
+    }
+  },
+  "successful_attempt_latency_s": 7.348864375002449
+}

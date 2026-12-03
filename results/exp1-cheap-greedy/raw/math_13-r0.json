@@ -1,0 +1,66 @@
+{
+  "key": "3dcec1ad22596ed7d611d1001b1e91e9a578aeefbc87d576a944959e2e424650",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "A server batch has 48 machines. One quarter are offline. Of those still online, one third are reserved. Each unreserved online machine runs 7 jobs per hour. How many jobs can they run in 5 hours?\nFinish with a line: Answer: <number> (decimal, no units)."
+      }
+    ],
+    "params": {
+      "temperature": 0.0,
+      "seed": 20261109,
+      "max_tokens": 400,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Each unreserved online machine runs 7 jobs per hour. There are 48 machines, one quarter are offline, so 48 / 4 = 12 online machines. Of those 12, one third are reserved, so 12 / 3 = 4 reserved machines. The remaining 8 machines are unreserved. Each unreserved machine runs 7 jobs per hour, so the total number of jobs they can run in 5 hours is 8 machines × 7 jobs/hour × 5 hours = 280 jobs.\n\nAnswer: 280.00"
+        }
+      }
+    ],
+    "created": 1794247643,
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 126,
+      "prompt_tokens": 91,
+      "total_tokens": 217,
+      "prompt_tokens_details": {
+        "cached_tokens": 19
+      }
+    },
+    "id": "chatcmpl-ZFecbXDO9F0OzuB4ljTtQDHkbUAR6BOs",
+    "timings": {
+      "cache_n": 19,
+      "prompt_n": 72,
+      "prompt_ms": 312.158,
+      "prompt_per_token_ms": 4.335527777777778,
+      "prompt_per_second": 230.65242601503084,
+      "predicted_n": 126,
+      "predicted_ms": 4248.22,
+      "predicted_per_token_ms": 33.98576,
+      "predicted_per_second": 29.42408820635466
+    }
+  },
+  "output": "Each unreserved online machine runs 7 jobs per hour. There are 48 machines, one quarter are offline, so 48 / 4 = 12 online machines. Of those 12, one third are reserved, so 12 / 3 = 4 reserved machines. The remaining 8 machines are unreserved. Each unreserved machine runs 7 jobs per hour, so the total number of jobs they can run in 5 hours is 8 machines × 7 jobs/hour × 5 hours = 280 jobs.\n\nAnswer: 280.00",
+  "latency_s": 4.599287855002331,
+  "successful_attempt_latency_s": 4.599286675002077,
+  "attempts": 1,
+  "cache_hit": false
+}

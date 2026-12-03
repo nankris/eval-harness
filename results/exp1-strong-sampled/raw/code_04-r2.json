@@ -1,0 +1,63 @@
+{
+  "key": "743d1fb6973d72449c6f4ffac1f8347f0dece150a37422271debc73cf4ff3567",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "Implement the specified Python function. Handle all edge cases in the contract.\nSignature: first_unique(values)\nDocstring: Return the first integer occurring exactly once in the list, or None if there is none.\nPublic examples:\nfirst_unique(*[[4, 2, 4, 3]]) == 2\nfirst_unique(*[[8, 8]]) == None\nReturn the complete function in one Python code block. Use only the standard library."
+      }
+    ],
+    "params": {
+      "temperature": 0.7,
+      "seed": 20261111,
+      "max_tokens": 600
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```python\ndef first_unique(values):\n    \"\"\"\n    Return the first integer occurring exactly once in the list, or None if there is none.\n    \n    Args:\n        values: A list of integers\n        \n    Returns:\n        The first integer that occurs exactly once in the list, or None if no such integer exists\n    \"\"\"\n    if not values:\n        return None\n    \n    # Count frequency of each value\n    frequency = {}\n    for value in values:\n        frequency[value] = frequency.get(value, 0) + 1\n    \n    # Find the first value with frequency 1\n    for value in values:\n        if frequency[value] == 1:\n            return value\n    \n    return None\n```"
+        }
+      }
+    ],
+    "created": 1794260608,
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 145,
+      "prompt_tokens": 115,
+      "total_tokens": 260,
+      "prompt_tokens_details": {
+        "cached_tokens": 19
+      }
+    },
+    "id": "chatcmpl-atJj0Pac0GDNCLXyXHG5hTXSQHRIgrmk",
+    "timings": {
+      "cache_n": 19,
+      "prompt_n": 96,
+      "prompt_ms": 802.831,
+      "prompt_per_token_ms": 8.362822916666667,
+      "prompt_per_second": 119.576847431153,
+      "predicted_n": 145,
+      "predicted_ms": 17068.173,
+      "predicted_per_token_ms": 118.52897916666666,
+      "predicted_per_second": 8.436755357471476
+    }
+  },
+  "output": "```python\ndef first_unique(values):\n    \"\"\"\n    Return the first integer occurring exactly once in the list, or None if there is none.\n    \n    Args:\n        values: A list of integers\n        \n    Returns:\n        The first integer that occurs exactly once in the list, or None if no such integer exists\n    \"\"\"\n    if not values:\n        return None\n    \n    # Count frequency of each value\n    frequency = {}\n    for value in values:\n        frequency[value] = frequency.get(value, 0) + 1\n    \n    # Find the first value with frequency 1\n    for value in values:\n        if frequency[value] == 1:\n            return value\n    \n    return None\n```",
+  "latency_s": 17.92565600800299,
+  "successful_attempt_latency_s": 17.92565408099472,
+  "attempts": 1,
+  "cache_hit": false
+}

@@ -1,0 +1,63 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "a755316ade27b9ee78febc3a66bc1f01711389a49db846e4d0f78491817bd80d",
+  "latency_s": 44.55439244200534,
+  "output": "We are given:\n\n- Total machines: 48  \n- One quarter are offline → so 3/4 are online  \n- Of the online machines, one third are reserved → so 2/3 are unreserved and online  \n- Each unreserved online machine runs 7 jobs per hour  \n- We need to find how many jobs they can run in 5 hours\n\n---\n\n**Step 1: Find number of offline machines**\n\nOne quarter of 48 are offline:\n\n$$\n\\frac{1}{4} \\times 48 = 12 \\text{ offline}\n$$\n\nSo online machines:\n\n$$\n48 - 12 = 36 \\text{ online}\n$$\n\n---\n\n**Step 2: Find number of unreserved online machines**\n\nOne third of the online machines are reserved → so two-thirds are unreserved:\n\n$$\n\\frac{2}{3} \\times 36 = 24 \\text{ unreserved online machines}\n$$\n\n---\n\n**Step 3: Jobs per hour per machine**\n\nEach unreserved machine runs 7 jobs per hour.\n\nSo in one hour, total jobs from unreserved machines:\n\n$$\n24 \\times 7 = 168 \\text{ jobs per hour}\n$$\n\nIn 5 hours:\n\n$$\n168 \\times 5 = 840 \\text{ jobs}\n$$\n\n---\n\nAnswer: 840",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "messages": [
+      {
+        "content": "Solve the task carefully and follow the output requirements.",
+        "role": "system"
+      },
+      {
+        "content": "A server batch has 48 machines. One quarter are offline. Of those still online, one third are reserved. Each unreserved online machine runs 7 jobs per hour. How many jobs can they run in 5 hours?\nFinish with a line: Answer: <number> (decimal, no units).",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "params": {
+      "max_tokens": 400,
+      "seed": 20261109,
+      "temperature": 0.7
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "We are given:\n\n- Total machines: 48  \n- One quarter are offline → so 3/4 are online  \n- Of the online machines, one third are reserved → so 2/3 are unreserved and online  \n- Each unreserved online machine runs 7 jobs per hour  \n- We need to find how many jobs they can run in 5 hours\n\n---\n\n**Step 1: Find number of offline machines**\n\nOne quarter of 48 are offline:\n\n$$\n\\frac{1}{4} \\times 48 = 12 \\text{ offline}\n$$\n\nSo online machines:\n\n$$\n48 - 12 = 36 \\text{ online}\n$$\n\n---\n\n**Step 2: Find number of unreserved online machines**\n\nOne third of the online machines are reserved → so two-thirds are unreserved:\n\n$$\n\\frac{2}{3} \\times 36 = 24 \\text{ unreserved online machines}\n$$\n\n---\n\n**Step 3: Jobs per hour per machine**\n\nEach unreserved machine runs 7 jobs per hour.\n\nSo in one hour, total jobs from unreserved machines:\n\n$$\n24 \\times 7 = 168 \\text{ jobs per hour}\n$$\n\nIn 5 hours:\n\n$$\n168 \\times 5 = 840 \\text{ jobs}\n$$\n\n---\n\nAnswer: 840",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794257429,
+    "id": "chatcmpl-vJnCjfDKLqVeHE0Rvbl2jxvMKsP35afy",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 19,
+      "predicted_ms": 43743.296,
+      "predicted_n": 295,
+      "predicted_per_second": 6.721029892214798,
+      "predicted_per_token_ms": 148.78672108843537,
+      "prompt_ms": 782.638,
+      "prompt_n": 68,
+      "prompt_per_second": 86.88563550453722,
+      "prompt_per_token_ms": 11.509382352941177
+    },
+    "usage": {
+      "completion_tokens": 295,
+      "prompt_tokens": 87,
+      "prompt_tokens_details": {
+        "cached_tokens": 19
+      },
+      "total_tokens": 382
+    }
+  },
+  "successful_attempt_latency_s": 44.554391794001276
+}

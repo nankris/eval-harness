@@ -1,0 +1,66 @@
+{
+  "key": "0a6d5a1a650611d0b2beb934fc7ec5b8898e17ac2efa357108429a327b936a18",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "Write a concise daily digest for the security patch digest desk. Use the supplied fictional facts.\nFictional news items:\nFjord patched 4 parser defects.\nGlint rotated signing keys after a drill.\nHaven published a dependency audit.\nIndigo scheduled an employee picnic.\nJade withdrew an unverified vulnerability rumor.\nConstraints (all required):\nUse exactly the keys \"title\" and \"bullets\". The title must be a nonempty string; bullets must be an array of nonempty strings.\nExactly 3 bullets; each at most 7 whitespace-separated words.\nTitle at most 32 characters, including spaces.\nMention all of these whole terms in the bullets (case-insensitive): Fjord, 4, Glint, Haven.\nDo not mention any of these whole terms anywhere in title or bullets (case-insensitive): Indigo, Jade.\nBullet order: bullet 1 must mention Fjord; bullet 2 must mention Glint; bullet 3 must mention Haven.\nReturn only the JSON object, without Markdown fences or commentary."
+      }
+    ],
+    "params": {
+      "temperature": 0.0,
+      "seed": 20261109,
+      "max_tokens": 500,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"title\": \"Fjord patched 4 parser defects\", \"bullets\": [\"Glint rotated signing keys after a drill\", \"Haven published a dependency audit\", \"Jade withdrew an unverified vulnerability rumor\"]}"
+        }
+      }
+    ],
+    "created": 1794247605,
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 46,
+      "prompt_tokens": 243,
+      "total_tokens": 289,
+      "prompt_tokens_details": {
+        "cached_tokens": 19
+      }
+    },
+    "id": "chatcmpl-6KGao8H8krsDVgJv1CmzHvEwARPqpIo4",
+    "timings": {
+      "cache_n": 19,
+      "prompt_n": 224,
+      "prompt_ms": 907.594,
+      "prompt_per_token_ms": 4.051758928571429,
+      "prompt_per_second": 246.80639140408596,
+      "predicted_n": 46,
+      "predicted_ms": 1854.717,
+      "predicted_per_token_ms": 41.21593333333333,
+      "predicted_per_second": 24.262461604654508
+    }
+  },
+  "output": "{\"title\": \"Fjord patched 4 parser defects\", \"bullets\": [\"Glint rotated signing keys after a drill\", \"Haven published a dependency audit\", \"Jade withdrew an unverified vulnerability rumor\"]}",
+  "latency_s": 2.801938906995929,
+  "successful_attempt_latency_s": 2.8019378669996513,
+  "attempts": 1,
+  "cache_hit": false
+}

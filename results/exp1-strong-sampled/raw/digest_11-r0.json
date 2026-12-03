@@ -1,0 +1,63 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "10e1eae2ccd9fb1e4ad6dc9605f0565e0f1752c4a9a771fe7cc08a1df1325327",
+  "latency_s": 6.046771581997746,
+  "output": "{\n  \"title\": \"Search Quality Updates\",\n  \"bullets\": [\n    \"Ulna evaluated 160 queries\",\n    \"Violet published error annotations\",\n    \"Wren added language filters\"\n  ]\n}",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "messages": [
+      {
+        "content": "Solve the task carefully and follow the output requirements.",
+        "role": "system"
+      },
+      {
+        "content": "Write a concise daily digest for the search quality desk desk. Use the supplied fictional facts.\nFictional news items:\nUlna evaluated retrieval on 160 queries.\nViolet published error annotations.\nWren added language filters.\nXylem retracted its earlier ranking claim.\nYew hosted an investor dinner.\nZinc archived an old benchmark.\nConstraints (all required):\nUse exactly the keys \"title\" and \"bullets\". The title must be a nonempty string; bullets must be an array of nonempty strings.\nExactly 3 bullets; each at most 7 whitespace-separated words.\nTitle at most 32 characters, including spaces.\nMention all of these whole terms in the bullets (case-insensitive): Ulna, 160, Violet, Wren.\nDo not mention any of these whole terms anywhere in title or bullets (case-insensitive): Xylem, Yew, Zinc.\nBullet order: bullet 1 must mention Ulna; bullet 2 must mention Violet; bullet 3 must mention Wren.\nReturn only the JSON object, without Markdown fences or commentary.",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "params": {
+      "max_tokens": 500,
+      "seed": 20261109,
+      "temperature": 0.7
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "{\n  \"title\": \"Search Quality Updates\",\n  \"bullets\": [\n    \"Ulna evaluated 160 queries\",\n    \"Violet published error annotations\",\n    \"Wren added language filters\"\n  ]\n}",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794257206,
+    "id": "chatcmpl-KEj3dI0H8gbVCAbE7b3u72jCcYjLTssQ",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 19,
+      "predicted_ms": 4396.658,
+      "predicted_n": 48,
+      "predicted_per_second": 10.689937675388897,
+      "predicted_per_token_ms": 93.54591489361702,
+      "prompt_ms": 1581.996,
+      "prompt_n": 233,
+      "prompt_per_second": 147.28229401338564,
+      "prompt_per_token_ms": 6.789682403433477
+    },
+    "usage": {
+      "completion_tokens": 48,
+      "prompt_tokens": 252,
+      "prompt_tokens_details": {
+        "cached_tokens": 19
+      },
+      "total_tokens": 300
+    }
+  },
+  "successful_attempt_latency_s": 6.046770783999818
+}

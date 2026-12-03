@@ -1,0 +1,63 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "46dfe81f0e99633a1d723518e971548a3b5919a44ba3d66224370509f1a5a677",
+  "latency_s": 9.842384891002439,
+  "output": "{\n  \"title\": \"Research Updates Today\",\n  \"bullets\": [\n    \"Rill replicated audio study using 5 microphones, Sable shared reproducibility scripts\",\n    \"Sable contributed scripts, Rill tested 5 microphone setup\"\n  ]\n}",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "messages": [
+      {
+        "content": "Solve the task carefully and follow the output requirements.",
+        "role": "system"
+      },
+      {
+        "content": "Write a concise daily digest for the research bulletin desk. Use the supplied fictional facts.\nFictional news items:\nRill replicated an audio study across 5 microphones.\nSable shared reproducibility scripts.\nTern opened registration for a research seminar.\nUmber released a decorative keyboard.\nConstraints (all required):\nUse exactly the keys \"title\" and \"bullets\". The title must be a nonempty string; bullets must be an array of nonempty strings.\nExactly 2 bullets; each at most 9 whitespace-separated words.\nTitle at most 32 characters, including spaces.\nMention all of these whole terms in the bullets (case-insensitive): Rill, 5, Sable.\nDo not mention any of these whole terms anywhere in title or bullets (case-insensitive): Umber.\nReturn only the JSON object, without Markdown fences or commentary.",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "params": {
+      "max_tokens": 500,
+      "seed": 20261110,
+      "temperature": 0.7
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "{\n  \"title\": \"Research Updates Today\",\n  \"bullets\": [\n    \"Rill replicated audio study using 5 microphones, Sable shared reproducibility scripts\",\n    \"Sable contributed scripts, Rill tested 5 microphone setup\"\n  ]\n}",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794258940,
+    "id": "chatcmpl-ylFhUNYRh2PiRgBJIoPvBwWeRpCvWGvC",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 19,
+      "predicted_ms": 7982.4,
+      "predicted_n": 56,
+      "predicted_per_second": 6.890158348366406,
+      "predicted_per_token_ms": 145.13454545454545,
+      "prompt_ms": 1757.839,
+      "prompt_n": 182,
+      "prompt_per_second": 103.53621691178772,
+      "prompt_per_token_ms": 9.658456043956043
+    },
+    "usage": {
+      "completion_tokens": 56,
+      "prompt_tokens": 201,
+      "prompt_tokens_details": {
+        "cached_tokens": 19
+      },
+      "total_tokens": 257
+    }
+  },
+  "successful_attempt_latency_s": 9.842383704002714
+}

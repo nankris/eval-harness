@@ -1,0 +1,1246 @@
+{
+  "passed": 60,
+  "total": 60,
+  "results": [
+    {
+      "id": "math_01",
+      "category": "math",
+      "pass": true,
+      "score": 1.0,
+      "checks": {
+        "numeric_answer": true
+      },
+      "extracted_number": 137.0,
+      "verifier_ms": 0.3828409971902147
+    },
+    {
+      "id": "math_02",
+      "category": "math",
+      "pass": true,
+      "score": 1.0,
+      "checks": {
+        "numeric_answer": true
+      },
+      "extracted_number": 45.0,
+      "verifier_ms": 0.018519996956456453
+    },
+    {
+      "id": "math_03",
+      "category": "math",
+      "pass": true,
+      "score": 1.0,
+      "checks": {
+        "numeric_answer": true
+      },
+      "extracted_number": 204.0,
+      "verifier_ms": 0.010502997611183673
+    },
+    {
+      "id": "math_04",
+      "category": "math",
+      "pass": true,
+      "score": 1.0,
+      "checks": {
+        "numeric_answer": true
+      },
+      "extracted_number": 210.0,
+      "verifier_ms": 0.0065490021370351315
+    },
+    {
+      "id": "math_05",
+      "category": "math",
+      "pass": true,
+      "score": 1.0,
+      "checks": {
+        "numeric_answer": true
+      },
+      "extracted_number": 20.0,
+      "verifier_ms": 0.0064250052673742175
+    },
+    {
+      "id": "math_06",
+      "category": "math",
+      "pass": true,
+      "score": 1.0,
+      "checks": {
+        "numeric_answer": true
+      },
+      "extracted_number": 259.2,
+      "verifier_ms": 0.006370995834004134
+    },
+    {
+      "id": "math_07",
+      "category": "math",
+      "pass": true,
+      "score": 1.0,
+      "checks": {
+        "numeric_answer": true
+      },
+      "extracted_number": 60.0,
+      "verifier_ms": 0.005601999873761088
+    },
+    {
+      "id": "math_08",
+      "category": "math",
+      "pass": true,
+      "score": 1.0,
+      "checks": {
+        "numeric_answer": true
+      },
+      "extracted_number": 3.0,
+      "verifier_ms": 0.006391994247678667
+    },
+    {
+      "id": "math_09",
+      "category": "math",
+      "pass": true,
+      "score": 1.0,
+      "checks": {
+        "numeric_answer": true
+      },
+      "extracted_number": 60.0,
+      "verifier_ms": 0.005190995580051094
+    },
+    {
+      "id": "math_10",
+      "category": "math",
+      "pass": true,
+      "score": 1.0,
+      "checks": {
+        "numeric_answer": true
+      },
+      "extracted_number": 81.0,
+      "verifier_ms": 0.005076995876152068
+    },
+    {
+      "id": "math_11",
+      "category": "math",
+      "pass": true,
+      "score": 1.0,
+      "checks": {
+        "numeric_answer": true
+      },
+      "extracted_number": 105.0,
+      "verifier_ms": 0.008889997843652964
+    },
+    {
+      "id": "math_12",
+      "category": "math",
+      "pass": true,
+      "score": 1.0,
+      "checks": {
+        "numeric_answer": true
+      },
+      "extracted_number": 75.0,
+      "verifier_ms": 0.005238995072431862
+    },
+    {
+      "id": "math_13",
+      "category": "math",
+      "pass": true,
+      "score": 1.0,
+      "checks": {
+        "numeric_answer": true
+      },
+      "extracted_number": 840.0,
+      "verifier_ms": 0.005109999619890004
+    },
+    {
+      "id": "math_14",
+      "category": "math",
+      "pass": true,
+      "score": 1.0,
+      "checks": {
+        "numeric_answer": true
+      },
+      "extracted_number": 50.0,
+      "verifier_ms": 0.005417998181656003
+    },
+    {
+      "id": "math_15",
+      "category": "math",
+      "pass": true,
+      "score": 1.0,
+      "checks": {
+        "numeric_answer": true
+      },
+      "extracted_number": 0.384,
+      "verifier_ms": 0.005394998879637569
+    },
+    {
+      "id": "math_16",
+      "category": "math",
+      "pass": true,
+      "score": 1.0,
+      "checks": {
+        "numeric_answer": true
+      },
+      "extracted_number": 500.0,
+      "verifier_ms": 0.005320005584508181
+    },
+    {
+      "id": "math_17",
+      "category": "math",
+      "pass": true,
+      "score": 1.0,
+      "checks": {
+        "numeric_answer": true
+      },
+      "extracted_number": 4.0,
+      "verifier_ms": 0.005317000614013523
+    },
+    {
+      "id": "math_18",
+      "category": "math",
+      "pass": true,
+      "score": 1.0,
+      "checks": {
+        "numeric_answer": true
+      },
+      "extracted_number": 126.0,
+      "verifier_ms": 0.005009998858440667
+    },
+    {
+      "id": "math_19",
+      "category": "math",
+      "pass": true,
+      "score": 1.0,
+      "checks": {
+        "numeric_answer": true
+      },
+      "extracted_number": 1368.0,
+      "verifier_ms": 0.005508001777343452
+    },
+    {
+      "id": "math_20",
+      "category": "math",
+      "pass": true,
+      "score": 1.0,
+      "checks": {
+        "numeric_answer": true
+      },
+      "extracted_number": 4400.0,
+      "verifier_ms": 0.006349997420329601
+    },
+    {
+      "id": "code_01",
+      "category": "code",
+      "pass": true,
+      "score": 1.0,
+      "checks": {
+        "hidden_1": true,
+        "hidden_2": true,
+        "hidden_3": true,
+        "hidden_4": true,
+        "hidden_5": true,
+        "hidden_6": true
+      },
+      "public_tests_pass": true,
+      "public_checks": [
+        true,
+        true
+      ],
+      "error": null,
+      "verifier_ms": 19.76772899797652
+    },
+    {
+      "id": "code_02",
+      "category": "code",
+      "pass": true,
+      "score": 1.0,
+      "checks": {
+        "hidden_1": true,
+        "hidden_2": true,
+        "hidden_3": true,
+        "hidden_4": true,
+        "hidden_5": true,
+        "hidden_6": true
+      },
+      "public_tests_pass": true,
+      "public_checks": [
+        true,
+        true
+      ],
+      "error": null,
+      "verifier_ms": 21.42406100028893
+    },
+    {
+      "id": "code_03",
+      "category": "code",
+      "pass": true,
+      "score": 1.0,
+      "checks": {
+        "hidden_1": true,
+        "hidden_2": true,
+        "hidden_3": true,
+        "hidden_4": true,
+        "hidden_5": true,
+        "hidden_6": true
+      },
+      "public_tests_pass": true,
+      "public_checks": [
+        true,
+        true
+      ],
+      "error": null,
+      "verifier_ms": 21.699672004615422
+    },
+    {
+      "id": "code_04",
+      "category": "code",
+      "pass": true,
+      "score": 1.0,
+      "checks": {
+        "hidden_1": true,
+        "hidden_2": true,
+        "hidden_3": true,
+        "hidden_4": true,
+        "hidden_5": true,
+        "hidden_6": true
+      },
+      "public_tests_pass": true,
+      "public_checks": [
+        true,
+        true
+      ],
+      "error": null,
+      "verifier_ms": 20.466104993829504
+    },
+    {
+      "id": "code_05",
+      "category": "code",
+      "pass": true,
+      "score": 1.0,
+      "checks": {
+        "hidden_1": true,
+        "hidden_2": true,
+        "hidden_3": true,
+        "hidden_4": true,
+        "hidden_5": true,
+        "hidden_6": true
+      },
+      "public_tests_pass": true,
+      "public_checks": [
+        true,
+        true
+      ],
+      "error": null,
+      "verifier_ms": 18.83348999399459
+    },
+    {
+      "id": "code_06",
+      "category": "code",
+      "pass": true,
+      "score": 1.0,
+      "checks": {
+        "hidden_1": true,
+        "hidden_2": true,
+        "hidden_3": true,
+        "hidden_4": true,
+        "hidden_5": true,
+        "hidden_6": true
+      },
+      "public_tests_pass": true,
+      "public_checks": [
+        true,
+        true
+      ],
+      "error": null,
+      "verifier_ms": 19.258314998296555
+    },
+    {
+      "id": "code_07",
+      "category": "code",
+      "pass": true,
+      "score": 1.0,
+      "checks": {
+        "hidden_1": true,
+        "hidden_2": true,
+        "hidden_3": true,
+        "hidden_4": true,
+        "hidden_5": true,
+        "hidden_6": true
+      },
+      "public_tests_pass": true,
+      "public_checks": [
+        true,
+        true
+      ],
+      "error": null,
+      "verifier_ms": 19.367977998626884
+    },
+    {
+      "id": "code_08",
+      "category": "code",
+      "pass": true,
+      "score": 1.0,
+      "checks": {
+        "hidden_1": true,
+        "hidden_2": true,
+        "hidden_3": true,
+        "hidden_4": true,
+        "hidden_5": true,
+        "hidden_6": true
+      },
+      "public_tests_pass": true,
+      "public_checks": [
+        true,
+        true
+      ],
+      "error": null,
+      "verifier_ms": 22.173926001414657
+    },
+    {
+      "id": "code_09",
+      "category": "code",
+      "pass": true,
+      "score": 1.0,
+      "checks": {
+        "hidden_1": true,
+        "hidden_2": true,
+        "hidden_3": true,
+        "hidden_4": true,
+        "hidden_5": true,
+        "hidden_6": true
+      },
+      "public_tests_pass": true,
+      "public_checks": [
+        true,
+        true
+      ],
+      "error": null,
+      "verifier_ms": 20.02681999874767
+    },
+    {
+      "id": "code_10",
+      "category": "code",
+      "pass": true,
+      "score": 1.0,
+      "checks": {
+        "hidden_1": true,
+        "hidden_2": true,
+        "hidden_3": true,
+        "hidden_4": true,
+        "hidden_5": true,
+        "hidden_6": true
+      },
+      "public_tests_pass": true,
+      "public_checks": [
+        true,
+        true
+      ],
+      "error": null,
+      "verifier_ms": 24.972336999780964
+    },
+    {
+      "id": "code_11",
+      "category": "code",
+      "pass": true,
+      "score": 1.0,
+      "checks": {
+        "hidden_1": true,
+        "hidden_2": true,
+        "hidden_3": true,
+        "hidden_4": true,
+        "hidden_5": true,
+        "hidden_6": true
+      },
+      "public_tests_pass": true,
+      "public_checks": [
+        true,
+        true
+      ],
+      "error": null,
+      "verifier_ms": 19.040186998608988
+    },
+    {
+      "id": "code_12",
+      "category": "code",
+      "pass": true,
+      "score": 1.0,
+      "checks": {
+        "hidden_1": true,
+        "hidden_2": true,
+        "hidden_3": true,
+        "hidden_4": true,
+        "hidden_5": true,
+        "hidden_6": true
+      },
+      "public_tests_pass": true,
+      "public_checks": [
+        true,
+        true
+      ],
+      "error": null,
+      "verifier_ms": 20.013204994029365
+    },
+    {
+      "id": "code_13",
+      "category": "code",
+      "pass": true,
+      "score": 1.0,
+      "checks": {
+        "hidden_1": true,
+        "hidden_2": true,
+        "hidden_3": true,
+        "hidden_4": true,
+        "hidden_5": true,
+        "hidden_6": true,
+        "hidden_7": true,
+        "hidden_8": true
+      },
+      "public_tests_pass": true,
+      "public_checks": [
+        true,
+        true
+      ],
+      "error": null,
+      "verifier_ms": 25.62178499647416
+    },
+    {
+      "id": "code_14",
+      "category": "code",
+      "pass": true,
+      "score": 1.0,
+      "checks": {
+        "hidden_1": true,
+        "hidden_2": true,
+        "hidden_3": true,
+        "hidden_4": true,
+        "hidden_5": true,
+        "hidden_6": true
+      },
+      "public_tests_pass": true,
+      "public_checks": [
+        true,
+        true
+      ],
+      "error": null,
+      "verifier_ms": 21.750209998572245
+    },
+    {
+      "id": "code_15",
+      "category": "code",
+      "pass": true,
+      "score": 1.0,
+      "checks": {
+        "hidden_1": true,
+        "hidden_2": true,
+        "hidden_3": true,
+        "hidden_4": true,
+        "hidden_5": true,
+        "hidden_6": true
+      },
+      "public_tests_pass": true,
+      "public_checks": [
+        true,
+        true
+      ],
+      "error": null,
+      "verifier_ms": 19.715176997124217
+    },
+    {
+      "id": "code_16",
+      "category": "code",
+      "pass": true,
+      "score": 1.0,
+      "checks": {
+        "hidden_1": true,
+        "hidden_2": true,
+        "hidden_3": true,
+        "hidden_4": true,
+        "hidden_5": true
+      },
+      "public_tests_pass": true,
+      "public_checks": [
+        true,
+        true
+      ],
+      "error": null,
+      "verifier_ms": 19.572944001993164
+    },
+    {
+      "id": "code_17",
+      "category": "code",
+      "pass": true,
+      "score": 1.0,
+      "checks": {
+        "hidden_1": true,
+        "hidden_2": true,
+        "hidden_3": true,
+        "hidden_4": true,
+        "hidden_5": true,
+        "hidden_6": true
+      },
+      "public_tests_pass": true,
+      "public_checks": [
+        true,
+        true
+      ],
+      "error": null,
+      "verifier_ms": 20.666247997723985
+    },
+    {
+      "id": "code_18",
+      "category": "code",
+      "pass": true,
+      "score": 1.0,
+      "checks": {
+        "hidden_1": true,
+        "hidden_2": true,
+        "hidden_3": true,
+        "hidden_4": true,
+        "hidden_5": true
+      },
+      "public_tests_pass": true,
+      "public_checks": [
+        true,
+        true
+      ],
+      "error": null,
+      "verifier_ms": 21.640224993461743
+    },
+    {
+      "id": "code_19",
+      "category": "code",
+      "pass": true,
+      "score": 1.0,
+      "checks": {
+        "hidden_1": true,
+        "hidden_2": true,
+        "hidden_3": true,
+        "hidden_4": true,
+        "hidden_5": true,
+        "hidden_6": true
+      },
+      "public_tests_pass": true,
+      "public_checks": [
+        true,
+        true
+      ],
+      "error": null,
+      "verifier_ms": 18.647662000148557
+    },
+    {
+      "id": "code_20",
+      "category": "code",
+      "pass": true,
+      "score": 1.0,
+      "checks": {
+        "hidden_1": true,
+        "hidden_2": true,
+        "hidden_3": true,
+        "hidden_4": true,
+        "hidden_5": true,
+        "hidden_6": true
+      },
+      "public_tests_pass": true,
+      "public_checks": [
+        true,
+        true
+      ],
+      "error": null,
+      "verifier_ms": 20.169622999674175
+    },
+    {
+      "id": "digest_01",
+      "category": "digest",
+      "pass": true,
+      "score": 1.0,
+      "checks": {
+        "valid_json": true,
+        "exact_keys": true,
+        "title_string": true,
+        "title_length": true,
+        "bullet_strings": true,
+        "bullet_count": true,
+        "word_limit": true,
+        "required:Aster": true,
+        "required:12": true,
+        "required:Birch": true,
+        "required:3": true,
+        "forbidden:Dune": true
+      },
+      "runtime_checks": {
+        "valid_json": true,
+        "bullet_count": true
+      },
+      "verifier_ms": 0.3604050070862286
+    },
+    {
+      "id": "digest_02",
+      "category": "digest",
+      "pass": true,
+      "score": 1.0,
+      "checks": {
+        "valid_json": true,
+        "exact_keys": true,
+        "title_string": true,
+        "title_length": true,
+        "bullet_strings": true,
+        "bullet_count": true,
+        "word_limit": true,
+        "required:Forge": true,
+        "required:Grove": true,
+        "required:8": true,
+        "forbidden:Iris": true
+      },
+      "runtime_checks": {
+        "valid_json": true,
+        "bullet_count": true
+      },
+      "verifier_ms": 0.17944900173461065
+    },
+    {
+      "id": "digest_03",
+      "category": "digest",
+      "pass": true,
+      "score": 1.0,
+      "checks": {
+        "valid_json": true,
+        "exact_keys": true,
+        "title_string": true,
+        "title_length": true,
+        "bullet_strings": true,
+        "bullet_count": true,
+        "word_limit": true,
+        "required:Juniper": true,
+        "required:6": true,
+        "required:Kite": true,
+        "forbidden:Mica": true
+      },
+      "runtime_checks": {
+        "valid_json": true,
+        "bullet_count": true
+      },
+      "verifier_ms": 0.1733129975036718
+    },
+    {
+      "id": "digest_04",
+      "category": "digest",
+      "pass": true,
+      "score": 1.0,
+      "checks": {
+        "valid_json": true,
+        "exact_keys": true,
+        "title_string": true,
+        "title_length": true,
+        "bullet_strings": true,
+        "bullet_count": true,
+        "word_limit": true,
+        "required:Nori": true,
+        "required:240": true,
+        "required:Opal": true,
+        "required:Pine": true,
+        "forbidden:Quartz": true
+      },
+      "runtime_checks": {
+        "valid_json": true,
+        "bullet_count": true
+      },
+      "verifier_ms": 0.22094899759395048
+    },
+    {
+      "id": "digest_05",
+      "category": "digest",
+      "pass": true,
+      "score": 1.0,
+      "checks": {
+        "valid_json": true,
+        "exact_keys": true,
+        "title_string": true,
+        "title_length": true,
+        "bullet_strings": true,
+        "bullet_count": true,
+        "word_limit": true,
+        "required:Rill": true,
+        "required:5": true,
+        "required:Sable": true,
+        "forbidden:Umber": true
+      },
+      "runtime_checks": {
+        "valid_json": true,
+        "bullet_count": true
+      },
+      "verifier_ms": 0.16205200518015772
+    },
+    {
+      "id": "digest_06",
+      "category": "digest",
+      "pass": true,
+      "score": 1.0,
+      "checks": {
+        "valid_json": true,
+        "exact_keys": true,
+        "title_string": true,
+        "title_length": true,
+        "bullet_strings": true,
+        "bullet_count": true,
+        "word_limit": true,
+        "required:Vale": true,
+        "required:14": true,
+        "required:Willow": true,
+        "required:2": true,
+        "required:Xeno": true,
+        "forbidden:Zephyr": true,
+        "forbidden:Yarrow": true,
+        "position:1:Vale": true,
+        "position:2:Willow": true,
+        "position:3:Xeno": true
+      },
+      "runtime_checks": {
+        "valid_json": true,
+        "bullet_count": true
+      },
+      "verifier_ms": 0.293712000711821
+    },
+    {
+      "id": "digest_07",
+      "category": "digest",
+      "pass": true,
+      "score": 1.0,
+      "checks": {
+        "valid_json": true,
+        "exact_keys": true,
+        "title_string": true,
+        "title_length": true,
+        "bullet_strings": true,
+        "bullet_count": true,
+        "word_limit": true,
+        "required:Atlas": true,
+        "required:9": true,
+        "required:Beacon": true,
+        "required:Cedar": true,
+        "forbidden:Delta": true,
+        "forbidden:30": true,
+        "forbidden:Elm": true,
+        "position:1:Atlas": true,
+        "position:2:Beacon": true,
+        "position:3:Cedar": true
+      },
+      "runtime_checks": {
+        "valid_json": true,
+        "bullet_count": true
+      },
+      "verifier_ms": 0.28180900699226186
+    },
+    {
+      "id": "digest_08",
+      "category": "digest",
+      "pass": true,
+      "score": 1.0,
+      "checks": {
+        "valid_json": true,
+        "exact_keys": true,
+        "title_string": true,
+        "title_length": true,
+        "bullet_strings": true,
+        "bullet_count": true,
+        "word_limit": true,
+        "required:Fjord": true,
+        "required:4": true,
+        "required:Glint": true,
+        "required:Haven": true,
+        "forbidden:Indigo": true,
+        "forbidden:Jade": true,
+        "position:1:Fjord": true,
+        "position:2:Glint": true,
+        "position:3:Haven": true
+      },
+      "runtime_checks": {
+        "valid_json": true,
+        "bullet_count": true
+      },
+      "verifier_ms": 0.26245500339427963
+    },
+    {
+      "id": "digest_09",
+      "category": "digest",
+      "pass": true,
+      "score": 1.0,
+      "checks": {
+        "valid_json": true,
+        "exact_keys": true,
+        "title_string": true,
+        "title_length": true,
+        "bullet_strings": true,
+        "bullet_count": true,
+        "word_limit": true,
+        "required:Knoll": true,
+        "required:11": true,
+        "required:Lotus": true,
+        "required:Mesa": true,
+        "forbidden:Nimbus": true,
+        "forbidden:Orbit": true,
+        "position:1:Knoll": true,
+        "position:2:Lotus": true,
+        "position:3:Mesa": true
+      },
+      "runtime_checks": {
+        "valid_json": true,
+        "bullet_count": true
+      },
+      "verifier_ms": 0.2697990057640709
+    },
+    {
+      "id": "digest_10",
+      "category": "digest",
+      "pass": true,
+      "score": 1.0,
+      "checks": {
+        "valid_json": true,
+        "exact_keys": true,
+        "title_string": true,
+        "title_length": true,
+        "bullet_strings": true,
+        "bullet_count": true,
+        "word_limit": true,
+        "required:Prism": true,
+        "required:22": true,
+        "required:Quill": true,
+        "required:Reed": true,
+        "required:7": true,
+        "forbidden:Spruce": true,
+        "forbidden:Thistle": true,
+        "position:1:Prism": true,
+        "position:2:Quill": true,
+        "position:3:Reed": true
+      },
+      "runtime_checks": {
+        "valid_json": true,
+        "bullet_count": true
+      },
+      "verifier_ms": 0.2799339999910444
+    },
+    {
+      "id": "digest_11",
+      "category": "digest",
+      "pass": true,
+      "score": 1.0,
+      "checks": {
+        "valid_json": true,
+        "exact_keys": true,
+        "title_string": true,
+        "title_length": true,
+        "bullet_strings": true,
+        "bullet_count": true,
+        "word_limit": true,
+        "required:Ulna": true,
+        "required:160": true,
+        "required:Violet": true,
+        "required:Wren": true,
+        "forbidden:Xylem": true,
+        "forbidden:Yew": true,
+        "forbidden:Zinc": true,
+        "position:1:Ulna": true,
+        "position:2:Violet": true,
+        "position:3:Wren": true
+      },
+      "runtime_checks": {
+        "valid_json": true,
+        "bullet_count": true
+      },
+      "verifier_ms": 0.3065549972234294
+    },
+    {
+      "id": "digest_12",
+      "category": "digest",
+      "pass": true,
+      "score": 1.0,
+      "checks": {
+        "valid_json": true,
+        "exact_keys": true,
+        "title_string": true,
+        "title_length": true,
+        "bullet_strings": true,
+        "bullet_count": true,
+        "word_limit": true,
+        "required:Aurora": true,
+        "required:16": true,
+        "required:Bramble": true,
+        "required:Cirrus": true,
+        "forbidden:Estuary": true,
+        "forbidden:Drift": true,
+        "position:1:Aurora": true,
+        "position:2:Bramble": true,
+        "position:3:Cirrus": true
+      },
+      "runtime_checks": {
+        "valid_json": true,
+        "bullet_count": true
+      },
+      "verifier_ms": 0.26081599935423583
+    },
+    {
+      "id": "digest_13",
+      "category": "digest",
+      "pass": true,
+      "score": 1.0,
+      "checks": {
+        "valid_json": true,
+        "exact_keys": true,
+        "title_string": true,
+        "title_length": true,
+        "bullet_strings": true,
+        "bullet_count": true,
+        "word_limit": true,
+        "required:Flint": true,
+        "required:3": true,
+        "required:Granite": true,
+        "required:12": true,
+        "required:Hearth": true,
+        "required:Jasper": true,
+        "forbidden:Islet": true,
+        "forbidden:Kestrel": true,
+        "position:1:Flint": true,
+        "position:2:Granite": true,
+        "position:3:Hearth": true,
+        "position:4:Jasper": true,
+        "title_prefix": true
+      },
+      "runtime_checks": {
+        "valid_json": true,
+        "bullet_count": true
+      },
+      "verifier_ms": 0.2756870017037727
+    },
+    {
+      "id": "digest_14",
+      "category": "digest",
+      "pass": true,
+      "score": 1.0,
+      "checks": {
+        "valid_json": true,
+        "exact_keys": true,
+        "title_string": true,
+        "title_length": true,
+        "bullet_strings": true,
+        "bullet_count": true,
+        "word_limit": true,
+        "required:Lagoon": true,
+        "required:2": true,
+        "required:Marsh": true,
+        "required:90": true,
+        "required:Nectar": true,
+        "required:Osprey": true,
+        "forbidden:Pebble": true,
+        "forbidden:Raven": true,
+        "position:1:Lagoon": true,
+        "position:2:Marsh": true,
+        "position:3:Nectar": true,
+        "position:4:Osprey": true,
+        "title_prefix": true
+      },
+      "runtime_checks": {
+        "valid_json": true,
+        "bullet_count": true
+      },
+      "verifier_ms": 0.2923130014096387
+    },
+    {
+      "id": "digest_15",
+      "category": "digest",
+      "pass": true,
+      "score": 1.0,
+      "checks": {
+        "valid_json": true,
+        "exact_keys": true,
+        "title_string": true,
+        "title_length": true,
+        "bullet_strings": true,
+        "bullet_count": true,
+        "word_limit": true,
+        "required:Sorrel": true,
+        "required:45": true,
+        "required:Tamarind": true,
+        "required:Upland": true,
+        "required:80": true,
+        "required:Verbena": true,
+        "forbidden:Wattle": true,
+        "forbidden:Xenia": true,
+        "position:1:Sorrel": true,
+        "position:2:Tamarind": true,
+        "position:3:Upland": true,
+        "position:4:Verbena": true,
+        "title_prefix": true
+      },
+      "runtime_checks": {
+        "valid_json": true,
+        "bullet_count": true
+      },
+      "verifier_ms": 0.3204020031262189
+    },
+    {
+      "id": "digest_16",
+      "category": "digest",
+      "pass": true,
+      "score": 1.0,
+      "checks": {
+        "valid_json": true,
+        "exact_keys": true,
+        "title_string": true,
+        "title_length": true,
+        "bullet_strings": true,
+        "bullet_count": true,
+        "word_limit": true,
+        "required:Yucca": true,
+        "required:7": true,
+        "required:Zinnia": true,
+        "required:Acorn": true,
+        "required:4": true,
+        "required:Bay": true,
+        "forbidden:Clover": true,
+        "forbidden:Dogwood": true,
+        "forbidden:Elder": true,
+        "position:1:Yucca": true,
+        "position:2:Zinnia": true,
+        "position:3:Acorn": true,
+        "position:4:Bay": true,
+        "title_prefix": true
+      },
+      "runtime_checks": {
+        "valid_json": true,
+        "bullet_count": true
+      },
+      "verifier_ms": 0.23833999875932932
+    },
+    {
+      "id": "digest_17",
+      "category": "digest",
+      "pass": true,
+      "score": 1.0,
+      "checks": {
+        "valid_json": true,
+        "exact_keys": true,
+        "title_string": true,
+        "title_length": true,
+        "bullet_strings": true,
+        "bullet_count": true,
+        "word_limit": true,
+        "required:Fern": true,
+        "required:6": true,
+        "required:Ginkgo": true,
+        "required:Hazel": true,
+        "required:Ivy": true,
+        "required:28": true,
+        "forbidden:Laurel": true,
+        "forbidden:Magnolia": true,
+        "forbidden:Nutmeg": true,
+        "position:1:Fern": true,
+        "position:2:Ginkgo": true,
+        "position:3:Hazel": true,
+        "position:4:Ivy": true,
+        "title_prefix": true
+      },
+      "runtime_checks": {
+        "valid_json": true,
+        "bullet_count": true
+      },
+      "verifier_ms": 0.24801999825285748
+    },
+    {
+      "id": "digest_18",
+      "category": "digest",
+      "pass": true,
+      "score": 1.0,
+      "checks": {
+        "valid_json": true,
+        "exact_keys": true,
+        "title_string": true,
+        "title_length": true,
+        "bullet_strings": true,
+        "bullet_count": true,
+        "word_limit": true,
+        "required:Olive": true,
+        "required:15": true,
+        "required:Poplar": true,
+        "required:Redwood": true,
+        "required:Sequoia": true,
+        "required:32": true,
+        "forbidden:Teak": true,
+        "forbidden:Walnut": true,
+        "forbidden:Ash": true,
+        "position:1:Olive": true,
+        "position:2:Poplar": true,
+        "position:3:Redwood": true,
+        "position:4:Sequoia": true,
+        "title_prefix": true
+      },
+      "runtime_checks": {
+        "valid_json": true,
+        "bullet_count": true
+      },
+      "verifier_ms": 0.2802119997795671
+    },
+    {
+      "id": "digest_19",
+      "category": "digest",
+      "pass": true,
+      "score": 1.0,
+      "checks": {
+        "valid_json": true,
+        "exact_keys": true,
+        "title_string": true,
+        "title_length": true,
+        "bullet_strings": true,
+        "bullet_count": true,
+        "word_limit": true,
+        "required:Balsa": true,
+        "required:18": true,
+        "required:Cypress": true,
+        "required:Ebony": true,
+        "required:6": true,
+        "required:Hemlock": true,
+        "forbidden:Ironwood": true,
+        "forbidden:Kapok": true,
+        "forbidden:Larch": true,
+        "forbidden:Mahogany": true,
+        "position:1:Balsa": true,
+        "position:2:Cypress": true,
+        "position:3:Ebony": true,
+        "position:4:Hemlock": true,
+        "title_prefix": true
+      },
+      "runtime_checks": {
+        "valid_json": true,
+        "bullet_count": true
+      },
+      "verifier_ms": 0.29887299751862884
+    },
+    {
+      "id": "digest_20",
+      "category": "digest",
+      "pass": true,
+      "score": 1.0,
+      "checks": {
+        "valid_json": true,
+        "exact_keys": true,
+        "title_string": true,
+        "title_length": true,
+        "bullet_strings": true,
+        "bullet_count": true,
+        "word_limit": true,
+        "required:Palm": true,
+        "required:64": true,
+        "required:Rowan": true,
+        "required:Sycamore": true,
+        "required:9": true,
+        "required:Tupelo": true,
+        "forbidden:Wenge": true,
+        "forbidden:Yulan": true,
+        "forbidden:Zelkova": true,
+        "forbidden:Aspen": true,
+        "position:1:Palm": true,
+        "position:2:Rowan": true,
+        "position:3:Sycamore": true,
+        "position:4:Tupelo": true,
+        "title_prefix": true
+      },
+      "runtime_checks": {
+        "valid_json": true,
+        "bullet_count": true
+      },
+      "verifier_ms": 0.2914630022132769
+    }
+  ]
+}

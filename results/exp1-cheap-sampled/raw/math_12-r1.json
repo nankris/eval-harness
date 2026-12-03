@@ -1,0 +1,66 @@
+{
+  "key": "2e795f4462ed4b315eb6c94846c3c2181e41776f2519f466008b161b7c81fa6c",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "A classifier has 54 true positives, 18 false positives, and 9 false negatives. What is precision as a percentage?\nFinish with a line: Answer: <number> (decimal, no units)."
+      }
+    ],
+    "params": {
+      "temperature": 0.7,
+      "seed": 20261110,
+      "max_tokens": 400,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Answer: 90.00 (decimal, no units)."
+        }
+      }
+    ],
+    "created": 1794248036,
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 15,
+      "prompt_tokens": 72,
+      "total_tokens": 87,
+      "prompt_tokens_details": {
+        "cached_tokens": 71
+      }
+    },
+    "id": "chatcmpl-4WOPoAQgzocLuEUGBmlT8wKX1ETb9pSl",
+    "timings": {
+      "cache_n": 71,
+      "prompt_n": 1,
+      "prompt_ms": 27.748,
+      "prompt_per_token_ms": 27.748,
+      "prompt_per_second": 36.038633415020904,
+      "predicted_n": 15,
+      "predicted_ms": 351.423,
+      "predicted_per_token_ms": 25.101642857142856,
+      "predicted_per_second": 39.83802995250738
+    }
+  },
+  "output": "Answer: 90.00 (decimal, no units).",
+  "latency_s": 0.41713786000036635,
+  "successful_attempt_latency_s": 0.4171364680005354,
+  "attempts": 1,
+  "cache_hit": false
+}

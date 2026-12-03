@@ -1,0 +1,66 @@
+{
+  "key": "9e8dd983f25e1eda702f2b08c665e06bab1a01324b42884f74cb7754c7a9b573",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "Four recorded latencies are 12, 18, 21, and 29 milliseconds. What is their arithmetic mean?\nFinish with a line: Answer: <number> (decimal, no units)."
+      }
+    ],
+    "params": {
+      "temperature": 0.7,
+      "seed": 20261109,
+      "max_tokens": 400,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "To find the arithmetic mean, we add all the recorded latencies and divide by the number of values.\n\n$$\n\\text{Arithmetic Mean} = \\frac{12 + 18 + 21 + 29}{4} = \\frac{80}{4} = 20\n$$\n\nAnswer: <20>"
+        }
+      }
+    ],
+    "created": 1794247762,
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 74,
+      "prompt_tokens": 73,
+      "total_tokens": 147,
+      "prompt_tokens_details": {
+        "cached_tokens": 72
+      }
+    },
+    "id": "chatcmpl-u3HIC9W1Nnwe391w9wh18EWQOT4VL9iX",
+    "timings": {
+      "cache_n": 72,
+      "prompt_n": 1,
+      "prompt_ms": 26.434,
+      "prompt_per_token_ms": 26.434,
+      "prompt_per_second": 37.83006733751986,
+      "predicted_n": 74,
+      "predicted_ms": 2040.146,
+      "predicted_per_token_ms": 27.947205479452055,
+      "predicted_per_second": 35.78175287454918
+    }
+  },
+  "output": "To find the arithmetic mean, we add all the recorded latencies and divide by the number of values.\n\n$$\n\\text{Arithmetic Mean} = \\frac{12 + 18 + 21 + 29}{4} = \\frac{80}{4} = 20\n$$\n\nAnswer: <20>",
+  "latency_s": 2.0929102999944007,
+  "successful_attempt_latency_s": 2.092909555998631,
+  "attempts": 1,
+  "cache_hit": false
+}

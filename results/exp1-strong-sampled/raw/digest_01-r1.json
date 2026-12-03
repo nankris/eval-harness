@@ -1,0 +1,63 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "35cf575b5045367e2b5c61bf64cfb9dc7a398a6c717abfd10017a7a488931311",
+  "latency_s": 6.992706011995324,
+  "output": "{\n  \"title\": \"AI & Data Center Updates\",\n  \"bullets\": [\n    \"Aster launched a model with 12 languages supported by Birch's 3 new centers\",\n    \"Cobalt reduced latency 18% in internal tests\"\n  ]\n}",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "messages": [
+      {
+        "content": "Solve the task carefully and follow the output requirements.",
+        "role": "system"
+      },
+      {
+        "content": "Write a concise daily digest for the morning lab notes desk. Use the supplied fictional facts.\nFictional news items:\nAster released a tiny language model with 12 supported languages.\nBirch opened 3 regional data centers for researchers.\nCobalt cut inference latency by 18 percent in its internal benchmark.\nDune announced a gaming headset; omit this consumer item.\nConstraints (all required):\nUse exactly the keys \"title\" and \"bullets\". The title must be a nonempty string; bullets must be an array of nonempty strings.\nExactly 2 bullets; each at most 12 whitespace-separated words.\nTitle at most 40 characters, including spaces.\nMention all of these whole terms in the bullets (case-insensitive): Aster, 12, Birch, 3.\nDo not mention any of these whole terms anywhere in title or bullets (case-insensitive): Dune.\nReturn only the JSON object, without Markdown fences or commentary.",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "params": {
+      "max_tokens": 500,
+      "seed": 20261110,
+      "temperature": 0.7
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "{\n  \"title\": \"AI & Data Center Updates\",\n  \"bullets\": [\n    \"Aster launched a model with 12 languages supported by Birch's 3 new centers\",\n    \"Cobalt reduced latency 18% in internal tests\"\n  ]\n}",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794258460,
+    "id": "chatcmpl-7b3UCZrhdhkN4MYIltqvFia3VGeYXLtG",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 19,
+      "predicted_ms": 5316.244,
+      "predicted_n": 58,
+      "predicted_per_second": 10.721855505503509,
+      "predicted_per_token_ms": 93.26743859649122,
+      "prompt_ms": 1646.079,
+      "prompt_n": 204,
+      "prompt_per_second": 123.93086844556065,
+      "prompt_per_token_ms": 8.069014705882353
+    },
+    "usage": {
+      "completion_tokens": 58,
+      "prompt_tokens": 223,
+      "prompt_tokens_details": {
+        "cached_tokens": 19
+      },
+      "total_tokens": 281
+    }
+  },
+  "successful_attempt_latency_s": 6.992704960000992
+}

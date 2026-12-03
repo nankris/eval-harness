@@ -1,0 +1,50 @@
+[
+  {
+    "model": "cheap",
+    "temperature": 0.7,
+    "id": "math_01",
+    "repeats": 1,
+    "pass_rate": 1,
+    "flip": null
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.7,
+    "id": "code_01",
+    "repeats": 1,
+    "pass_rate": 0,
+    "flip": null
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.7,
+    "id": "digest_01",
+    "repeats": 1,
+    "pass_rate": 0,
+    "flip": null
+  },
+  {
+    "model": "strong",
+    "temperature": 0.7,
+    "id": "math_01",
+    "repeats": 1,
+    "pass_rate": 1,
+    "flip": null
+  },
+  {
+    "model": "strong",
+    "temperature": 0.7,
+    "id": "code_01",
+    "repeats": 1,
+    "pass_rate": 1,
+    "flip": null
+  },
+  {
+    "model": "strong",
+    "temperature": 0.7,
+    "id": "digest_01",
+    "repeats": 1,
+    "pass_rate": 0,
+    "flip": null
+  }
+]

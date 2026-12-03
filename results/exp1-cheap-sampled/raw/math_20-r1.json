@@ -1,0 +1,66 @@
+{
+  "key": "dd60bd2b2c27c6e18a86b53b023d027a5959ce397230eb6cc8960abd86a24ad6",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "A database has 5000 records. On day 1, 12% are deleted and 300 new records are added. On day 2, 10% of the resulting records are deleted and 170 new records are added. How many records remain?\nFinish with a line: Answer: <number> (decimal, no units)."
+      }
+    ],
+    "params": {
+      "temperature": 0.7,
+      "seed": 20261110,
+      "max_tokens": 400,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "On day 1, 12% of 5000 records are deleted and 300 new records are added.  \nSo, 12% of 5000 is $ 0.12 \\times 5000 = 600 $ records deleted and 300 added.  \nTotal after day 1: $ 5000 - 600 + 300 = 4700 $ records.\n\nOn day 2, 10% of 4700 records are deleted and 170 new records are added.  \nSo, 10% of 4700 is $ 0.10 \\times 4700 = 470 $ records deleted and 170 added.  \nTotal after day 2: $ 4700 - 470 + 170 = 4400 $ records.\n\nAnswer: <4400> (decimal, no units)."
+        }
+      }
+    ],
+    "created": 1794248130,
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 219,
+      "prompt_tokens": 105,
+      "total_tokens": 324,
+      "prompt_tokens_details": {
+        "cached_tokens": 104
+      }
+    },
+    "id": "chatcmpl-qpOin3hIxKYr5jqEsLXNzota3CLIfBZP",
+    "timings": {
+      "cache_n": 104,
+      "prompt_n": 1,
+      "prompt_ms": 57.109,
+      "prompt_per_token_ms": 57.109,
+      "prompt_per_second": 17.510374897126546,
+      "predicted_n": 219,
+      "predicted_ms": 7313.164,
+      "predicted_per_token_ms": 33.54662385321101,
+      "predicted_per_second": 29.80925902933395
+    }
+  },
+  "output": "On day 1, 12% of 5000 records are deleted and 300 new records are added.  \nSo, 12% of 5000 is $ 0.12 \\times 5000 = 600 $ records deleted and 300 added.  \nTotal after day 1: $ 5000 - 600 + 300 = 4700 $ records.\n\nOn day 2, 10% of 4700 records are deleted and 170 new records are added.  \nSo, 10% of 4700 is $ 0.10 \\times 4700 = 470 $ records deleted and 170 added.  \nTotal after day 2: $ 4700 - 470 + 170 = 4400 $ records.\n\nAnswer: <4400> (decimal, no units).",
+  "latency_s": 7.4131833229985205,
+  "successful_attempt_latency_s": 7.413182159005373,
+  "attempts": 1,
+  "cache_hit": false
+}

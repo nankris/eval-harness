@@ -1,0 +1,66 @@
+{
+  "key": "f861852c218fdf61855a5b38dcf76a4cb1c192e0fa35f941587a6a5e36230eba",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "Implement the specified Python function. Handle all edge cases in the contract.\nSignature: sum_between(values, low, high)\nDocstring: Return the sum of integers in values inclusively between low and high. Return 0 when low > high. Do not mutate values.\nPublic examples:\nsum_between(*[[1, 4, 7], 2, 7]) == 11\nsum_between(*[[-3, 0, 3], -3, 0]) == -3\nReturn the complete function in one Python code block. Use only the standard library."
+      }
+    ],
+    "params": {
+      "temperature": 0.7,
+      "seed": 20261110,
+      "max_tokens": 600,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```python\ndef sum_between(values, low, high):\n    if low > high:\n        return 0\n    total = 0\n    for num in values:\n        total += num\n    return total\n```"
+        }
+      }
+    ],
+    "created": 1794247943,
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 46,
+      "prompt_tokens": 147,
+      "total_tokens": 193,
+      "prompt_tokens_details": {
+        "cached_tokens": 146
+      }
+    },
+    "id": "chatcmpl-42c1zGwe8OgPz0fLlrXKselsPA0sFm48",
+    "timings": {
+      "cache_n": 146,
+      "prompt_n": 1,
+      "prompt_ms": 27.835,
+      "prompt_per_token_ms": 27.835,
+      "prompt_per_second": 35.92599245554158,
+      "predicted_n": 46,
+      "predicted_ms": 1245.084,
+      "predicted_per_token_ms": 27.668533333333336,
+      "predicted_per_second": 36.142139807434674
+    }
+  },
+  "output": "```python\ndef sum_between(values, low, high):\n    if low > high:\n        return 0\n    total = 0\n    for num in values:\n        total += num\n    return total\n```",
+  "latency_s": 1.3007030730004772,
+  "successful_attempt_latency_s": 1.3007019799988484,
+  "attempts": 1,
+  "cache_hit": false
+}

@@ -1,0 +1,66 @@
+{
+  "key": "61c2582852922e393cd4c66d238c25b2f344c84785fd36a783ef357580beeafb",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "A sensor clock gains 3 seconds per real hour. It is synchronized at noon Monday. What is its total gain in seconds at 06:00 Wednesday real time?\nFinish with a line: Answer: <number> (decimal, no units)."
+      }
+    ],
+    "params": {
+      "temperature": 0.7,
+      "seed": 20261109,
+      "max_tokens": 400,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Answer: 1.5 (decimal, no units)."
+        }
+      }
+    ],
+    "created": 1794247910,
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 13,
+      "prompt_tokens": 80,
+      "total_tokens": 93,
+      "prompt_tokens_details": {
+        "cached_tokens": 79
+      }
+    },
+    "id": "chatcmpl-vUiGH2mIwDgCmj7SWemsAasn0UKE3Agv",
+    "timings": {
+      "cache_n": 79,
+      "prompt_n": 1,
+      "prompt_ms": 44.642,
+      "prompt_per_token_ms": 44.642,
+      "prompt_per_second": 22.400430088257693,
+      "predicted_n": 13,
+      "predicted_ms": 339.613,
+      "predicted_per_token_ms": 28.301083333333334,
+      "predicted_per_second": 35.334336435884374
+    }
+  },
+  "output": "Answer: 1.5 (decimal, no units).",
+  "latency_s": 0.4229418879986042,
+  "successful_attempt_latency_s": 0.42294072300137486,
+  "attempts": 1,
+  "cache_hit": false
+}

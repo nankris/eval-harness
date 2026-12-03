@@ -1,0 +1,66 @@
+{
+  "key": "7cf967e90d3f16b5bbb9e601cbd4e585303bc083335a0300bee06232bb76ad6e",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "A file shrinks by 20%, then grows by 25%, then shrinks by 10%. Its final size is 450 MB. What was its original size in MB?\nFinish with a line: Answer: <number> (decimal, no units)."
+      }
+    ],
+    "params": {
+      "temperature": 0.7,
+      "seed": 20261109,
+      "max_tokens": 400,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "To find the original size of the file, we can work backward from the final size of 450 MB, since the process is a series of percentage changes.\n\n1. **First step**: The file shrinks by 20%. Let the original size be $ x $.\n   - After shrinking by 20%, the new size is $ 0.80x $.\n\n2. **Second step**: The file grows by 25%. The new size is $ 0.80x \\times 1.25 $.\n\n3. **Third step**: The file shrinks by 10%. The final size is $ 0.75 \\times 0.80x \\times 1.25 $.\n\n4. **Final size**: $ 0.75 \\times 1.25 \\times 0.80x = 0.80 \\times 1.25 \\times 0.75x = 0.80 \\times 0.9375x = 0.75x $.\n\nWe are given that the final size is 450 MB:\n$$\n0.75x = 450\n$$\n$$\nx = \\frac{450}{0.75} = 600\n$$\n\nAnswer: <600> (decimal, no units)."
+        }
+      }
+    ],
+    "created": 1794247903,
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 296,
+      "prompt_tokens": 86,
+      "total_tokens": 382,
+      "prompt_tokens_details": {
+        "cached_tokens": 85
+      }
+    },
+    "id": "chatcmpl-04mLnryAEpn769fTosWZ4QYW9jWoZqsu",
+    "timings": {
+      "cache_n": 85,
+      "prompt_n": 1,
+      "prompt_ms": 41.728,
+      "prompt_per_token_ms": 41.728,
+      "prompt_per_second": 23.964723926380366,
+      "predicted_n": 296,
+      "predicted_ms": 9108.276,
+      "predicted_per_token_ms": 30.87551186440678,
+      "predicted_per_second": 32.38812701767053
+    }
+  },
+  "output": "To find the original size of the file, we can work backward from the final size of 450 MB, since the process is a series of percentage changes.\n\n1. **First step**: The file shrinks by 20%. Let the original size be $ x $.\n   - After shrinking by 20%, the new size is $ 0.80x $.\n\n2. **Second step**: The file grows by 25%. The new size is $ 0.80x \\times 1.25 $.\n\n3. **Third step**: The file shrinks by 10%. The final size is $ 0.75 \\times 0.80x \\times 1.25 $.\n\n4. **Final size**: $ 0.75 \\times 1.25 \\times 0.80x = 0.80 \\times 1.25 \\times 0.75x = 0.80 \\times 0.9375x = 0.75x $.\n\nWe are given that the final size is 450 MB:\n$$\n0.75x = 450\n$$\n$$\nx = \\frac{450}{0.75} = 600\n$$\n\nAnswer: <600> (decimal, no units).",
+  "latency_s": 9.220336512997164,
+  "successful_attempt_latency_s": 9.220335509999131,
+  "attempts": 1,
+  "cache_hit": false
+}

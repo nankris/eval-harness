@@ -1,0 +1,66 @@
+{
+  "key": "b27947f8106d77cc1a5eadb02567083bd6cb57819042a5512de770a369c0318f",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "Implement the specified Python function. Handle all edge cases in the contract.\nSignature: nearest_slot(slots, target)\nDocstring: Return the integer slot closest to target. Break distance ties by choosing the smaller slot. Empty slots returns None. Input may be unsorted.\nPublic examples:\nnearest_slot(*[[2, 8, 12], 7]) == 8\nnearest_slot(*[[1, 5], 3]) == 1\nReturn the complete function in one Python code block. Use only the standard library."
+      }
+    ],
+    "params": {
+      "temperature": 0.7,
+      "seed": 20261111,
+      "max_tokens": 600,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```python\nfrom typing import List, Tuple\n\ndef nearest_slot(slots: List[Tuple[int, int]], target: int) -> int:\n    \"\"\"Return the integer slot closest to target. Break ties by choosing the smaller slot. Empty slots returns None.\"\"\"\n    if not slots:\n        return None\n    \n    slots.sort()\n    closest = None\n    min_diff = float('inf')\n    \n    for i, (slot1, slot2) in enumerate(slots):\n        distance = abs(target - slot1)\n        if distance < min_diff:\n            min_diff = distance\n            closest = slot1\n        elif distance == min_diff:\n            closest = min(slot1, slot2)\n    \n    return closest if closest is not None else None\n```"
+        }
+      }
+    ],
+    "created": 1794248458,
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 155,
+      "prompt_tokens": 137,
+      "total_tokens": 292,
+      "prompt_tokens_details": {
+        "cached_tokens": 136
+      }
+    },
+    "id": "chatcmpl-bqWgXBTgPxZx7kM2q0sEfj8l1psxmNxc",
+    "timings": {
+      "cache_n": 136,
+      "prompt_n": 1,
+      "prompt_ms": 28.148,
+      "prompt_per_token_ms": 28.148,
+      "prompt_per_second": 35.526502771067214,
+      "predicted_n": 155,
+      "predicted_ms": 4780.648,
+      "predicted_per_token_ms": 31.04316883116883,
+      "predicted_per_second": 32.21320624317038
+    }
+  },
+  "output": "```python\nfrom typing import List, Tuple\n\ndef nearest_slot(slots: List[Tuple[int, int]], target: int) -> int:\n    \"\"\"Return the integer slot closest to target. Break ties by choosing the smaller slot. Empty slots returns None.\"\"\"\n    if not slots:\n        return None\n    \n    slots.sort()\n    closest = None\n    min_diff = float('inf')\n    \n    for i, (slot1, slot2) in enumerate(slots):\n        distance = abs(target - slot1)\n        if distance < min_diff:\n            min_diff = distance\n            closest = slot1\n        elif distance == min_diff:\n            closest = min(slot1, slot2)\n    \n    return closest if closest is not None else None\n```",
+  "latency_s": 4.86148943000444,
+  "successful_attempt_latency_s": 4.8614883510017535,
+  "attempts": 1,
+  "cache_hit": false
+}

@@ -1,0 +1,66 @@
+{
+  "key": "969b8603d8232af1d9f9528b13af9046fdd13dd0e431b91638d3af15729eb0b4",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "Implement the specified Python function. Handle all edge cases in the contract.\nSignature: transpose_ragged(rows, fill)\nDocstring: Transpose possibly ragged rows into columns, padding missing cells with fill. Return [] if all rows are empty or there are no rows.\nPublic examples:\ntranspose_ragged(*[[[1, 2], [3]], 0]) == [[1, 3], [2, 0]]\ntranspose_ragged(*[[[1], [2], [3]], None]) == [[1, 2, 3]]\nReturn the complete function in one Python code block. Use only the standard library."
+      }
+    ],
+    "params": {
+      "temperature": 0.7,
+      "seed": 20261109,
+      "max_tokens": 600,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```python\ndef transpose_ragged(rows, fill):\n    result = []\n    for i in rows:\n        if i is None:\n            continue\n        new_row = [cell for cell in i]\n        result.append(new_row)\n    return result\n```"
+        }
+      }
+    ],
+    "created": 1794247905,
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 53,
+      "prompt_tokens": 157,
+      "total_tokens": 210,
+      "prompt_tokens_details": {
+        "cached_tokens": 156
+      }
+    },
+    "id": "chatcmpl-aLAu0JTUqvLk3QayJiKmvQrXdHs2PNaj",
+    "timings": {
+      "cache_n": 156,
+      "prompt_n": 1,
+      "prompt_ms": 29.02,
+      "prompt_per_token_ms": 29.02,
+      "prompt_per_second": 34.45899379738112,
+      "predicted_n": 53,
+      "predicted_ms": 1400.248,
+      "predicted_per_token_ms": 26.927846153846154,
+      "predicted_per_second": 37.13627871634167
+    }
+  },
+  "output": "```python\ndef transpose_ragged(rows, fill):\n    result = []\n    for i in rows:\n        if i is None:\n            continue\n        new_row = [cell for cell in i]\n        result.append(new_row)\n    return result\n```",
+  "latency_s": 1.49105000399868,
+  "successful_attempt_latency_s": 1.4910488280002028,
+  "attempts": 1,
+  "cache_hit": false
+}

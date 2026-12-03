@@ -1,0 +1,66 @@
+{
+  "key": "047400ff5b7a9a6c4ee1113b2a446e6ff8a074f47295204832ad4f52b51ee2f7",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "A device priced at 320 credits is discounted 25%. A tax of 8% is then charged on the discounted price. What is the final price?\nFinish with a line: Answer: <number> (decimal, no units)."
+      }
+    ],
+    "params": {
+      "temperature": 0.7,
+      "seed": 20261110,
+      "max_tokens": 400,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Answer: 320 * (1 - 0.25) * (1 + 0.08) = 320 * 0.75 * 1.08 = 260.8 (decimal, no units)"
+        }
+      }
+    ],
+    "created": 1794247972,
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 57,
+      "prompt_tokens": 79,
+      "total_tokens": 136,
+      "prompt_tokens_details": {
+        "cached_tokens": 78
+      }
+    },
+    "id": "chatcmpl-49D5X8eU8wODCJOaIYt1DRXr5l74SoHu",
+    "timings": {
+      "cache_n": 78,
+      "prompt_n": 1,
+      "prompt_ms": 204.918,
+      "prompt_per_token_ms": 204.918,
+      "prompt_per_second": 4.880000780800125,
+      "predicted_n": 57,
+      "predicted_ms": 3093.516,
+      "predicted_per_token_ms": 55.24135714285715,
+      "predicted_per_second": 18.102379299153455
+    }
+  },
+  "output": "Answer: 320 * (1 - 0.25) * (1 + 0.08) = 320 * 0.75 * 1.08 = 260.8 (decimal, no units)",
+  "latency_s": 3.3421190020017093,
+  "successful_attempt_latency_s": 3.342116684994835,
+  "attempts": 1,
+  "cache_hit": false
+}

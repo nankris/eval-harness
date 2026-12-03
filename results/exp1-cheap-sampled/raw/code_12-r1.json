@@ -1,0 +1,66 @@
+{
+  "key": "8ccbc7ddb7a9dff059d334670a01c4a65ffa864a29e0baf509509ae48f0d3113",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "Implement the specified Python function. Handle all edge cases in the contract.\nSignature: nearest_slot(slots, target)\nDocstring: Return the integer slot closest to target. Break distance ties by choosing the smaller slot. Empty slots returns None. Input may be unsorted.\nPublic examples:\nnearest_slot(*[[2, 8, 12], 7]) == 8\nnearest_slot(*[[1, 5], 3]) == 1\nReturn the complete function in one Python code block. Use only the standard library."
+      }
+    ],
+    "params": {
+      "temperature": 0.7,
+      "seed": 20261110,
+      "max_tokens": 600,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```python\nfrom typing import List, Tuple\n\ndef nearest_slot(slots: List[Tuple[int, int]], target: int) -> int:\n    \"\"\"\n    Return the integer slot closest to the target. Break ties by choosing the smaller slot.\n    \n    Parameters:\n    - slots: A list of tuples, where each tuple contains a value and its corresponding slot number.\n    - target: The target value to compare against the slots.\n\n    Returns:\n    - The integer slot closest to the target, or None if there are no valid slots.\n    \"\"\"\n    if not slots:\n        return None\n    \n    # Sort the slots based on the value, then slot number\n    sorted_slots = sorted(slots, key=lambda x: (x[0], x[1]))\n    \n    # Find the closest slot using binary search\n    left, right = 0, len(sorted_slots) - 1\n    closest = None\n    while left <= right:\n        mid = (left + right) // 2\n        if sorted_slots[mid][0] < target:\n            closest = sorted_slots[mid][1]\n            left = mid + 1\n        else:\n            right = mid - 1\n    \n    return closest if closest is not None else None\n```"
+        }
+      }
+    ],
+    "created": 1794248044,
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 258,
+      "prompt_tokens": 137,
+      "total_tokens": 395,
+      "prompt_tokens_details": {
+        "cached_tokens": 136
+      }
+    },
+    "id": "chatcmpl-jlDeGjLEgaDYt2IAXi0GCC1CQTyf4COl",
+    "timings": {
+      "cache_n": 136,
+      "prompt_n": 1,
+      "prompt_ms": 28.064,
+      "prompt_per_token_ms": 28.064,
+      "prompt_per_second": 35.63283922462942,
+      "predicted_n": 258,
+      "predicted_ms": 8082.193,
+      "predicted_per_token_ms": 31.44822178988327,
+      "predicted_per_second": 31.798300288053007
+    }
+  },
+  "output": "```python\nfrom typing import List, Tuple\n\ndef nearest_slot(slots: List[Tuple[int, int]], target: int) -> int:\n    \"\"\"\n    Return the integer slot closest to the target. Break ties by choosing the smaller slot.\n    \n    Parameters:\n    - slots: A list of tuples, where each tuple contains a value and its corresponding slot number.\n    - target: The target value to compare against the slots.\n\n    Returns:\n    - The integer slot closest to the target, or None if there are no valid slots.\n    \"\"\"\n    if not slots:\n        return None\n    \n    # Sort the slots based on the value, then slot number\n    sorted_slots = sorted(slots, key=lambda x: (x[0], x[1]))\n    \n    # Find the closest slot using binary search\n    left, right = 0, len(sorted_slots) - 1\n    closest = None\n    while left <= right:\n        mid = (left + right) // 2\n        if sorted_slots[mid][0] < target:\n            closest = sorted_slots[mid][1]\n            left = mid + 1\n        else:\n            right = mid - 1\n    \n    return closest if closest is not None else None\n```",
+  "latency_s": 8.136495822000143,
+  "successful_attempt_latency_s": 8.136494621998281,
+  "attempts": 1,
+  "cache_hit": false
+}

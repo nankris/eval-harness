@@ -1,0 +1,66 @@
+{
+  "key": "84b40659b0f1a6d5e2dfa4540321cc1909de16bdbcf9adabe4b84f0396b22b14",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "Implement the specified Python function. Handle all edge cases in the contract.\nSignature: collapse_runs(text)\nDocstring: Return text with every maximal run of the same character replaced by one character. Case and whitespace are significant.\nPublic examples:\ncollapse_runs(*['aaabbcaa']) == 'abca'\ncollapse_runs(*['book']) == 'bok'\nReturn the complete function in one Python code block. Use only the standard library."
+      }
+    ],
+    "params": {
+      "temperature": 0.7,
+      "seed": 20261109,
+      "max_tokens": 600,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```python\ndef collapse_runs(text):\n    result = []\n    current_char = None\n    current_run = 0\n\n    for char in text:\n        if char == current_char:\n            current_run += 1\n        else:\n            result.append(current_char * current_run)\n            current_char = char\n            current_run = 1\n    result.append(current_char * current_run)\n    return ''.join(result)\n```"
+        }
+      }
+    ],
+    "created": 1794247750,
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 87,
+      "prompt_tokens": 115,
+      "total_tokens": 202,
+      "prompt_tokens_details": {
+        "cached_tokens": 114
+      }
+    },
+    "id": "chatcmpl-fNtMIhEwIgmvutslEZjhcoiLVJIrG5u5",
+    "timings": {
+      "cache_n": 114,
+      "prompt_n": 1,
+      "prompt_ms": 26.975,
+      "prompt_per_token_ms": 26.975,
+      "prompt_per_second": 37.07136237256719,
+      "predicted_n": 87,
+      "predicted_ms": 2523.584,
+      "predicted_per_token_ms": 29.343999999999998,
+      "predicted_per_second": 34.078516902944386
+    }
+  },
+  "output": "```python\ndef collapse_runs(text):\n    result = []\n    current_char = None\n    current_run = 0\n\n    for char in text:\n        if char == current_char:\n            current_run += 1\n        else:\n            result.append(current_char * current_run)\n            current_char = char\n            current_run = 1\n    result.append(current_char * current_run)\n    return ''.join(result)\n```",
+  "latency_s": 2.5744402979980805,
+  "successful_attempt_latency_s": 2.5744394379944424,
+  "attempts": 1,
+  "cache_hit": false
+}

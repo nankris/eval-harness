@@ -1,0 +1,66 @@
+{
+  "key": "9483c2528a0ce5ace4071c725a3e5742d66ad4e17748d6b6dce021a355be823b",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "Write a concise daily digest for the model evaluation brief desk. Use the supplied fictional facts.\nFictional news items:\nFlint evaluated 3 models on an unpublished task set.\nGranite found 12 contaminated samples.\nHearth released corrected evaluation scripts.\nIslet warned that its prior score was withdrawn.\nJasper proposed a new scoring metric.\nKestrel advertised a guaranteed perfect score; exclude the advertisement.\nConstraints (all required):\nUse exactly the keys \"title\" and \"bullets\". The title must be a nonempty string; bullets must be an array of nonempty strings.\nExactly 4 bullets; each at most 6 whitespace-separated words.\nTitle at most 28 characters, including spaces.\nMention all of these whole terms in the bullets (case-insensitive): Flint, 3, Granite, 12, Hearth, Jasper.\nDo not mention any of these whole terms anywhere in title or bullets (case-insensitive): Islet, Kestrel.\nBullet order: bullet 1 must mention Flint; bullet 2 must mention Granite; bullet 3 must mention Hearth; bullet 4 must mention Jasper.\nTitle must start with the exact case-sensitive prefix \"Brief:\".\nReturn only the JSON object, without Markdown fences or commentary."
+      }
+    ],
+    "params": {
+      "temperature": 0.7,
+      "seed": 20261110,
+      "max_tokens": 500,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"Brief:\": \"Flint evaluated 3 models on an unpublished task set. Granite found 12 contaminated samples. Hearth released corrected evaluation scripts. Jasper proposed a new scoring metric.\"\n}"
+        }
+      }
+    ],
+    "created": 1794248062,
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 42,
+      "prompt_tokens": 283,
+      "total_tokens": 325,
+      "prompt_tokens_details": {
+        "cached_tokens": 282
+      }
+    },
+    "id": "chatcmpl-CoOGWnr7yII2IXuw8yqGWoV2VHiy3kHY",
+    "timings": {
+      "cache_n": 282,
+      "prompt_n": 1,
+      "prompt_ms": 34.802,
+      "prompt_per_token_ms": 34.802,
+      "prompt_per_second": 28.73398080570082,
+      "predicted_n": 42,
+      "predicted_ms": 1694.346,
+      "predicted_per_token_ms": 41.32551219512195,
+      "predicted_per_second": 24.19812718299568
+    }
+  },
+  "output": "{\n  \"Brief:\": \"Flint evaluated 3 models on an unpublished task set. Granite found 12 contaminated samples. Hearth released corrected evaluation scripts. Jasper proposed a new scoring metric.\"\n}",
+  "latency_s": 1.7912745400026324,
+  "successful_attempt_latency_s": 1.7912737099977676,
+  "attempts": 1,
+  "cache_hit": false
+}

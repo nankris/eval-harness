@@ -1,0 +1,66 @@
+{
+  "key": "570da603e5260df993c2b1ef509dc81e3e608a9b0d06cd4d6a63f131ab1f7fc1",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "Write a concise daily digest for the data newsletter desk. Use the supplied fictional facts.\nFictional news items:\nNori published a dataset with 240 labeled satellite images.\nOpal corrected timestamps in its public weather archive.\nPine launched a dataset search portal.\nQuartz sponsored a sailing tournament.\nConstraints (all required):\nUse exactly the keys \"title\" and \"bullets\". The title must be a nonempty string; bullets must be an array of nonempty strings.\nExactly 3 bullets; each at most 10 whitespace-separated words.\nTitle at most 36 characters, including spaces.\nMention all of these whole terms in the bullets (case-insensitive): Nori, 240, Opal, Pine.\nDo not mention any of these whole terms anywhere in title or bullets (case-insensitive): Quartz.\nReturn only the JSON object, without Markdown fences or commentary."
+      }
+    ],
+    "params": {
+      "temperature": 0.7,
+      "seed": 20261110,
+      "max_tokens": 500,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"title\": \"Daily News Digest\",\n  \"bullets\": [\n    \"Nori published a dataset with 240 labeled satellite images.\",\n    \"Opal corrected timestamps in its public weather archive.\",\n    \"Pine launched a dataset search portal.\"\n  ]\n}"
+        }
+      }
+    ],
+    "created": 1794247960,
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 58,
+      "prompt_tokens": 212,
+      "total_tokens": 270,
+      "prompt_tokens_details": {
+        "cached_tokens": 211
+      }
+    },
+    "id": "chatcmpl-lO4kKo50Vkq5Y6ZuphnuLnrunOKx8AFt",
+    "timings": {
+      "cache_n": 211,
+      "prompt_n": 1,
+      "prompt_ms": 28.406,
+      "prompt_per_token_ms": 28.406,
+      "prompt_per_second": 35.20383017672323,
+      "predicted_n": 58,
+      "predicted_ms": 2176.854,
+      "predicted_per_token_ms": 38.19042105263158,
+      "predicted_per_second": 26.184576457585123
+    }
+  },
+  "output": "{\n  \"title\": \"Daily News Digest\",\n  \"bullets\": [\n    \"Nori published a dataset with 240 labeled satellite images.\",\n    \"Opal corrected timestamps in its public weather archive.\",\n    \"Pine launched a dataset search portal.\"\n  ]\n}",
+  "latency_s": 2.232349735997559,
+  "successful_attempt_latency_s": 2.2323490790004143,
+  "attempts": 1,
+  "cache_hit": false
+}

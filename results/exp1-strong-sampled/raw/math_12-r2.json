@@ -1,0 +1,63 @@
+{
+  "key": "a3d85483d132191dc2c2e1acb8626734d6e93baccd5815ad49e3a7a4165b6fce",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "A classifier has 54 true positives, 18 false positives, and 9 false negatives. What is precision as a percentage?\nFinish with a line: Answer: <number> (decimal, no units)."
+      }
+    ],
+    "params": {
+      "temperature": 0.7,
+      "seed": 20261111,
+      "max_tokens": 400
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "To find **precision**, we use the formula:\n\n$$\n\\text{Precision} = \\frac{\\text{True Positives}}{\\text{True Positives} + \\text{False Positives}}\n$$\n\nGiven:\n- True Positives (TP) = 54\n- False Positives (FP) = 18\n\nSo:\n\n$$\n\\text{Precision} = \\frac{54}{54 + 18} = \\frac{54}{72} = 0.75\n$$\n\nConvert to percentage:  \n$ 0.75 \\times 100 = 75\\% $\n\nAnswer: 75.0"
+        }
+      }
+    ],
+    "created": 1794261022,
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 144,
+      "prompt_tokens": 68,
+      "total_tokens": 212,
+      "prompt_tokens_details": {
+        "cached_tokens": 67
+      }
+    },
+    "id": "chatcmpl-FY3JkV3zABmcnCWOk2AdCxGI47rFHNoL",
+    "timings": {
+      "cache_n": 67,
+      "prompt_n": 1,
+      "prompt_ms": 84.351,
+      "prompt_per_token_ms": 84.351,
+      "prompt_per_second": 11.855224004457565,
+      "predicted_n": 144,
+      "predicted_ms": 13209.702,
+      "predicted_per_token_ms": 92.37553846153845,
+      "predicted_per_second": 10.825376681472452
+    }
+  },
+  "output": "To find **precision**, we use the formula:\n\n$$\n\\text{Precision} = \\frac{\\text{True Positives}}{\\text{True Positives} + \\text{False Positives}}\n$$\n\nGiven:\n- True Positives (TP) = 54\n- False Positives (FP) = 18\n\nSo:\n\n$$\n\\text{Precision} = \\frac{54}{54 + 18} = \\frac{54}{72} = 0.75\n$$\n\nConvert to percentage:  \n$ 0.75 \\times 100 = 75\\% $\n\nAnswer: 75.0",
+  "latency_s": 13.377358264006034,
+  "successful_attempt_latency_s": 13.377356407996558,
+  "attempts": 1,
+  "cache_hit": false
+}

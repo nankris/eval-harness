@@ -1,0 +1,66 @@
+{
+  "key": "40e974d3c02d53edc42496a2d3d049d29a5e7b6b0c4e58033522d126761c19ae",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "Implement the specified Python function. Handle all edge cases in the contract.\nSignature: dedupe_latest(values)\nDocstring: Return integers keeping only their last occurrence, in order of those last occurrences.\nPublic examples:\ndedupe_latest(*[[1, 2, 1, 3, 2]]) == [1, 3, 2]\ndedupe_latest(*[[4, 5, 6]]) == [4, 5, 6]\nReturn the complete function in one Python code block. Use only the standard library."
+      }
+    ],
+    "params": {
+      "temperature": 0.7,
+      "seed": 20261110,
+      "max_tokens": 600,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```python\ndef dedupe_latest(values):\n    \"\"\"\n    Return integers keeping only their last occurrence, in order of those last occurrences.\n\n    Args:\n        values (list): A list of integers.\n\n    Returns:\n        list: A list containing the integers, each appearing only once, in the order of their last occurrence.\n    \"\"\"\n    unique_values = {}\n    for value in values:\n        if value in unique_values:\n            unique_values[value] = values.index(value)\n        else:\n            unique_values[value] = values.index(value)\n    return [value for value, idx in unique_values.items()]\n```"
+        }
+      }
+    ],
+    "created": 1794248026,
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 123,
+      "prompt_tokens": 138,
+      "total_tokens": 261,
+      "prompt_tokens_details": {
+        "cached_tokens": 137
+      }
+    },
+    "id": "chatcmpl-qFhcOoX9Q4Ol23rdVkMc1HeyRGyB9X7s",
+    "timings": {
+      "cache_n": 137,
+      "prompt_n": 1,
+      "prompt_ms": 27.365,
+      "prompt_per_token_ms": 27.365,
+      "prompt_per_second": 36.54302941713868,
+      "predicted_n": 123,
+      "predicted_ms": 3409.696,
+      "predicted_per_token_ms": 27.94832786885246,
+      "predicted_per_second": 35.78031589913002
+    }
+  },
+  "output": "```python\ndef dedupe_latest(values):\n    \"\"\"\n    Return integers keeping only their last occurrence, in order of those last occurrences.\n\n    Args:\n        values (list): A list of integers.\n\n    Returns:\n        list: A list containing the integers, each appearing only once, in the order of their last occurrence.\n    \"\"\"\n    unique_values = {}\n    for value in values:\n        if value in unique_values:\n            unique_values[value] = values.index(value)\n        else:\n            unique_values[value] = values.index(value)\n    return [value for value, idx in unique_values.items()]\n```",
+  "latency_s": 3.468058739999833,
+  "successful_attempt_latency_s": 3.468057812002371,
+  "attempts": 1,
+  "cache_hit": false
+}

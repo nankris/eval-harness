@@ -1,0 +1,66 @@
+{
+  "key": "0afd29d5cf071b0fe99f4c1beb80940afc4fb6ff84b5fa9ae4cc68f576405cff",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "A file shrinks by 20%, then grows by 25%, then shrinks by 10%. Its final size is 450 MB. What was its original size in MB?\nFinish with a line: Answer: <number> (decimal, no units)."
+      }
+    ],
+    "params": {
+      "temperature": 0.7,
+      "seed": 20261111,
+      "max_tokens": 400,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "We are given that the final size of the file is 450 MB, and the file shrinks by 20%, then grows by 25%, then shrinks by 10%. Let's denote the original size as $ x $.\n\n1. After the first shrink by 20%, the size becomes $ 0.8x $.\n2. After the second grow by 25%, the size becomes $ 1.25 \\times 0.8x = 1x $.\n3. After the third shrink by 10%, the size becomes $ 0.9x $.\n\nWe know that the final size is 450 MB, so:\n\n$$\n0.9x = 450\n$$\n\nSolving for $ x $:\n\n$$\nx = \\frac{450}{0.9} = 500\n$$\n\nAnswer: 500 (decimal, no units)."
+        }
+      }
+    ],
+    "created": 1794248539,
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 202,
+      "prompt_tokens": 86,
+      "total_tokens": 288,
+      "prompt_tokens_details": {
+        "cached_tokens": 85
+      }
+    },
+    "id": "chatcmpl-ps4p8rnZE2n502Y5rIyAeVtfLKaKGIn8",
+    "timings": {
+      "cache_n": 85,
+      "prompt_n": 1,
+      "prompt_ms": 193.462,
+      "prompt_per_token_ms": 193.462,
+      "prompt_per_second": 5.168973751951288,
+      "predicted_n": 202,
+      "predicted_ms": 8462.038,
+      "predicted_per_token_ms": 42.09969154228856,
+      "predicted_per_second": 23.753143155348628
+    }
+  },
+  "output": "We are given that the final size of the file is 450 MB, and the file shrinks by 20%, then grows by 25%, then shrinks by 10%. Let's denote the original size as $ x $.\n\n1. After the first shrink by 20%, the size becomes $ 0.8x $.\n2. After the second grow by 25%, the size becomes $ 1.25 \\times 0.8x = 1x $.\n3. After the third shrink by 10%, the size becomes $ 0.9x $.\n\nWe know that the final size is 450 MB, so:\n\n$$\n0.9x = 450\n$$\n\nSolving for $ x $:\n\n$$\nx = \\frac{450}{0.9} = 500\n$$\n\nAnswer: 500 (decimal, no units).",
+  "latency_s": 8.856393095004023,
+  "successful_attempt_latency_s": 8.856392007000977,
+  "attempts": 1,
+  "cache_hit": false
+}

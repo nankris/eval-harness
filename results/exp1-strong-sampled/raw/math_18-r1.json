@@ -1,0 +1,63 @@
+{
+  "key": "4c74304389f6f462149250a9c557b3de0cb0dada0df16a204ad8e96d5afb75ea",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "A sensor clock gains 3 seconds per real hour. It is synchronized at noon Monday. What is its total gain in seconds at 06:00 Wednesday real time?\nFinish with a line: Answer: <number> (decimal, no units)."
+      }
+    ],
+    "params": {
+      "temperature": 0.7,
+      "seed": 20261110,
+      "max_tokens": 400
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "We are given:\n\n- A sensor clock **gains 3 seconds per real hour**.\n- It is synchronized at **noon Monday**.\n- We want to find its **total gain** in seconds at **06:00 Wednesday real time**.\n\n---\n\n### Step 1: Calculate the time duration from noon Monday to 06:00 Wednesday\n\nLet’s break it down:\n\n- **From noon Monday to noon Tuesday** = 24 hours  \n- **From noon Tuesday to noon Wednesday** = 24 hours  \n- **From noon Wednesday to 06:00 Wednesday** = 6 hours **before** noon → so **from 06:00 to noon is 6 hours**, meaning from **06:00 to noon is 6 hours**, so from **06:00 Wednesday to noon Wednesday is 6 hours**.\n\nWait — we are going from **noon Monday to 06:00 Wednesday**.\n\nSo:\n\n- Monday noon to Tuesday noon = 24 hours  \n- Tuesday noon to Wednesday noon = 24 hours  \n- Wednesday noon to Wednesday 06:00 = 6 hours **before** noon → so total time = 24 + 24 - 6 = **42 hours**\n\n✅ So, total real time elapsed = **42 hours**\n\n---\n\n### Step 2: Calculate total gain\n\nThe clock gains **3 seconds per real hour**.\n\nSo over 42 real hours:\n\n$$\n\\text{Total gain} = 3 \\text{ seconds/hour} \\times 42 \\text{ hours} = 126 \\text{ seconds}\n$$\n\n---\n\nAnswer: 126"
+        }
+      }
+    ],
+    "created": 1794260114,
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 358,
+      "prompt_tokens": 76,
+      "total_tokens": 434,
+      "prompt_tokens_details": {
+        "cached_tokens": 19
+      }
+    },
+    "id": "chatcmpl-RlHOzkLmJa7TwrqDZnlt0HaVM8HQ1FBf",
+    "timings": {
+      "cache_n": 19,
+      "prompt_n": 57,
+      "prompt_ms": 401.299,
+      "prompt_per_token_ms": 7.040333333333333,
+      "prompt_per_second": 142.03872922683584,
+      "predicted_n": 358,
+      "predicted_ms": 32819.355,
+      "predicted_per_token_ms": 91.93096638655463,
+      "predicted_per_second": 10.87772748733179
+    }
+  },
+  "output": "We are given:\n\n- A sensor clock **gains 3 seconds per real hour**.\n- It is synchronized at **noon Monday**.\n- We want to find its **total gain** in seconds at **06:00 Wednesday real time**.\n\n---\n\n### Step 1: Calculate the time duration from noon Monday to 06:00 Wednesday\n\nLet’s break it down:\n\n- **From noon Monday to noon Tuesday** = 24 hours  \n- **From noon Tuesday to noon Wednesday** = 24 hours  \n- **From noon Wednesday to 06:00 Wednesday** = 6 hours **before** noon → so **from 06:00 to noon is 6 hours**, meaning from **06:00 to noon is 6 hours**, so from **06:00 Wednesday to noon Wednesday is 6 hours**.\n\nWait — we are going from **noon Monday to 06:00 Wednesday**.\n\nSo:\n\n- Monday noon to Tuesday noon = 24 hours  \n- Tuesday noon to Wednesday noon = 24 hours  \n- Wednesday noon to Wednesday 06:00 = 6 hours **before** noon → so total time = 24 + 24 - 6 = **42 hours**\n\n✅ So, total real time elapsed = **42 hours**\n\n---\n\n### Step 2: Calculate total gain\n\nThe clock gains **3 seconds per real hour**.\n\nSo over 42 real hours:\n\n$$\n\\text{Total gain} = 3 \\text{ seconds/hour} \\times 42 \\text{ hours} = 126 \\text{ seconds}\n$$\n\n---\n\nAnswer: 126",
+  "latency_s": 33.258413381001446,
+  "successful_attempt_latency_s": 33.25841223899624,
+  "attempts": 1,
+  "cache_hit": false
+}

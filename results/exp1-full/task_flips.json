@@ -1,0 +1,1922 @@
+[
+  {
+    "model": "cheap",
+    "temperature": 0.0,
+    "id": "math_01",
+    "repeats": 1,
+    "pass_rate": 1,
+    "flip": null
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.0,
+    "id": "code_01",
+    "repeats": 1,
+    "pass_rate": 0,
+    "flip": null
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.0,
+    "id": "digest_01",
+    "repeats": 1,
+    "pass_rate": 1,
+    "flip": null
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.0,
+    "id": "math_02",
+    "repeats": 1,
+    "pass_rate": 0,
+    "flip": null
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.0,
+    "id": "code_02",
+    "repeats": 1,
+    "pass_rate": 0,
+    "flip": null
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.0,
+    "id": "digest_02",
+    "repeats": 1,
+    "pass_rate": 1,
+    "flip": null
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.0,
+    "id": "math_03",
+    "repeats": 1,
+    "pass_rate": 1,
+    "flip": null
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.0,
+    "id": "code_03",
+    "repeats": 1,
+    "pass_rate": 0,
+    "flip": null
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.0,
+    "id": "digest_03",
+    "repeats": 1,
+    "pass_rate": 0,
+    "flip": null
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.0,
+    "id": "math_04",
+    "repeats": 1,
+    "pass_rate": 0,
+    "flip": null
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.0,
+    "id": "code_04",
+    "repeats": 1,
+    "pass_rate": 1,
+    "flip": null
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.0,
+    "id": "digest_04",
+    "repeats": 1,
+    "pass_rate": 0,
+    "flip": null
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.0,
+    "id": "math_05",
+    "repeats": 1,
+    "pass_rate": 0,
+    "flip": null
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.0,
+    "id": "code_05",
+    "repeats": 1,
+    "pass_rate": 0,
+    "flip": null
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.0,
+    "id": "digest_05",
+    "repeats": 1,
+    "pass_rate": 0,
+    "flip": null
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.0,
+    "id": "math_06",
+    "repeats": 1,
+    "pass_rate": 0,
+    "flip": null
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.0,
+    "id": "code_06",
+    "repeats": 1,
+    "pass_rate": 1,
+    "flip": null
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.0,
+    "id": "digest_06",
+    "repeats": 1,
+    "pass_rate": 0,
+    "flip": null
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.0,
+    "id": "math_07",
+    "repeats": 1,
+    "pass_rate": 0,
+    "flip": null
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.0,
+    "id": "code_07",
+    "repeats": 1,
+    "pass_rate": 0,
+    "flip": null
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.0,
+    "id": "digest_07",
+    "repeats": 1,
+    "pass_rate": 1,
+    "flip": null
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.0,
+    "id": "math_08",
+    "repeats": 1,
+    "pass_rate": 1,
+    "flip": null
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.0,
+    "id": "code_08",
+    "repeats": 1,
+    "pass_rate": 1,
+    "flip": null
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.0,
+    "id": "digest_08",
+    "repeats": 1,
+    "pass_rate": 0,
+    "flip": null
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.0,
+    "id": "math_09",
+    "repeats": 1,
+    "pass_rate": 0,
+    "flip": null
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.0,
+    "id": "code_09",
+    "repeats": 1,
+    "pass_rate": 0,
+    "flip": null
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.0,
+    "id": "digest_09",
+    "repeats": 1,
+    "pass_rate": 0,
+    "flip": null
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.0,
+    "id": "math_10",
+    "repeats": 1,
+    "pass_rate": 0,
+    "flip": null
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.0,
+    "id": "code_10",
+    "repeats": 1,
+    "pass_rate": 0,
+    "flip": null
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.0,
+    "id": "digest_10",
+    "repeats": 1,
+    "pass_rate": 0,
+    "flip": null
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.0,
+    "id": "math_11",
+    "repeats": 1,
+    "pass_rate": 0,
+    "flip": null
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.0,
+    "id": "code_11",
+    "repeats": 1,
+    "pass_rate": 0,
+    "flip": null
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.0,
+    "id": "digest_11",
+    "repeats": 1,
+    "pass_rate": 1,
+    "flip": null
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.0,
+    "id": "math_12",
+    "repeats": 1,
+    "pass_rate": 0,
+    "flip": null
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.0,
+    "id": "code_12",
+    "repeats": 1,
+    "pass_rate": 0,
+    "flip": null
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.0,
+    "id": "digest_12",
+    "repeats": 1,
+    "pass_rate": 1,
+    "flip": null
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.0,
+    "id": "math_13",
+    "repeats": 1,
+    "pass_rate": 0,
+    "flip": null
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.0,
+    "id": "code_13",
+    "repeats": 1,
+    "pass_rate": 0,
+    "flip": null
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.0,
+    "id": "digest_13",
+    "repeats": 1,
+    "pass_rate": 0,
+    "flip": null
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.0,
+    "id": "math_14",
+    "repeats": 1,
+    "pass_rate": 0,
+    "flip": null
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.0,
+    "id": "code_14",
+    "repeats": 1,
+    "pass_rate": 0,
+    "flip": null
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.0,
+    "id": "digest_14",
+    "repeats": 1,
+    "pass_rate": 0,
+    "flip": null
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.0,
+    "id": "math_15",
+    "repeats": 1,
+    "pass_rate": 1,
+    "flip": null
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.0,
+    "id": "code_15",
+    "repeats": 1,
+    "pass_rate": 0,
+    "flip": null
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.0,
+    "id": "digest_15",
+    "repeats": 1,
+    "pass_rate": 0,
+    "flip": null
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.0,
+    "id": "math_16",
+    "repeats": 1,
+    "pass_rate": 1,
+    "flip": null
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.0,
+    "id": "code_16",
+    "repeats": 1,
+    "pass_rate": 0,
+    "flip": null
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.0,
+    "id": "digest_16",
+    "repeats": 1,
+    "pass_rate": 0,
+    "flip": null
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.0,
+    "id": "math_17",
+    "repeats": 1,
+    "pass_rate": 0,
+    "flip": null
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.0,
+    "id": "code_17",
+    "repeats": 1,
+    "pass_rate": 0,
+    "flip": null
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.0,
+    "id": "digest_17",
+    "repeats": 1,
+    "pass_rate": 0,
+    "flip": null
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.0,
+    "id": "math_18",
+    "repeats": 1,
+    "pass_rate": 0,
+    "flip": null
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.0,
+    "id": "code_18",
+    "repeats": 1,
+    "pass_rate": 0,
+    "flip": null
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.0,
+    "id": "digest_18",
+    "repeats": 1,
+    "pass_rate": 0,
+    "flip": null
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.0,
+    "id": "math_19",
+    "repeats": 1,
+    "pass_rate": 0,
+    "flip": null
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.0,
+    "id": "code_19",
+    "repeats": 1,
+    "pass_rate": 0,
+    "flip": null
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.0,
+    "id": "digest_19",
+    "repeats": 1,
+    "pass_rate": 0,
+    "flip": null
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.0,
+    "id": "math_20",
+    "repeats": 1,
+    "pass_rate": 0,
+    "flip": null
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.0,
+    "id": "code_20",
+    "repeats": 1,
+    "pass_rate": 0,
+    "flip": null
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.0,
+    "id": "digest_20",
+    "repeats": 1,
+    "pass_rate": 0,
+    "flip": null
+  },
+  {
+    "model": "strong",
+    "temperature": 0.0,
+    "id": "math_01",
+    "repeats": 1,
+    "pass_rate": 1,
+    "flip": null
+  },
+  {
+    "model": "strong",
+    "temperature": 0.0,
+    "id": "code_01",
+    "repeats": 1,
+    "pass_rate": 1,
+    "flip": null
+  },
+  {
+    "model": "strong",
+    "temperature": 0.0,
+    "id": "digest_01",
+    "repeats": 1,
+    "pass_rate": 0,
+    "flip": null
+  },
+  {
+    "model": "strong",
+    "temperature": 0.0,
+    "id": "math_02",
+    "repeats": 1,
+    "pass_rate": 1,
+    "flip": null
+  },
+  {
+    "model": "strong",
+    "temperature": 0.0,
+    "id": "code_02",
+    "repeats": 1,
+    "pass_rate": 1,
+    "flip": null
+  },
+  {
+    "model": "strong",
+    "temperature": 0.0,
+    "id": "digest_02",
+    "repeats": 1,
+    "pass_rate": 0,
+    "flip": null
+  },
+  {
+    "model": "strong",
+    "temperature": 0.0,
+    "id": "math_03",
+    "repeats": 1,
+    "pass_rate": 1,
+    "flip": null
+  },
+  {
+    "model": "strong",
+    "temperature": 0.0,
+    "id": "code_03",
+    "repeats": 1,
+    "pass_rate": 1,
+    "flip": null
+  },
+  {
+    "model": "strong",
+    "temperature": 0.0,
+    "id": "digest_03",
+    "repeats": 1,
+    "pass_rate": 0,
+    "flip": null
+  },
+  {
+    "model": "strong",
+    "temperature": 0.0,
+    "id": "math_04",
+    "repeats": 1,
+    "pass_rate": 1,
+    "flip": null
+  },
+  {
+    "model": "strong",
+    "temperature": 0.0,
+    "id": "code_04",
+    "repeats": 1,
+    "pass_rate": 1,
+    "flip": null
+  },
+  {
+    "model": "strong",
+    "temperature": 0.0,
+    "id": "digest_04",
+    "repeats": 1,
+    "pass_rate": 0,
+    "flip": null
+  },
+  {
+    "model": "strong",
+    "temperature": 0.0,
+    "id": "math_05",
+    "repeats": 1,
+    "pass_rate": 1,
+    "flip": null
+  },
+  {
+    "model": "strong",
+    "temperature": 0.0,
+    "id": "code_05",
+    "repeats": 1,
+    "pass_rate": 0,
+    "flip": null
+  },
+  {
+    "model": "strong",
+    "temperature": 0.0,
+    "id": "digest_05",
+    "repeats": 1,
+    "pass_rate": 0,
+    "flip": null
+  },
+  {
+    "model": "strong",
+    "temperature": 0.0,
+    "id": "math_06",
+    "repeats": 1,
+    "pass_rate": 1,
+    "flip": null
+  },
+  {
+    "model": "strong",
+    "temperature": 0.0,
+    "id": "code_06",
+    "repeats": 1,
+    "pass_rate": 1,
+    "flip": null
+  },
+  {
+    "model": "strong",
+    "temperature": 0.0,
+    "id": "digest_06",
+    "repeats": 1,
+    "pass_rate": 1,
+    "flip": null
+  },
+  {
+    "model": "strong",
+    "temperature": 0.0,
+    "id": "math_07",
+    "repeats": 1,
+    "pass_rate": 0,
+    "flip": null
+  },
+  {
+    "model": "strong",
+    "temperature": 0.0,
+    "id": "code_07",
+    "repeats": 1,
+    "pass_rate": 0,
+    "flip": null
+  },
+  {
+    "model": "strong",
+    "temperature": 0.0,
+    "id": "digest_07",
+    "repeats": 1,
+    "pass_rate": 1,
+    "flip": null
+  },
+  {
+    "model": "strong",
+    "temperature": 0.0,
+    "id": "math_08",
+    "repeats": 1,
+    "pass_rate": 1,
+    "flip": null
+  },
+  {
+    "model": "strong",
+    "temperature": 0.0,
+    "id": "code_08",
+    "repeats": 1,
+    "pass_rate": 1,
+    "flip": null
+  },
+  {
+    "model": "strong",
+    "temperature": 0.0,
+    "id": "digest_08",
+    "repeats": 1,
+    "pass_rate": 1,
+    "flip": null
+  },
+  {
+    "model": "strong",
+    "temperature": 0.0,
+    "id": "math_09",
+    "repeats": 1,
+    "pass_rate": 1,
+    "flip": null
+  },
+  {
+    "model": "strong",
+    "temperature": 0.0,
+    "id": "code_09",
+    "repeats": 1,
+    "pass_rate": 1,
+    "flip": null
+  },
+  {
+    "model": "strong",
+    "temperature": 0.0,
+    "id": "digest_09",
+    "repeats": 1,
+    "pass_rate": 1,
+    "flip": null
+  },
+  {
+    "model": "strong",
+    "temperature": 0.0,
+    "id": "math_10",
+    "repeats": 1,
+    "pass_rate": 1,
+    "flip": null
+  },
+  {
+    "model": "strong",
+    "temperature": 0.0,
+    "id": "code_10",
+    "repeats": 1,
+    "pass_rate": 1,
+    "flip": null
+  },
+  {
+    "model": "strong",
+    "temperature": 0.0,
+    "id": "digest_10",
+    "repeats": 1,
+    "pass_rate": 1,
+    "flip": null
+  },
+  {
+    "model": "strong",
+    "temperature": 0.0,
+    "id": "math_11",
+    "repeats": 1,
+    "pass_rate": 1,
+    "flip": null
+  },
+  {
+    "model": "strong",
+    "temperature": 0.0,
+    "id": "code_11",
+    "repeats": 1,
+    "pass_rate": 1,
+    "flip": null
+  },
+  {
+    "model": "strong",
+    "temperature": 0.0,
+    "id": "digest_11",
+    "repeats": 1,
+    "pass_rate": 1,
+    "flip": null
+  },
+  {
+    "model": "strong",
+    "temperature": 0.0,
+    "id": "math_12",
+    "repeats": 1,
+    "pass_rate": 1,
+    "flip": null
+  },
+  {
+    "model": "strong",
+    "temperature": 0.0,
+    "id": "code_12",
+    "repeats": 1,
+    "pass_rate": 1,
+    "flip": null
+  },
+  {
+    "model": "strong",
+    "temperature": 0.0,
+    "id": "digest_12",
+    "repeats": 1,
+    "pass_rate": 1,
+    "flip": null
+  },
+  {
+    "model": "strong",
+    "temperature": 0.0,
+    "id": "math_13",
+    "repeats": 1,
+    "pass_rate": 1,
+    "flip": null
+  },
+  {
+    "model": "strong",
+    "temperature": 0.0,
+    "id": "code_13",
+    "repeats": 1,
+    "pass_rate": 0,
+    "flip": null
+  },
+  {
+    "model": "strong",
+    "temperature": 0.0,
+    "id": "digest_13",
+    "repeats": 1,
+    "pass_rate": 0,
+    "flip": null
+  },
+  {
+    "model": "strong",
+    "temperature": 0.0,
+    "id": "math_14",
+    "repeats": 1,
+    "pass_rate": 1,
+    "flip": null
+  },
+  {
+    "model": "strong",
+    "temperature": 0.0,
+    "id": "code_14",
+    "repeats": 1,
+    "pass_rate": 1,
+    "flip": null
+  },
+  {
+    "model": "strong",
+    "temperature": 0.0,
+    "id": "digest_14",
+    "repeats": 1,
+    "pass_rate": 0,
+    "flip": null
+  },
+  {
+    "model": "strong",
+    "temperature": 0.0,
+    "id": "math_15",
+    "repeats": 1,
+    "pass_rate": 1,
+    "flip": null
+  },
+  {
+    "model": "strong",
+    "temperature": 0.0,
+    "id": "code_15",
+    "repeats": 1,
+    "pass_rate": 1,
+    "flip": null
+  },
+  {
+    "model": "strong",
+    "temperature": 0.0,
+    "id": "digest_15",
+    "repeats": 1,
+    "pass_rate": 1,
+    "flip": null
+  },
+  {
+    "model": "strong",
+    "temperature": 0.0,
+    "id": "math_16",
+    "repeats": 1,
+    "pass_rate": 1,
+    "flip": null
+  },
+  {
+    "model": "strong",
+    "temperature": 0.0,
+    "id": "code_16",
+    "repeats": 1,
+    "pass_rate": 1,
+    "flip": null
+  },
+  {
+    "model": "strong",
+    "temperature": 0.0,
+    "id": "digest_16",
+    "repeats": 1,
+    "pass_rate": 1,
+    "flip": null
+  },
+  {
+    "model": "strong",
+    "temperature": 0.0,
+    "id": "math_17",
+    "repeats": 1,
+    "pass_rate": 1,
+    "flip": null
+  },
+  {
+    "model": "strong",
+    "temperature": 0.0,
+    "id": "code_17",
+    "repeats": 1,
+    "pass_rate": 1,
+    "flip": null
+  },
+  {
+    "model": "strong",
+    "temperature": 0.0,
+    "id": "digest_17",
+    "repeats": 1,
+    "pass_rate": 0,
+    "flip": null
+  },
+  {
+    "model": "strong",
+    "temperature": 0.0,
+    "id": "math_18",
+    "repeats": 1,
+    "pass_rate": 1,
+    "flip": null
+  },
+  {
+    "model": "strong",
+    "temperature": 0.0,
+    "id": "code_18",
+    "repeats": 1,
+    "pass_rate": 0,
+    "flip": null
+  },
+  {
+    "model": "strong",
+    "temperature": 0.0,
+    "id": "digest_18",
+    "repeats": 1,
+    "pass_rate": 0,
+    "flip": null
+  },
+  {
+    "model": "strong",
+    "temperature": 0.0,
+    "id": "math_19",
+    "repeats": 1,
+    "pass_rate": 0,
+    "flip": null
+  },
+  {
+    "model": "strong",
+    "temperature": 0.0,
+    "id": "code_19",
+    "repeats": 1,
+    "pass_rate": 1,
+    "flip": null
+  },
+  {
+    "model": "strong",
+    "temperature": 0.0,
+    "id": "digest_19",
+    "repeats": 1,
+    "pass_rate": 1,
+    "flip": null
+  },
+  {
+    "model": "strong",
+    "temperature": 0.0,
+    "id": "math_20",
+    "repeats": 1,
+    "pass_rate": 1,
+    "flip": null
+  },
+  {
+    "model": "strong",
+    "temperature": 0.0,
+    "id": "code_20",
+    "repeats": 1,
+    "pass_rate": 0,
+    "flip": null
+  },
+  {
+    "model": "strong",
+    "temperature": 0.0,
+    "id": "digest_20",
+    "repeats": 1,
+    "pass_rate": 1,
+    "flip": null
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.7,
+    "id": "math_01",
+    "repeats": 3,
+    "pass_rate": 1,
+    "flip": 0
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.7,
+    "id": "code_01",
+    "repeats": 3,
+    "pass_rate": 0,
+    "flip": 0
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.7,
+    "id": "digest_01",
+    "repeats": 3,
+    "pass_rate": 0,
+    "flip": 0
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.7,
+    "id": "math_02",
+    "repeats": 3,
+    "pass_rate": 0,
+    "flip": 0
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.7,
+    "id": "code_02",
+    "repeats": 3,
+    "pass_rate": 0.3333333333333333,
+    "flip": 1
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.7,
+    "id": "digest_02",
+    "repeats": 3,
+    "pass_rate": 0.6666666666666666,
+    "flip": 1
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.7,
+    "id": "math_03",
+    "repeats": 3,
+    "pass_rate": 0.6666666666666666,
+    "flip": 1
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.7,
+    "id": "code_03",
+    "repeats": 3,
+    "pass_rate": 0,
+    "flip": 0
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.7,
+    "id": "digest_03",
+    "repeats": 3,
+    "pass_rate": 0,
+    "flip": 0
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.7,
+    "id": "math_04",
+    "repeats": 3,
+    "pass_rate": 0.3333333333333333,
+    "flip": 1
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.7,
+    "id": "code_04",
+    "repeats": 3,
+    "pass_rate": 0.3333333333333333,
+    "flip": 1
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.7,
+    "id": "digest_04",
+    "repeats": 3,
+    "pass_rate": 0.3333333333333333,
+    "flip": 1
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.7,
+    "id": "math_05",
+    "repeats": 3,
+    "pass_rate": 0.6666666666666666,
+    "flip": 1
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.7,
+    "id": "code_05",
+    "repeats": 3,
+    "pass_rate": 0,
+    "flip": 0
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.7,
+    "id": "digest_05",
+    "repeats": 3,
+    "pass_rate": 0,
+    "flip": 0
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.7,
+    "id": "math_06",
+    "repeats": 3,
+    "pass_rate": 0.3333333333333333,
+    "flip": 1
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.7,
+    "id": "code_06",
+    "repeats": 3,
+    "pass_rate": 1,
+    "flip": 0
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.7,
+    "id": "digest_06",
+    "repeats": 3,
+    "pass_rate": 0.3333333333333333,
+    "flip": 1
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.7,
+    "id": "math_07",
+    "repeats": 3,
+    "pass_rate": 0,
+    "flip": 0
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.7,
+    "id": "code_07",
+    "repeats": 3,
+    "pass_rate": 0,
+    "flip": 0
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.7,
+    "id": "digest_07",
+    "repeats": 3,
+    "pass_rate": 0.6666666666666666,
+    "flip": 1
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.7,
+    "id": "math_08",
+    "repeats": 3,
+    "pass_rate": 0,
+    "flip": 0
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.7,
+    "id": "code_08",
+    "repeats": 3,
+    "pass_rate": 0.6666666666666666,
+    "flip": 1
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.7,
+    "id": "digest_08",
+    "repeats": 3,
+    "pass_rate": 0,
+    "flip": 0
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.7,
+    "id": "math_09",
+    "repeats": 3,
+    "pass_rate": 0.3333333333333333,
+    "flip": 1
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.7,
+    "id": "code_09",
+    "repeats": 3,
+    "pass_rate": 0,
+    "flip": 0
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.7,
+    "id": "digest_09",
+    "repeats": 3,
+    "pass_rate": 0.3333333333333333,
+    "flip": 1
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.7,
+    "id": "math_10",
+    "repeats": 3,
+    "pass_rate": 0,
+    "flip": 0
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.7,
+    "id": "code_10",
+    "repeats": 3,
+    "pass_rate": 0,
+    "flip": 0
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.7,
+    "id": "digest_10",
+    "repeats": 3,
+    "pass_rate": 0,
+    "flip": 0
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.7,
+    "id": "math_11",
+    "repeats": 3,
+    "pass_rate": 0,
+    "flip": 0
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.7,
+    "id": "code_11",
+    "repeats": 3,
+    "pass_rate": 0,
+    "flip": 0
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.7,
+    "id": "digest_11",
+    "repeats": 3,
+    "pass_rate": 0.6666666666666666,
+    "flip": 1
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.7,
+    "id": "math_12",
+    "repeats": 3,
+    "pass_rate": 0.6666666666666666,
+    "flip": 1
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.7,
+    "id": "code_12",
+    "repeats": 3,
+    "pass_rate": 0,
+    "flip": 0
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.7,
+    "id": "digest_12",
+    "repeats": 3,
+    "pass_rate": 0.6666666666666666,
+    "flip": 1
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.7,
+    "id": "math_13",
+    "repeats": 3,
+    "pass_rate": 0.6666666666666666,
+    "flip": 1
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.7,
+    "id": "code_13",
+    "repeats": 3,
+    "pass_rate": 0,
+    "flip": 0
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.7,
+    "id": "digest_13",
+    "repeats": 3,
+    "pass_rate": 0,
+    "flip": 0
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.7,
+    "id": "math_14",
+    "repeats": 3,
+    "pass_rate": 0.6666666666666666,
+    "flip": 1
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.7,
+    "id": "code_14",
+    "repeats": 3,
+    "pass_rate": 0,
+    "flip": 0
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.7,
+    "id": "digest_14",
+    "repeats": 3,
+    "pass_rate": 0,
+    "flip": 0
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.7,
+    "id": "math_15",
+    "repeats": 3,
+    "pass_rate": 0.6666666666666666,
+    "flip": 1
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.7,
+    "id": "code_15",
+    "repeats": 3,
+    "pass_rate": 0,
+    "flip": 0
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.7,
+    "id": "digest_15",
+    "repeats": 3,
+    "pass_rate": 0,
+    "flip": 0
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.7,
+    "id": "math_16",
+    "repeats": 3,
+    "pass_rate": 0.6666666666666666,
+    "flip": 1
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.7,
+    "id": "code_16",
+    "repeats": 3,
+    "pass_rate": 0,
+    "flip": 0
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.7,
+    "id": "digest_16",
+    "repeats": 3,
+    "pass_rate": 0,
+    "flip": 0
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.7,
+    "id": "math_17",
+    "repeats": 3,
+    "pass_rate": 0,
+    "flip": 0
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.7,
+    "id": "code_17",
+    "repeats": 3,
+    "pass_rate": 0,
+    "flip": 0
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.7,
+    "id": "digest_17",
+    "repeats": 3,
+    "pass_rate": 0,
+    "flip": 0
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.7,
+    "id": "math_18",
+    "repeats": 3,
+    "pass_rate": 0,
+    "flip": 0
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.7,
+    "id": "code_18",
+    "repeats": 3,
+    "pass_rate": 0,
+    "flip": 0
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.7,
+    "id": "digest_18",
+    "repeats": 3,
+    "pass_rate": 0,
+    "flip": 0
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.7,
+    "id": "math_19",
+    "repeats": 3,
+    "pass_rate": 0,
+    "flip": 0
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.7,
+    "id": "code_19",
+    "repeats": 3,
+    "pass_rate": 0.3333333333333333,
+    "flip": 1
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.7,
+    "id": "digest_19",
+    "repeats": 3,
+    "pass_rate": 0,
+    "flip": 0
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.7,
+    "id": "math_20",
+    "repeats": 3,
+    "pass_rate": 0.6666666666666666,
+    "flip": 1
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.7,
+    "id": "code_20",
+    "repeats": 3,
+    "pass_rate": 0,
+    "flip": 0
+  },
+  {
+    "model": "cheap",
+    "temperature": 0.7,
+    "id": "digest_20",
+    "repeats": 3,
+    "pass_rate": 0,
+    "flip": 0
+  },
+  {
+    "model": "strong",
+    "temperature": 0.7,
+    "id": "math_01",
+    "repeats": 3,
+    "pass_rate": 1,
+    "flip": 0
+  },
+  {
+    "model": "strong",
+    "temperature": 0.7,
+    "id": "code_01",
+    "repeats": 3,
+    "pass_rate": 1,
+    "flip": 0
+  },
+  {
+    "model": "strong",
+    "temperature": 0.7,
+    "id": "digest_01",
+    "repeats": 3,
+    "pass_rate": 0.3333333333333333,
+    "flip": 1
+  },
+  {
+    "model": "strong",
+    "temperature": 0.7,
+    "id": "math_02",
+    "repeats": 3,
+    "pass_rate": 1,
+    "flip": 0
+  },
+  {
+    "model": "strong",
+    "temperature": 0.7,
+    "id": "code_02",
+    "repeats": 3,
+    "pass_rate": 1,
+    "flip": 0
+  },
+  {
+    "model": "strong",
+    "temperature": 0.7,
+    "id": "digest_02",
+    "repeats": 3,
+    "pass_rate": 0,
+    "flip": 0
+  },
+  {
+    "model": "strong",
+    "temperature": 0.7,
+    "id": "math_03",
+    "repeats": 3,
+    "pass_rate": 1,
+    "flip": 0
+  },
+  {
+    "model": "strong",
+    "temperature": 0.7,
+    "id": "code_03",
+    "repeats": 3,
+    "pass_rate": 1,
+    "flip": 0
+  },
+  {
+    "model": "strong",
+    "temperature": 0.7,
+    "id": "digest_03",
+    "repeats": 3,
+    "pass_rate": 0,
+    "flip": 0
+  },
+  {
+    "model": "strong",
+    "temperature": 0.7,
+    "id": "math_04",
+    "repeats": 3,
+    "pass_rate": 1,
+    "flip": 0
+  },
+  {
+    "model": "strong",
+    "temperature": 0.7,
+    "id": "code_04",
+    "repeats": 3,
+    "pass_rate": 1,
+    "flip": 0
+  },
+  {
+    "model": "strong",
+    "temperature": 0.7,
+    "id": "digest_04",
+    "repeats": 3,
+    "pass_rate": 0.6666666666666666,
+    "flip": 1
+  },
+  {
+    "model": "strong",
+    "temperature": 0.7,
+    "id": "math_05",
+    "repeats": 3,
+    "pass_rate": 1,
+    "flip": 0
+  },
+  {
+    "model": "strong",
+    "temperature": 0.7,
+    "id": "code_05",
+    "repeats": 3,
+    "pass_rate": 0.6666666666666666,
+    "flip": 1
+  },
+  {
+    "model": "strong",
+    "temperature": 0.7,
+    "id": "digest_05",
+    "repeats": 3,
+    "pass_rate": 0,
+    "flip": 0
+  },
+  {
+    "model": "strong",
+    "temperature": 0.7,
+    "id": "math_06",
+    "repeats": 3,
+    "pass_rate": 1,
+    "flip": 0
+  },
+  {
+    "model": "strong",
+    "temperature": 0.7,
+    "id": "code_06",
+    "repeats": 3,
+    "pass_rate": 1,
+    "flip": 0
+  },
+  {
+    "model": "strong",
+    "temperature": 0.7,
+    "id": "digest_06",
+    "repeats": 3,
+    "pass_rate": 1,
+    "flip": 0
+  },
+  {
+    "model": "strong",
+    "temperature": 0.7,
+    "id": "math_07",
+    "repeats": 3,
+    "pass_rate": 0.6666666666666666,
+    "flip": 1
+  },
+  {
+    "model": "strong",
+    "temperature": 0.7,
+    "id": "code_07",
+    "repeats": 3,
+    "pass_rate": 0.3333333333333333,
+    "flip": 1
+  },
+  {
+    "model": "strong",
+    "temperature": 0.7,
+    "id": "digest_07",
+    "repeats": 3,
+    "pass_rate": 1,
+    "flip": 0
+  },
+  {
+    "model": "strong",
+    "temperature": 0.7,
+    "id": "math_08",
+    "repeats": 3,
+    "pass_rate": 1,
+    "flip": 0
+  },
+  {
+    "model": "strong",
+    "temperature": 0.7,
+    "id": "code_08",
+    "repeats": 3,
+    "pass_rate": 1,
+    "flip": 0
+  },
+  {
+    "model": "strong",
+    "temperature": 0.7,
+    "id": "digest_08",
+    "repeats": 3,
+    "pass_rate": 1,
+    "flip": 0
+  },
+  {
+    "model": "strong",
+    "temperature": 0.7,
+    "id": "math_09",
+    "repeats": 3,
+    "pass_rate": 1,
+    "flip": 0
+  },
+  {
+    "model": "strong",
+    "temperature": 0.7,
+    "id": "code_09",
+    "repeats": 3,
+    "pass_rate": 0.6666666666666666,
+    "flip": 1
+  },
+  {
+    "model": "strong",
+    "temperature": 0.7,
+    "id": "digest_09",
+    "repeats": 3,
+    "pass_rate": 1,
+    "flip": 0
+  },
+  {
+    "model": "strong",
+    "temperature": 0.7,
+    "id": "math_10",
+    "repeats": 3,
+    "pass_rate": 1,
+    "flip": 0
+  },
+  {
+    "model": "strong",
+    "temperature": 0.7,
+    "id": "code_10",
+    "repeats": 3,
+    "pass_rate": 1,
+    "flip": 0
+  },
+  {
+    "model": "strong",
+    "temperature": 0.7,
+    "id": "digest_10",
+    "repeats": 3,
+    "pass_rate": 1,
+    "flip": 0
+  },
+  {
+    "model": "strong",
+    "temperature": 0.7,
+    "id": "math_11",
+    "repeats": 3,
+    "pass_rate": 1,
+    "flip": 0
+  },
+  {
+    "model": "strong",
+    "temperature": 0.7,
+    "id": "code_11",
+    "repeats": 3,
+    "pass_rate": 1,
+    "flip": 0
+  },
+  {
+    "model": "strong",
+    "temperature": 0.7,
+    "id": "digest_11",
+    "repeats": 3,
+    "pass_rate": 1,
+    "flip": 0
+  },
+  {
+    "model": "strong",
+    "temperature": 0.7,
+    "id": "math_12",
+    "repeats": 3,
+    "pass_rate": 1,
+    "flip": 0
+  },
+  {
+    "model": "strong",
+    "temperature": 0.7,
+    "id": "code_12",
+    "repeats": 3,
+    "pass_rate": 1,
+    "flip": 0
+  },
+  {
+    "model": "strong",
+    "temperature": 0.7,
+    "id": "digest_12",
+    "repeats": 3,
+    "pass_rate": 1,
+    "flip": 0
+  },
+  {
+    "model": "strong",
+    "temperature": 0.7,
+    "id": "math_13",
+    "repeats": 3,
+    "pass_rate": 1,
+    "flip": 0
+  },
+  {
+    "model": "strong",
+    "temperature": 0.7,
+    "id": "code_13",
+    "repeats": 3,
+    "pass_rate": 0,
+    "flip": 0
+  },
+  {
+    "model": "strong",
+    "temperature": 0.7,
+    "id": "digest_13",
+    "repeats": 3,
+    "pass_rate": 0,
+    "flip": 0
+  },
+  {
+    "model": "strong",
+    "temperature": 0.7,
+    "id": "math_14",
+    "repeats": 3,
+    "pass_rate": 1,
+    "flip": 0
+  },
+  {
+    "model": "strong",
+    "temperature": 0.7,
+    "id": "code_14",
+    "repeats": 3,
+    "pass_rate": 1,
+    "flip": 0
+  },
+  {
+    "model": "strong",
+    "temperature": 0.7,
+    "id": "digest_14",
+    "repeats": 3,
+    "pass_rate": 0,
+    "flip": 0
+  },
+  {
+    "model": "strong",
+    "temperature": 0.7,
+    "id": "math_15",
+    "repeats": 3,
+    "pass_rate": 1,
+    "flip": 0
+  },
+  {
+    "model": "strong",
+    "temperature": 0.7,
+    "id": "code_15",
+    "repeats": 3,
+    "pass_rate": 1,
+    "flip": 0
+  },
+  {
+    "model": "strong",
+    "temperature": 0.7,
+    "id": "digest_15",
+    "repeats": 3,
+    "pass_rate": 0.6666666666666666,
+    "flip": 1
+  },
+  {
+    "model": "strong",
+    "temperature": 0.7,
+    "id": "math_16",
+    "repeats": 3,
+    "pass_rate": 1,
+    "flip": 0
+  },
+  {
+    "model": "strong",
+    "temperature": 0.7,
+    "id": "code_16",
+    "repeats": 3,
+    "pass_rate": 1,
+    "flip": 0
+  },
+  {
+    "model": "strong",
+    "temperature": 0.7,
+    "id": "digest_16",
+    "repeats": 3,
+    "pass_rate": 0.6666666666666666,
+    "flip": 1
+  },
+  {
+    "model": "strong",
+    "temperature": 0.7,
+    "id": "math_17",
+    "repeats": 3,
+    "pass_rate": 1,
+    "flip": 0
+  },
+  {
+    "model": "strong",
+    "temperature": 0.7,
+    "id": "code_17",
+    "repeats": 3,
+    "pass_rate": 1,
+    "flip": 0
+  },
+  {
+    "model": "strong",
+    "temperature": 0.7,
+    "id": "digest_17",
+    "repeats": 3,
+    "pass_rate": 0.6666666666666666,
+    "flip": 1
+  },
+  {
+    "model": "strong",
+    "temperature": 0.7,
+    "id": "math_18",
+    "repeats": 3,
+    "pass_rate": 0.6666666666666666,
+    "flip": 1
+  },
+  {
+    "model": "strong",
+    "temperature": 0.7,
+    "id": "code_18",
+    "repeats": 3,
+    "pass_rate": 0.3333333333333333,
+    "flip": 1
+  },
+  {
+    "model": "strong",
+    "temperature": 0.7,
+    "id": "digest_18",
+    "repeats": 3,
+    "pass_rate": 0.3333333333333333,
+    "flip": 1
+  },
+  {
+    "model": "strong",
+    "temperature": 0.7,
+    "id": "math_19",
+    "repeats": 3,
+    "pass_rate": 0,
+    "flip": 0
+  },
+  {
+    "model": "strong",
+    "temperature": 0.7,
+    "id": "code_19",
+    "repeats": 3,
+    "pass_rate": 1,
+    "flip": 0
+  },
+  {
+    "model": "strong",
+    "temperature": 0.7,
+    "id": "digest_19",
+    "repeats": 3,
+    "pass_rate": 0,
+    "flip": 0
+  },
+  {
+    "model": "strong",
+    "temperature": 0.7,
+    "id": "math_20",
+    "repeats": 3,
+    "pass_rate": 1,
+    "flip": 0
+  },
+  {
+    "model": "strong",
+    "temperature": 0.7,
+    "id": "code_20",
+    "repeats": 3,
+    "pass_rate": 0.6666666666666666,
+    "flip": 1
+  },
+  {
+    "model": "strong",
+    "temperature": 0.7,
+    "id": "digest_20",
+    "repeats": 3,
+    "pass_rate": 0,
+    "flip": 0
+  }
+]

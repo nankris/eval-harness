@@ -1,0 +1,66 @@
+{
+  "key": "fd03846579f16413328d4b29f41440dc706f44ca7b0b6d6429ea9b7b09aed0f2",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "Implement the specified Python function. Handle all edge cases in the contract.\nSignature: merge_touching(intervals)\nDocstring: Each interval is [start,end] with start <= end. Return sorted merged intervals, merging overlapping or endpoint-touching intervals. Empty input returns [].\nPublic examples:\nmerge_touching(*[[[1, 3], [3, 5], [8, 9]]]) == [[1, 5], [8, 9]]\nmerge_touching(*[[[5, 6], [1, 2]]]) == [[1, 2], [5, 6]]\nReturn the complete function in one Python code block. Use only the standard library."
+      }
+    ],
+    "params": {
+      "temperature": 0.7,
+      "seed": 20261111,
+      "max_tokens": 600,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```python\ndef merge_touching(intervals):\n    if not intervals:\n        return []\n    \n    intervals.sort()\n    result = [intervals[0]]\n    \n    for interval in intervals[1:]:\n        last_start, last_end = result[-1]\n        current_start, current_end = interval\n        \n        if last_end >= current_start:\n            result[-1][1] = max(last_end, current_end)\n        else:\n            result.append(interval)\n    \n    return result\n```"
+        }
+      }
+    ],
+    "created": 1794248207,
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 99,
+      "prompt_tokens": 170,
+      "total_tokens": 269,
+      "prompt_tokens_details": {
+        "cached_tokens": 169
+      }
+    },
+    "id": "chatcmpl-yOdf23iU5Dm3kw62rAWhQm7rimKsbU3V",
+    "timings": {
+      "cache_n": 169,
+      "prompt_n": 1,
+      "prompt_ms": 25.355,
+      "prompt_per_token_ms": 25.355,
+      "prompt_per_second": 39.43995267205679,
+      "predicted_n": 99,
+      "predicted_ms": 2624.681,
+      "predicted_per_token_ms": 26.78245918367347,
+      "predicted_per_second": 37.337870773629255
+    }
+  },
+  "output": "```python\ndef merge_touching(intervals):\n    if not intervals:\n        return []\n    \n    intervals.sort()\n    result = [intervals[0]]\n    \n    for interval in intervals[1:]:\n        last_start, last_end = result[-1]\n        current_start, current_end = interval\n        \n        if last_end >= current_start:\n            result[-1][1] = max(last_end, current_end)\n        else:\n            result.append(interval)\n    \n    return result\n```",
+  "latency_s": 2.6797797969993553,
+  "successful_attempt_latency_s": 2.67977867800073,
+  "attempts": 1,
+  "cache_hit": false
+}

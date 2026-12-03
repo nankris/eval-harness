@@ -1,0 +1,66 @@
+{
+  "key": "3aa4eab943551e25fa48058bbd20a4c0610ab6f2a53ef116c7b34576d90102be",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "A queue starts with 96 jobs. Three workers each finish 17 different jobs. How many jobs remain?\nFinish with a line: Answer: <number> (decimal, no units)."
+      }
+    ],
+    "params": {
+      "temperature": 0.7,
+      "seed": 20261111,
+      "max_tokens": 400,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "length",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Answer: 0.00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        }
+      }
+    ],
+    "created": 1794248177,
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 400,
+      "prompt_tokens": 68,
+      "total_tokens": 468,
+      "prompt_tokens_details": {
+        "cached_tokens": 67
+      }
+    },
+    "id": "chatcmpl-LYfSUIThe3XTbdyxjdyLU8TMzau9wQkK",
+    "timings": {
+      "cache_n": 67,
+      "prompt_n": 1,
+      "prompt_ms": 42.478,
+      "prompt_per_token_ms": 42.478,
+      "prompt_per_second": 23.541598003672487,
+      "predicted_n": 400,
+      "predicted_ms": 12744.73,
+      "predicted_per_token_ms": 31.941679197994986,
+      "predicted_per_second": 31.307057897656524
+    }
+  },
+  "output": "Answer: 0.00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+  "latency_s": 12.807281905996206,
+  "successful_attempt_latency_s": 12.807280419998278,
+  "attempts": 1,
+  "cache_hit": false
+}

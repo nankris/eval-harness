@@ -1,0 +1,66 @@
+{
+  "key": "d851de03abf2c7883e7f538fd6167615eae65e2724ed8960529358b670295931",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "A test set has 80 easy tasks and 40 hard tasks. A model passes 75% of easy tasks and 30% of hard tasks. What percentage of all tasks does it pass?\nFinish with a line: Answer: <number> (decimal, no units)."
+      }
+    ],
+    "params": {
+      "temperature": 0.7,
+      "seed": 20261110,
+      "max_tokens": 400,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Answer: 75% (decimal, no units)."
+        }
+      }
+    ],
+    "created": 1794247981,
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 13,
+      "prompt_tokens": 88,
+      "total_tokens": 101,
+      "prompt_tokens_details": {
+        "cached_tokens": 87
+      }
+    },
+    "id": "chatcmpl-aLmYSHkhRy1RNAICc13eqrDMACPXUxEK",
+    "timings": {
+      "cache_n": 87,
+      "prompt_n": 1,
+      "prompt_ms": 76.665,
+      "prompt_per_token_ms": 76.665,
+      "prompt_per_second": 13.043761820909149,
+      "predicted_n": 13,
+      "predicted_ms": 501.659,
+      "predicted_per_token_ms": 41.804916666666664,
+      "predicted_per_second": 23.92063134519664
+    }
+  },
+  "output": "Answer: 75% (decimal, no units).",
+  "latency_s": 0.6298049889956019,
+  "successful_attempt_latency_s": 0.6298039000030258,
+  "attempts": 1,
+  "cache_hit": false
+}

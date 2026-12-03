@@ -1,0 +1,63 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "6f572e93722ae8ca2eb35814b5f1bc106b4a12bda54795a4c27d7e5f3dd51f03",
+  "latency_s": 8.054370627003664,
+  "output": "{\n  \"title\": \"Robot Trials and Safety Updates\",\n  \"bullets\": [\n    \"Juniper tested 6 warehouse robots in supervised trial with Kite's safety checklist\",\n    \"Kite released safety checklist for Juniper's 6 robot trial\"\n  ]\n}",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "messages": [
+      {
+        "content": "Solve the task carefully and follow the output requirements.",
+        "role": "system"
+      },
+      {
+        "content": "Write a concise daily digest for the robotics desk desk. Use the supplied fictional facts.\nFictional news items:\nJuniper tested 6 warehouse robots in a supervised trial.\nKite released a robot safety checklist.\nLumen opened a robotics museum exhibition.\nMica announced a new office lease.\nConstraints (all required):\nUse exactly the keys \"title\" and \"bullets\". The title must be a nonempty string; bullets must be an array of nonempty strings.\nExactly 2 bullets; each at most 10 whitespace-separated words.\nTitle at most 30 characters, including spaces.\nMention all of these whole terms in the bullets (case-insensitive): Juniper, 6, Kite.\nDo not mention any of these whole terms anywhere in title or bullets (case-insensitive): Mica.\nReturn only the JSON object, without Markdown fences or commentary.",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "params": {
+      "max_tokens": 500,
+      "seed": 20261109,
+      "temperature": 0.0
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "{\n  \"title\": \"Robot Trials and Safety Updates\",\n  \"bullets\": [\n    \"Juniper tested 6 warehouse robots in supervised trial with Kite's safety checklist\",\n    \"Kite released safety checklist for Juniper's 6 robot trial\"\n  ]\n}",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794247647,
+    "id": "chatcmpl-Auv2EhwNF7QE7g0n8S1vliLYv2p0v21t",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 19,
+      "predicted_ms": 5980.603,
+      "predicted_n": 57,
+      "predicted_per_second": 9.363604305452142,
+      "predicted_per_token_ms": 106.79648214285714,
+      "prompt_ms": 2009.882,
+      "prompt_n": 183,
+      "prompt_per_second": 91.05012135040762,
+      "prompt_per_token_ms": 10.98296174863388
+    },
+    "usage": {
+      "completion_tokens": 57,
+      "prompt_tokens": 202,
+      "prompt_tokens_details": {
+        "cached_tokens": 19
+      },
+      "total_tokens": 259
+    }
+  },
+  "successful_attempt_latency_s": 8.054369320998376
+}

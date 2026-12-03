@@ -1,0 +1,63 @@
+{
+  "key": "d52f5205c204e0911a23dc2a1bea9df3eea8c55c5a8446e1f2859a534cb6aa05",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "A 200-liter coolant mixture contains 30% concentrate. How many liters of pure concentrate must be added to make the mixture 44% concentrate? Assume volumes add.\nFinish with a line: Answer: <number> (decimal, no units)."
+      }
+    ],
+    "params": {
+      "temperature": 0.7,
+      "seed": 20261110,
+      "max_tokens": 400
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "We are given:\n\n- Initial mixture: 200 liters, 30% concentrate.\n- We want to add **pure concentrate** (100% concentrate) to make the mixture **44% concentrate**.\n- Volumes are additive.\n\n---\n\n### Step 1: Let x = liters of pure concentrate to add.\n\nAfter adding x liters of pure concentrate:\n\n- Total volume = 200 + x liters\n- Amount of concentrate originally = 30% of 200 = 0.30 × 200 = 60 liters\n- Amount of concentrate after adding x liters = 60 + x liters\n- We want this new mixture to be 44% concentrate:\n\n$$\n\\frac{60 + x}{200 + x} = 0.44\n$$\n\n---\n\n### Step 2: Solve the equation\n\n$$\n\\frac{60 + x}{200 + x} = 0.44\n$$\n\nMultiply both sides by (200 + x):\n\n$$\n60 + x = 0.44(200 + x)\n$$\n\n$$\n60 + x = 0.44 \\times 200 + 0.44x\n$$\n\n$$\n60 + x = 88 + 0.44x\n$$\n\nSubtract 0.44x from both sides:\n\n$$\n60 + 0.56x = 88\n$$\n\nSubtract 60:\n\n$$\n0.56x = 28\n$$\n\nDivide by 0.56:\n\n$$\nx = \\frac{28}{0.56} = 50\n$$\n\n---\n\nAnswer: 50"
+        }
+      }
+    ],
+    "created": 1794259636,
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 379,
+      "prompt_tokens": 78,
+      "total_tokens": 457,
+      "prompt_tokens_details": {
+        "cached_tokens": 19
+      }
+    },
+    "id": "chatcmpl-5ZHk6N7lL2DoKs5BzZpePC9Om9ok596s",
+    "timings": {
+      "cache_n": 19,
+      "prompt_n": 59,
+      "prompt_ms": 559.833,
+      "prompt_per_token_ms": 9.488694915254237,
+      "prompt_per_second": 105.38857123463605,
+      "predicted_n": 379,
+      "predicted_ms": 34256.685,
+      "predicted_per_token_ms": 90.6261507936508,
+      "predicted_per_second": 11.034342639983993
+    }
+  },
+  "output": "We are given:\n\n- Initial mixture: 200 liters, 30% concentrate.\n- We want to add **pure concentrate** (100% concentrate) to make the mixture **44% concentrate**.\n- Volumes are additive.\n\n---\n\n### Step 1: Let x = liters of pure concentrate to add.\n\nAfter adding x liters of pure concentrate:\n\n- Total volume = 200 + x liters\n- Amount of concentrate originally = 30% of 200 = 0.30 × 200 = 60 liters\n- Amount of concentrate after adding x liters = 60 + x liters\n- We want this new mixture to be 44% concentrate:\n\n$$\n\\frac{60 + x}{200 + x} = 0.44\n$$\n\n---\n\n### Step 2: Solve the equation\n\n$$\n\\frac{60 + x}{200 + x} = 0.44\n$$\n\nMultiply both sides by (200 + x):\n\n$$\n60 + x = 0.44(200 + x)\n$$\n\n$$\n60 + x = 0.44 \\times 200 + 0.44x\n$$\n\n$$\n60 + x = 88 + 0.44x\n$$\n\nSubtract 0.44x from both sides:\n\n$$\n60 + 0.56x = 88\n$$\n\nSubtract 60:\n\n$$\n0.56x = 28\n$$\n\nDivide by 0.56:\n\n$$\nx = \\frac{28}{0.56} = 50\n$$\n\n---\n\nAnswer: 50",
+  "latency_s": 34.847903403999226,
+  "successful_attempt_latency_s": 34.847901993998676,
+  "attempts": 1,
+  "cache_hit": false
+}

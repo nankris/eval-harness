@@ -1,0 +1,66 @@
+{
+  "key": "8353311c176ccf4c31a56a324cfd6e3abfad0e3d04c77c7f7edd2e821826eac0",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "Implement the specified Python function. Handle all edge cases in the contract.\nSignature: first_unique(values)\nDocstring: Return the first integer occurring exactly once in the list, or None if there is none.\nPublic examples:\nfirst_unique(*[[4, 2, 4, 3]]) == 2\nfirst_unique(*[[8, 8]]) == None\nReturn the complete function in one Python code block. Use only the standard library."
+      }
+    ],
+    "params": {
+      "temperature": 0.7,
+      "seed": 20261110,
+      "max_tokens": 600,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```python\nfrom typing import List, Optional\n\ndef first_unique(values: List[int]) -> Optional[int]:\n    \"\"\"\n    Return the first integer occurring exactly once in the list, or None if there is none.\n    \n    Args:\n        values: A list of integers.\n        \n    Returns:\n        Optional[int]: The first integer occurring exactly once, or None if none.\n    \"\"\"\n    if not values:\n        return None\n    \n    seen = set()\n    for num in values:\n        if num not in seen:\n            seen.add(num)\n    \n    return next(iter(seen))\n```"
+        }
+      }
+    ],
+    "created": 1794247958,
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 119,
+      "prompt_tokens": 119,
+      "total_tokens": 238,
+      "prompt_tokens_details": {
+        "cached_tokens": 118
+      }
+    },
+    "id": "chatcmpl-V0N1eQKr2BeqIdiXZQx5akMFpPciCX5c",
+    "timings": {
+      "cache_n": 118,
+      "prompt_n": 1,
+      "prompt_ms": 27.383,
+      "prompt_per_token_ms": 27.383,
+      "prompt_per_second": 36.519008143738816,
+      "predicted_n": 119,
+      "predicted_ms": 3294.015,
+      "predicted_per_token_ms": 27.9153813559322,
+      "predicted_per_second": 35.82254482751293
+    }
+  },
+  "output": "```python\nfrom typing import List, Optional\n\ndef first_unique(values: List[int]) -> Optional[int]:\n    \"\"\"\n    Return the first integer occurring exactly once in the list, or None if there is none.\n    \n    Args:\n        values: A list of integers.\n        \n    Returns:\n        Optional[int]: The first integer occurring exactly once, or None if none.\n    \"\"\"\n    if not values:\n        return None\n    \n    seen = set()\n    for num in values:\n        if num not in seen:\n            seen.add(num)\n    \n    return next(iter(seen))\n```",
+  "latency_s": 3.345381298000575,
+  "successful_attempt_latency_s": 3.3453804119999404,
+  "attempts": 1,
+  "cache_hit": false
+}

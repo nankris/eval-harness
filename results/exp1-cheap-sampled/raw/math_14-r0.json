@@ -1,0 +1,66 @@
+{
+  "key": "dacad16d3161870058a146a6e2725c3d90827de83aef64a90c0dff796eaae205",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "A 200-liter coolant mixture contains 30% concentrate. How many liters of pure concentrate must be added to make the mixture 44% concentrate? Assume volumes add.\nFinish with a line: Answer: <number> (decimal, no units)."
+      }
+    ],
+    "params": {
+      "temperature": 0.7,
+      "seed": 20261109,
+      "max_tokens": 400,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "A 200-liter coolant mixture contains 30% concentrate. To find how many liters of pure concentrate must be added to make the mixture 44% concentrate, we can set up the equation:\n\nLet $ x $ be the amount of pure concentrate needed.\n\nThe total volume of the mixture remains 200 liters. After adding $ x $ liters of pure concentrate, the total volume becomes 200 + $ x $ liters. The concentration of concentrate becomes:\n\n$$\n\\frac{0.3 \\times 200 + x}{200 + x} = 0.44\n$$\n\n$$\n\\frac{60 + x}{200 + x} = 0.44\n$$\n\nSolving for $ x $:\n\n$$\n60 + x = 0.44(200 + x)\n$$\n\n$$\n60 + x = 88 + 0.44x\n$$\n\n$$\nx - 0.44x = 88 - 60\n$$\n\n$$\n0.56x = 28\n$$\n\n$$\nx = \\frac{28}{0.56} = 50\n$$\n\nAnswer: <50.0> (decimal, no units)."
+        }
+      }
+    ],
+    "created": 1794247874,
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 275,
+      "prompt_tokens": 82,
+      "total_tokens": 357,
+      "prompt_tokens_details": {
+        "cached_tokens": 81
+      }
+    },
+    "id": "chatcmpl-OKCBVgDzmzuq3dtMMKk1ZaNj56ydBLI0",
+    "timings": {
+      "cache_n": 81,
+      "prompt_n": 1,
+      "prompt_ms": 29.975,
+      "prompt_per_token_ms": 29.975,
+      "prompt_per_second": 33.36113427856547,
+      "predicted_n": 275,
+      "predicted_ms": 8373.046,
+      "predicted_per_token_ms": 30.55856204379562,
+      "predicted_per_second": 32.72405287155952
+    }
+  },
+  "output": "A 200-liter coolant mixture contains 30% concentrate. To find how many liters of pure concentrate must be added to make the mixture 44% concentrate, we can set up the equation:\n\nLet $ x $ be the amount of pure concentrate needed.\n\nThe total volume of the mixture remains 200 liters. After adding $ x $ liters of pure concentrate, the total volume becomes 200 + $ x $ liters. The concentration of concentrate becomes:\n\n$$\n\\frac{0.3 \\times 200 + x}{200 + x} = 0.44\n$$\n\n$$\n\\frac{60 + x}{200 + x} = 0.44\n$$\n\nSolving for $ x $:\n\n$$\n60 + x = 0.44(200 + x)\n$$\n\n$$\n60 + x = 88 + 0.44x\n$$\n\n$$\nx - 0.44x = 88 - 60\n$$\n\n$$\n0.56x = 28\n$$\n\n$$\nx = \\frac{28}{0.56} = 50\n$$\n\nAnswer: <50.0> (decimal, no units).",
+  "latency_s": 8.438174132999848,
+  "successful_attempt_latency_s": 8.43817321700044,
+  "attempts": 1,
+  "cache_hit": false
+}

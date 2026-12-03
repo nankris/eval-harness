@@ -1,0 +1,66 @@
+{
+  "key": "6c69d2ca8e6cfa73250a4eefe29d244a3878e9f528fd677ce02f8e527b610945",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "Write a concise daily digest for the accessible computing desk. Use the supplied fictional facts.\nFictional news items:\nKnoll added captions in 11 languages.\nLotus launched keyboard navigation fixes.\nMesa tested screen reader compatibility.\nNimbus announced a sales contest.\nOrbit previewed an unrelated logo redesign.\nConstraints (all required):\nUse exactly the keys \"title\" and \"bullets\". The title must be a nonempty string; bullets must be an array of nonempty strings.\nExactly 3 bullets; each at most 7 whitespace-separated words.\nTitle at most 34 characters, including spaces.\nMention all of these whole terms in the bullets (case-insensitive): Knoll, 11, Lotus, Mesa.\nDo not mention any of these whole terms anywhere in title or bullets (case-insensitive): Nimbus, Orbit.\nBullet order: bullet 1 must mention Knoll; bullet 2 must mention Lotus; bullet 3 must mention Mesa.\nReturn only the JSON object, without Markdown fences or commentary."
+      }
+    ],
+    "params": {
+      "temperature": 0.7,
+      "seed": 20261110,
+      "max_tokens": 500,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"title\": \"Accessible Computing Desk\",\n  \"bullets\": [\n    \"Knoll added captions in 11 languages.\",\n    \"Lotus launched keyboard navigation fixes.\",\n    \"Mesa tested screen reader compatibility.\"\n  ]\n}"
+        }
+      }
+    ],
+    "created": 1794248022,
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 50,
+      "prompt_tokens": 237,
+      "total_tokens": 287,
+      "prompt_tokens_details": {
+        "cached_tokens": 236
+      }
+    },
+    "id": "chatcmpl-IIz6LfgWmoLwrkMlEfN1J6PHJlM0w6HD",
+    "timings": {
+      "cache_n": 236,
+      "prompt_n": 1,
+      "prompt_ms": 47.629,
+      "prompt_per_token_ms": 47.629,
+      "prompt_per_second": 20.995611917109326,
+      "predicted_n": 50,
+      "predicted_ms": 1814.741,
+      "predicted_per_token_ms": 37.0355306122449,
+      "predicted_per_second": 27.00109822834223
+    }
+  },
+  "output": "{\n  \"title\": \"Accessible Computing Desk\",\n  \"bullets\": [\n    \"Knoll added captions in 11 languages.\",\n    \"Lotus launched keyboard navigation fixes.\",\n    \"Mesa tested screen reader compatibility.\"\n  ]\n}",
+  "latency_s": 1.942395279998891,
+  "successful_attempt_latency_s": 1.9423940150009003,
+  "attempts": 1,
+  "cache_hit": false
+}

@@ -1,0 +1,66 @@
+{
+  "key": "40c397b6f1461a452004163f31f1c6f4145d841d794a7f052f83d121b6daf228",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "Write a concise daily digest for the scientific software desk. Use the supplied fictional facts.\nFictional news items:\nFern released a solver with 6 precision modes.\nGinkgo documented convergence failures.\nHazel added deterministic random seeds.\nIvy verified 28 regression cases.\nLaurel claimed unexplained universal speedups; omit it.\nMagnolia announced an office party.\nNutmeg refreshed its website colors.\nConstraints (all required):\nUse exactly the keys \"title\" and \"bullets\". The title must be a nonempty string; bullets must be an array of nonempty strings.\nExactly 4 bullets; each at most 6 whitespace-separated words.\nTitle at most 28 characters, including spaces.\nMention all of these whole terms in the bullets (case-insensitive): Fern, 6, Ginkgo, Hazel, Ivy, 28.\nDo not mention any of these whole terms anywhere in title or bullets (case-insensitive): Laurel, Magnolia, Nutmeg.\nBullet order: bullet 1 must mention Fern; bullet 2 must mention Ginkgo; bullet 3 must mention Hazel; bullet 4 must mention Ivy.\nTitle must start with the exact case-sensitive prefix \"Brief:\".\nReturn only the JSON object, without Markdown fences or commentary."
+      }
+    ],
+    "params": {
+      "temperature": 0.0,
+      "seed": 20261109,
+      "max_tokens": 500,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"Brief: Fern released a solver with 6 precision modes.\",\n  \"Ginkgo documented convergence failures.\",\n  \"Hazel added deterministic random seeds.\",\n  \"Ivy verified 28 regression cases.\"\n}"
+        }
+      }
+    ],
+    "created": 1794247704,
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 46,
+      "prompt_tokens": 290,
+      "total_tokens": 336,
+      "prompt_tokens_details": {
+        "cached_tokens": 19
+      }
+    },
+    "id": "chatcmpl-PyeSBgZNZhwQwNvZfIFdp7wM2BX6YJyy",
+    "timings": {
+      "cache_n": 19,
+      "prompt_n": 271,
+      "prompt_ms": 1163.947,
+      "prompt_per_token_ms": 4.2950073800738,
+      "prompt_per_second": 232.82847071215443,
+      "predicted_n": 46,
+      "predicted_ms": 1957.184,
+      "predicted_per_token_ms": 43.492977777777774,
+      "predicted_per_second": 22.992217389882605
+    }
+  },
+  "output": "{\n  \"Brief: Fern released a solver with 6 precision modes.\",\n  \"Ginkgo documented convergence failures.\",\n  \"Hazel added deterministic random seeds.\",\n  \"Ivy verified 28 regression cases.\"\n}",
+  "latency_s": 3.155503922003845,
+  "successful_attempt_latency_s": 3.155502963003528,
+  "attempts": 1,
+  "cache_hit": false
+}

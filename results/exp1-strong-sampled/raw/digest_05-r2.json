@@ -1,0 +1,63 @@
+{
+  "key": "9f7a56bc69207b8fb511c71d63c0253e92c47ada16f9ee2794e15993073a7fe8",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "Write a concise daily digest for the research bulletin desk. Use the supplied fictional facts.\nFictional news items:\nRill replicated an audio study across 5 microphones.\nSable shared reproducibility scripts.\nTern opened registration for a research seminar.\nUmber released a decorative keyboard.\nConstraints (all required):\nUse exactly the keys \"title\" and \"bullets\". The title must be a nonempty string; bullets must be an array of nonempty strings.\nExactly 2 bullets; each at most 9 whitespace-separated words.\nTitle at most 32 characters, including spaces.\nMention all of these whole terms in the bullets (case-insensitive): Rill, 5, Sable.\nDo not mention any of these whole terms anywhere in title or bullets (case-insensitive): Umber.\nReturn only the JSON object, without Markdown fences or commentary."
+      }
+    ],
+    "params": {
+      "temperature": 0.7,
+      "seed": 20261111,
+      "max_tokens": 500
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"title\": \"Research Updates Today\",\n  \"bullets\": [\n    \"Rill replicated audio study using 5 microphones and Sable's scripts\",\n    \"Sable shared reproducibility scripts with Rill and 5 team members\"\n  ]\n}"
+        }
+      }
+    ],
+    "created": 1794260660,
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 56,
+      "prompt_tokens": 201,
+      "total_tokens": 257,
+      "prompt_tokens_details": {
+        "cached_tokens": 19
+      }
+    },
+    "id": "chatcmpl-ruFIwp6ylMiHadoEv4kX1l8nfSeMAXl8",
+    "timings": {
+      "cache_n": 19,
+      "prompt_n": 182,
+      "prompt_ms": 1217.899,
+      "prompt_per_token_ms": 6.691752747252747,
+      "prompt_per_second": 149.4376791507342,
+      "predicted_n": 56,
+      "predicted_ms": 5046.38,
+      "predicted_per_token_ms": 91.75236363636364,
+      "predicted_per_second": 10.89890178702357
+    }
+  },
+  "output": "{\n  \"title\": \"Research Updates Today\",\n  \"bullets\": [\n    \"Rill replicated audio study using 5 microphones and Sable's scripts\",\n    \"Sable shared reproducibility scripts with Rill and 5 team members\"\n  ]\n}",
+  "latency_s": 6.318205378003768,
+  "successful_attempt_latency_s": 6.318204733004677,
+  "attempts": 1,
+  "cache_hit": false
+}

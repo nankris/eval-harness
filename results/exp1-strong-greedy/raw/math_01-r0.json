@@ -1,0 +1,63 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "dfc5c21dd154a1ebc8677b992cf47067ba2c2fa2a6a34aa68316373a339616e2",
+  "latency_s": 7.630588448999333,
+  "output": "The lab buys 7 sensor packs at 18 credits each:\n\n7 × 18 = 126 credits\n\nThey also pay a single 11-credit delivery fee.\n\nTotal cost = 126 + 11 = 137 credits\n\nAnswer: 137",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "messages": [
+      {
+        "content": "Solve the task carefully and follow the output requirements.",
+        "role": "system"
+      },
+      {
+        "content": "A lab buys 7 sensor packs at 18 credits each and pays a single 11-credit delivery fee. What is the total cost?\nFinish with a line: Answer: <number> (decimal, no units).",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "params": {
+      "max_tokens": 400,
+      "seed": 20261109,
+      "temperature": 0.0
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "The lab buys 7 sensor packs at 18 credits each:\n\n7 × 18 = 126 credits\n\nThey also pay a single 11-credit delivery fee.\n\nTotal cost = 126 + 11 = 137 credits\n\nAnswer: 137",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794247542,
+    "id": "chatcmpl-AkNjlRvgIdsHZ9coCxL2HwPnzgW1EmeU",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 0,
+      "predicted_ms": 6824.697,
+      "predicted_n": 64,
+      "predicted_per_second": 9.231179054542642,
+      "predicted_per_token_ms": 108.32852380952382,
+      "prompt_ms": 797.496,
+      "prompt_n": 71,
+      "prompt_per_second": 89.02865970487626,
+      "prompt_per_token_ms": 11.232338028169014
+    },
+    "usage": {
+      "completion_tokens": 64,
+      "prompt_tokens": 71,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 135
+    }
+  },
+  "successful_attempt_latency_s": 7.630588267995336
+}

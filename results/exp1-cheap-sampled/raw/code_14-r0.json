@@ -1,0 +1,66 @@
+{
+  "key": "88d6224fc134737c22eaccf2c375a574f0a16b6cb1db9854c76feea99d173ff7",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "Implement the specified Python function. Handle all edge cases in the contract.\nSignature: best_streak(values)\nDocstring: Return the largest sum of a nonempty contiguous subarray. For empty input return None. Integers may all be negative.\nPublic examples:\nbest_streak(*[[2, -3, 4, 5, -2]]) == 9\nbest_streak(*[[1, 2, 3]]) == 6\nReturn the complete function in one Python code block. Use only the standard library."
+      }
+    ],
+    "params": {
+      "temperature": 0.7,
+      "seed": 20261109,
+      "max_tokens": 600,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```python\ndef best_streak(values):\n    if not values:\n        return None\n    \n    # Calculate the maximum subarray sum\n    max_sum = max(values)\n    \n    # Check if all elements are negative\n    if max_sum < 0:\n        return None\n    \n    return max_sum\n```"
+        }
+      }
+    ],
+    "created": 1794247876,
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 63,
+      "prompt_tokens": 136,
+      "total_tokens": 199,
+      "prompt_tokens_details": {
+        "cached_tokens": 135
+      }
+    },
+    "id": "chatcmpl-nOBHWkxBjrLJtJK9s5tBcMPrRu1VwsQP",
+    "timings": {
+      "cache_n": 135,
+      "prompt_n": 1,
+      "prompt_ms": 27.92,
+      "prompt_per_token_ms": 27.92,
+      "prompt_per_second": 35.816618911174785,
+      "predicted_n": 63,
+      "predicted_ms": 1719.465,
+      "predicted_per_token_ms": 27.7333064516129,
+      "predicted_per_second": 36.05772725818787
+    }
+  },
+  "output": "```python\ndef best_streak(values):\n    if not values:\n        return None\n    \n    # Calculate the maximum subarray sum\n    max_sum = max(values)\n    \n    # Check if all elements are negative\n    if max_sum < 0:\n        return None\n    \n    return max_sum\n```",
+  "latency_s": 1.7987393889998202,
+  "successful_attempt_latency_s": 1.7987380709964782,
+  "attempts": 1,
+  "cache_hit": false
+}

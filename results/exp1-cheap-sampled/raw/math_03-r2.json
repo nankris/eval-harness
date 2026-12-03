@@ -1,0 +1,66 @@
+{
+  "key": "067ae8e7781a3f980dce1344c1966d3ccc5c355835eb13408ecdba0e96015f49",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "A subscription costs 240 credits before a 15% discount. What is the discounted cost?\nFinish with a line: Answer: <number> (decimal, no units)."
+      }
+    ],
+    "params": {
+      "temperature": 0.7,
+      "seed": 20261111,
+      "max_tokens": 400,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Answer: 240 * (1 - 0.15) = 240 * 0.85 = 204.00 (decimal, no units)."
+        }
+      }
+    ],
+    "created": 1794248180,
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 42,
+      "prompt_tokens": 66,
+      "total_tokens": 108,
+      "prompt_tokens_details": {
+        "cached_tokens": 65
+      }
+    },
+    "id": "chatcmpl-ylEVIbg5CYltSi7m8FMKDd6liGCKP9jl",
+    "timings": {
+      "cache_n": 65,
+      "prompt_n": 1,
+      "prompt_ms": 23.977,
+      "prompt_per_token_ms": 23.977,
+      "prompt_per_second": 41.70663552571214,
+      "predicted_n": 42,
+      "predicted_ms": 965.27,
+      "predicted_per_token_ms": 23.543170731707317,
+      "predicted_per_second": 42.475162389797674
+    }
+  },
+  "output": "Answer: 240 * (1 - 0.15) = 240 * 0.85 = 204.00 (decimal, no units).",
+  "latency_s": 1.0047877420001896,
+  "successful_attempt_latency_s": 1.0047865339947748,
+  "attempts": 1,
+  "cache_hit": false
+}

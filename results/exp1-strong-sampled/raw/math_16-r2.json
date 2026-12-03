@@ -1,0 +1,63 @@
+{
+  "key": "06b76cff496eebff8ed91e1b23fb0dc4166f38a7fdcb39af6f50388600ed140b",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "A file shrinks by 20%, then grows by 25%, then shrinks by 10%. Its final size is 450 MB. What was its original size in MB?\nFinish with a line: Answer: <number> (decimal, no units)."
+      }
+    ],
+    "params": {
+      "temperature": 0.7,
+      "seed": 20261111,
+      "max_tokens": 400
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let the original size of the file be $ x $ MB.\n\nWe are given a sequence of changes:\n\n1. Shrinks by 20% → new size = $ x \\times (1 - 0.20) = 0.80x $\n2. Grows by 25% → new size = $ 0.80x \\times (1 + 0.25) = 0.80x \\times 1.25 = 1.00x $\n3. Shrinks by 10% → final size = $ 1.00x \\times (1 - 0.10) = 0.90x $\n\nWe are told the final size is 450 MB:\n\n$$\n0.90x = 450\n$$\n\nSolve for $ x $:\n\n$$\nx = \\frac{450}{0.90} = 500\n$$\n\nAnswer: 500"
+        }
+      }
+    ],
+    "created": 1794261245,
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 213,
+      "prompt_tokens": 82,
+      "total_tokens": 295,
+      "prompt_tokens_details": {
+        "cached_tokens": 19
+      }
+    },
+    "id": "chatcmpl-BwNc42NqUv14A77YaI3WZQJRRzdquVC0",
+    "timings": {
+      "cache_n": 19,
+      "prompt_n": 63,
+      "prompt_ms": 441.461,
+      "prompt_per_token_ms": 7.00731746031746,
+      "prompt_per_second": 142.707962877808,
+      "predicted_n": 213,
+      "predicted_ms": 19485.926,
+      "predicted_per_token_ms": 91.91474528301886,
+      "predicted_per_second": 10.879647187411058
+    }
+  },
+  "output": "Let the original size of the file be $ x $ MB.\n\nWe are given a sequence of changes:\n\n1. Shrinks by 20% → new size = $ x \\times (1 - 0.20) = 0.80x $\n2. Grows by 25% → new size = $ 0.80x \\times (1 + 0.25) = 0.80x \\times 1.25 = 1.00x $\n3. Shrinks by 10% → final size = $ 1.00x \\times (1 - 0.10) = 0.90x $\n\nWe are told the final size is 450 MB:\n\n$$\n0.90x = 450\n$$\n\nSolve for $ x $:\n\n$$\nx = \\frac{450}{0.90} = 500\n$$\n\nAnswer: 500",
+  "latency_s": 19.980812849003996,
+  "successful_attempt_latency_s": 19.98081151399674,
+  "attempts": 1,
+  "cache_hit": false
+}

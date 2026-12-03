@@ -1,0 +1,66 @@
+{
+  "key": "becc154c172c6964e3e74ff9eaf5fc977f6f3b35f3d8cef1266d156e53fba69d",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "Write a concise daily digest for the morning lab notes desk. Use the supplied fictional facts.\nFictional news items:\nAster released a tiny language model with 12 supported languages.\nBirch opened 3 regional data centers for researchers.\nCobalt cut inference latency by 18 percent in its internal benchmark.\nDune announced a gaming headset; omit this consumer item.\nConstraints (all required):\nUse exactly the keys \"title\" and \"bullets\". The title must be a nonempty string; bullets must be an array of nonempty strings.\nExactly 2 bullets; each at most 12 whitespace-separated words.\nTitle at most 40 characters, including spaces.\nMention all of these whole terms in the bullets (case-insensitive): Aster, 12, Birch, 3.\nDo not mention any of these whole terms anywhere in title or bullets (case-insensitive): Dune.\nReturn only the JSON object, without Markdown fences or commentary."
+      }
+    ],
+    "params": {
+      "temperature": 0.7,
+      "seed": 20261111,
+      "max_tokens": 500,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"title\": \"Aster released a tiny language model with 12 supported languages, Birch opened 3 regional data centers for researchers, and Cobalt cut inference latency by 18 percent.\", \"bullets\": [\"Aster released a tiny language model with 12 supported languages\", \"Cobalt cut inference latency by 18 percent\"]}"
+        }
+      }
+    ],
+    "created": 1794248164,
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 73,
+      "prompt_tokens": 227,
+      "total_tokens": 300,
+      "prompt_tokens_details": {
+        "cached_tokens": 226
+      }
+    },
+    "id": "chatcmpl-01q2VcmSXyQkW6qPmbuJdlWwprKX75jz",
+    "timings": {
+      "cache_n": 226,
+      "prompt_n": 1,
+      "prompt_ms": 68.398,
+      "prompt_per_token_ms": 68.398,
+      "prompt_per_second": 14.620310535395772,
+      "predicted_n": 73,
+      "predicted_ms": 2681.338,
+      "predicted_per_token_ms": 37.24080555555556,
+      "predicted_per_second": 26.852265548021172
+    }
+  },
+  "output": "{\"title\": \"Aster released a tiny language model with 12 supported languages, Birch opened 3 regional data centers for researchers, and Cobalt cut inference latency by 18 percent.\", \"bullets\": [\"Aster released a tiny language model with 12 supported languages\", \"Cobalt cut inference latency by 18 percent\"]}",
+  "latency_s": 2.8087109150001197,
+  "successful_attempt_latency_s": 2.80871025200031,
+  "attempts": 1,
+  "cache_hit": false
+}

@@ -1,0 +1,63 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "aa9765ca41f37d5e1216bf76048e9d1154ed583385a5e2cdc88bfd2afb282ea0",
+  "latency_s": 47.5957343150003,
+  "output": "```python\ndef dependency_order(nodes, edges):\n    \"\"\"\n    Returns a topological ordering of nodes based on given dependencies.\n    Each edge [a, b] means a must precede b.\n    Always chooses the lexicographically smallest currently available node.\n    Returns None if there is a cycle in the dependencies.\n    \n    Args:\n        nodes: List of distinct strings representing node names\n        edges: List of lists, where each sublist [a, b] represents a dependency a -> b\n        \n    Returns:\n        List of nodes in topological order, or None if there's a cycle\n    \"\"\"\n    from collections import defaultdict, deque\n    \n    # Build adjacency list and in-degree count\n    graph = defaultdict(set)\n    in_degree = defaultdict(int)\n    \n    # Initialize in-degree for all nodes\n    for node in nodes:\n        in_degree[node] = 0\n    \n    # Process edges\n    edge_set = set()\n    for edge in edges:\n        a, b = edge\n        # Skip duplicates\n        if a not in edge_set or b not in edge_set:\n            edge_set.add((a, b))\n            if a not in graph[b]:\n                graph[a].add(b)\n                in_degree[b] += 1\n    \n    # Use Kahn's algorithm with lexicographical ordering\n    queue = deque()\n    # Add all nodes with zero in-degree\n    for node in sorted(nodes):  # Sort to ensure lexicographical order\n        if in_degree[node] == 0:\n            queue.append(node)\n    \n    result = []\n    \n    while queue:\n        # Get lexicographically smallest node with zero in-degree\n        node = queue.popleft()\n        result.append(node)\n        \n        # Remove this node and update in-degrees of its neighbors\n        for neighbor in graph[node]:\n            in_degree[neighbor] -= 1\n            if in_degree[neighbor] == 0:\n                queue.append(neighbor)\n                # Keep queue sorted by lexicographical order by using sorted()\n                queue = deque(sorted(queue))\n    \n    # If result length is less than number of nodes, there's a cycle\n    if len(result) != len(nodes):\n        return None\n    \n    return result\n```",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "messages": [
+      {
+        "content": "Solve the task carefully and follow the output requirements.",
+        "role": "system"
+      },
+      {
+        "content": "Implement the specified Python function. Handle all edge cases in the contract.\nSignature: dependency_order(nodes, edges)\nDocstring: Nodes is a list of distinct strings. Edges [a,b] mean a must precede b; endpoints are in nodes. Return a topological ordering, always choosing the lexicographically smallest currently available node. Ignore duplicate edges. Return None on any cycle.\nPublic examples:\ndependency_order(*[['b', 'a', 'c'], [['a', 'c']]]) == ['a', 'b', 'c']\ndependency_order(*[['a', 'b'], [['a', 'b'], ['b', 'a']]]) == None\nReturn the complete function in one Python code block. Use only the standard library.",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "params": {
+      "max_tokens": 600,
+      "seed": 20261109,
+      "temperature": 0.7
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "```python\ndef dependency_order(nodes, edges):\n    \"\"\"\n    Returns a topological ordering of nodes based on given dependencies.\n    Each edge [a, b] means a must precede b.\n    Always chooses the lexicographically smallest currently available node.\n    Returns None if there is a cycle in the dependencies.\n    \n    Args:\n        nodes: List of distinct strings representing node names\n        edges: List of lists, where each sublist [a, b] represents a dependency a -> b\n        \n    Returns:\n        List of nodes in topological order, or None if there's a cycle\n    \"\"\"\n    from collections import defaultdict, deque\n    \n    # Build adjacency list and in-degree count\n    graph = defaultdict(set)\n    in_degree = defaultdict(int)\n    \n    # Initialize in-degree for all nodes\n    for node in nodes:\n        in_degree[node] = 0\n    \n    # Process edges\n    edge_set = set()\n    for edge in edges:\n        a, b = edge\n        # Skip duplicates\n        if a not in edge_set or b not in edge_set:\n            edge_set.add((a, b))\n            if a not in graph[b]:\n                graph[a].add(b)\n                in_degree[b] += 1\n    \n    # Use Kahn's algorithm with lexicographical ordering\n    queue = deque()\n    # Add all nodes with zero in-degree\n    for node in sorted(nodes):  # Sort to ensure lexicographical order\n        if in_degree[node] == 0:\n            queue.append(node)\n    \n    result = []\n    \n    while queue:\n        # Get lexicographically smallest node with zero in-degree\n        node = queue.popleft()\n        result.append(node)\n        \n        # Remove this node and update in-degrees of its neighbors\n        for neighbor in graph[node]:\n            in_degree[neighbor] -= 1\n            if in_degree[neighbor] == 0:\n                queue.append(neighbor)\n                # Keep queue sorted by lexicographical order by using sorted()\n                queue = deque(sorted(queue))\n    \n    # If result length is less than number of nodes, there's a cycle\n    if len(result) != len(nodes):\n        return None\n    \n    return result\n```",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794258417,
+    "id": "chatcmpl-Zpflzlf57ZI61cQ88Mql3g20kXaeHggS",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 19,
+      "predicted_ms": 46430.29,
+      "predicted_n": 457,
+      "predicted_per_second": 9.821174926971166,
+      "predicted_per_token_ms": 101.82081140350877,
+      "prompt_ms": 1125.631,
+      "prompt_n": 156,
+      "prompt_per_second": 138.58893367364615,
+      "prompt_per_token_ms": 7.215583333333334
+    },
+    "usage": {
+      "completion_tokens": 457,
+      "prompt_tokens": 175,
+      "prompt_tokens_details": {
+        "cached_tokens": 19
+      },
+      "total_tokens": 632
+    }
+  },
+  "successful_attempt_latency_s": 47.595732722998946
+}

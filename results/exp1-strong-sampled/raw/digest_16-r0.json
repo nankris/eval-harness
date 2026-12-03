@@ -1,0 +1,63 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "f886ed36e7f55443e0f3f265b3766f0562b59177e1d93d2e33235fb215e803b0",
+  "latency_s": 10.37341479799943,
+  "output": "{\n  \"title\": \"Brief: System Updates Summary\",\n  \"bullets\": [\n    \"Yucca validated 7 restore drills\",\n    \"Zinnia fixed transaction replay ordering\",\n    \"Acorn reduced replica lag to 4 seconds\",\n    \"Bay added checksums to snapshots\"\n  ]\n}",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "messages": [
+      {
+        "content": "Solve the task carefully and follow the output requirements.",
+        "role": "system"
+      },
+      {
+        "content": "Write a concise daily digest for the database reliability desk. Use the supplied fictional facts.\nFictional news items:\nYucca validated 7 restore drills.\nZinnia fixed transaction replay ordering.\nAcorn reduced replica lag to 4 seconds.\nBay added checksums to snapshots.\nClover published an unrelated hiring plan.\nDogwood withdrew a performance graph.\nElder scheduled a user forum.\nConstraints (all required):\nUse exactly the keys \"title\" and \"bullets\". The title must be a nonempty string; bullets must be an array of nonempty strings.\nExactly 4 bullets; each at most 7 whitespace-separated words.\nTitle at most 28 characters, including spaces.\nMention all of these whole terms in the bullets (case-insensitive): Yucca, 7, Zinnia, Acorn, 4, Bay.\nDo not mention any of these whole terms anywhere in title or bullets (case-insensitive): Clover, Dogwood, Elder.\nBullet order: bullet 1 must mention Yucca; bullet 2 must mention Zinnia; bullet 3 must mention Acorn; bullet 4 must mention Bay.\nTitle must start with the exact case-sensitive prefix \"Brief:\".\nReturn only the JSON object, without Markdown fences or commentary.",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "params": {
+      "max_tokens": 500,
+      "seed": 20261109,
+      "temperature": 0.7
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "{\n  \"title\": \"Brief: System Updates Summary\",\n  \"bullets\": [\n    \"Yucca validated 7 restore drills\",\n    \"Zinnia fixed transaction replay ordering\",\n    \"Acorn reduced replica lag to 4 seconds\",\n    \"Bay added checksums to snapshots\"\n  ]\n}",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794257868,
+    "id": "chatcmpl-6wc77bM7PE0U9FD3igBLXPQXqsCcpL5Z",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 19,
+      "predicted_ms": 7351.327,
+      "predicted_n": 64,
+      "predicted_per_second": 8.569881328908373,
+      "predicted_per_token_ms": 116.68773015873016,
+      "prompt_ms": 2960.073,
+      "prompt_n": 265,
+      "prompt_per_second": 89.52481915141958,
+      "prompt_per_token_ms": 11.17008679245283
+    },
+    "usage": {
+      "completion_tokens": 64,
+      "prompt_tokens": 284,
+      "prompt_tokens_details": {
+        "cached_tokens": 19
+      },
+      "total_tokens": 348
+    }
+  },
+  "successful_attempt_latency_s": 10.37341386800108
+}

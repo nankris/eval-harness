@@ -1,0 +1,63 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "bd8435377755b57dc7f161fd0be85d5cececaf95993b41165c041ed9593d96bf",
+  "latency_s": 41.27269459400122,
+  "output": "```python\ndef cooldown_accept(times, gap):\n    \"\"\"\n    Accept timestamps with a cooldown gap.\n    \n    Times is a nondecreasing list of integer timestamps; gap is nonnegative.\n    Accept the first time and then each time at least gap after the last ACCEPTED time.\n    With gap 0, duplicates are accepted.\n    \n    Args:\n        times: A non-decreasing list of integer timestamps\n        gap: Non-negative integer representing the minimum gap between accepted timestamps\n    \n    Returns:\n        A list of accepted timestamps in the same order as they appear in times\n    \n    Examples:\n        cooldown_accept([1, 2, 4, 7], 3) == [1, 4, 7]\n        cooldown_accept([0, 5, 6, 10], 5) == [0, 5, 10]\n    \"\"\"\n    if not times:\n        return []\n    \n    accepted = []\n    last_accepted = None\n    \n    for time in times:\n        if last_accepted is None:\n            # First timestamp - always accept\n            accepted.append(time)\n            last_accepted = time\n        elif time - last_accepted >= gap:\n            # Accept if gap is satisfied\n            accepted.append(time)\n            last_accepted = time\n    \n    return accepted\n```",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "messages": [
+      {
+        "content": "Solve the task carefully and follow the output requirements.",
+        "role": "system"
+      },
+      {
+        "content": "Implement the specified Python function. Handle all edge cases in the contract.\nSignature: cooldown_accept(times, gap)\nDocstring: Times is a nondecreasing list of integer timestamps; gap is nonnegative. Accept the first time and then each time at least gap after the last ACCEPTED time. Return accepted timestamps. With gap 0 accept duplicates.\nPublic examples:\ncooldown_accept(*[[1, 2, 4, 7], 3]) == [1, 4, 7]\ncooldown_accept(*[[0, 5, 6, 10], 5]) == [0, 5, 10]\nReturn the complete function in one Python code block. Use only the standard library.",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "params": {
+      "max_tokens": 600,
+      "seed": 20261109,
+      "temperature": 0.7
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "```python\ndef cooldown_accept(times, gap):\n    \"\"\"\n    Accept timestamps with a cooldown gap.\n    \n    Times is a nondecreasing list of integer timestamps; gap is nonnegative.\n    Accept the first time and then each time at least gap after the last ACCEPTED time.\n    With gap 0, duplicates are accepted.\n    \n    Args:\n        times: A non-decreasing list of integer timestamps\n        gap: Non-negative integer representing the minimum gap between accepted timestamps\n    \n    Returns:\n        A list of accepted timestamps in the same order as they appear in times\n    \n    Examples:\n        cooldown_accept([1, 2, 4, 7], 3) == [1, 4, 7]\n        cooldown_accept([0, 5, 6, 10], 5) == [0, 5, 10]\n    \"\"\"\n    if not times:\n        return []\n    \n    accepted = []\n    last_accepted = None\n    \n    for time in times:\n        if last_accepted is None:\n            # First timestamp - always accept\n            accepted.append(time)\n            last_accepted = time\n        elif time - last_accepted >= gap:\n            # Accept if gap is satisfied\n            accepted.append(time)\n            last_accepted = time\n    \n    return accepted\n```",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794257952,
+    "id": "chatcmpl-mpsXibgPDCOHH2qBxAVcSHWUsJyHdfwf",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 19,
+      "predicted_ms": 39705.168,
+      "predicted_n": 264,
+      "predicted_per_second": 6.623822873637004,
+      "predicted_per_token_ms": 150.9702205323194,
+      "prompt_ms": 1511.667,
+      "prompt_n": 152,
+      "prompt_per_second": 100.551245743937,
+      "prompt_per_token_ms": 9.945177631578947
+    },
+    "usage": {
+      "completion_tokens": 264,
+      "prompt_tokens": 171,
+      "prompt_tokens_details": {
+        "cached_tokens": 19
+      },
+      "total_tokens": 435
+    }
+  },
+  "successful_attempt_latency_s": 41.27269273899583
+}

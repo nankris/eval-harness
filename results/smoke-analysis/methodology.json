@@ -1,0 +1,16 @@
+{
+  "notes": [
+    "Wilson intervals on pooled repeat observations are descriptive: repeats of a task are correlated. Per-repeat Wilson intervals are in repeat_summary.csv.",
+    "Mean-score 95% percentile bootstrap resamples tasks as clusters, retaining their repeats; 2000 draws by default, fixed seed 731.",
+    "Noise band is min/max mean score across repeats; flip rate is the fraction of tasks with any pass/fail change. K=1 flip rates are unavailable.",
+    "Cache hits retain original measured inference latency and token usage, not cache lookup costs.",
+    "This handcrafted suite is not a representative random population sample; CIs do not establish external validity."
+  ],
+  "bootstrap_draws": 2000,
+  "bootstrap_seed": 731,
+  "runs": [
+    "/workspace/experiments/eval-harness/results/smoke-cheap",
+    "/workspace/experiments/eval-harness/results/smoke-strong"
+  ],
+  "smoke": true
+}

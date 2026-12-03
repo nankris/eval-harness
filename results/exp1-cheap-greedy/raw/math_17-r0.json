@@ -1,0 +1,66 @@
+{
+  "key": "655f700a16465ff3b1207ce6be4a78861633f1956cc0c85098b12d8a4419d01f",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "A project has 6 developers who finish 3 equal-sized modules per developer per week. After 2 weeks, 2 developers leave. The project requires 84 modules in total. How many additional weeks are needed at the unchanged per-developer rate?\nFinish with a line: Answer: <number> (decimal, no units)."
+      }
+    ],
+    "params": {
+      "temperature": 0.0,
+      "seed": 20261109,
+      "max_tokens": 400,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Answer: 2.00"
+        }
+      }
+    ],
+    "created": 1794247699,
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 8,
+      "prompt_tokens": 96,
+      "total_tokens": 104,
+      "prompt_tokens_details": {
+        "cached_tokens": 19
+      }
+    },
+    "id": "chatcmpl-712RpizCOyILwxr8iBpzReeSQYi1IPwW",
+    "timings": {
+      "cache_n": 19,
+      "prompt_n": 77,
+      "prompt_ms": 303.692,
+      "prompt_per_token_ms": 3.944051948051948,
+      "prompt_per_second": 253.54635617665267,
+      "predicted_n": 8,
+      "predicted_ms": 188.218,
+      "predicted_per_token_ms": 26.88828571428571,
+      "predicted_per_second": 37.19091691549161
+    }
+  },
+  "output": "Answer: 2.00",
+  "latency_s": 0.5300327380027738,
+  "successful_attempt_latency_s": 0.5300319290035986,
+  "attempts": 1,
+  "cache_hit": false
+}

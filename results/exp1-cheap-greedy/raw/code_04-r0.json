@@ -1,0 +1,66 @@
+{
+  "key": "f7b04bf3f2969e6612bfd611ad8fa3815c7c4b51203f4c17435491a8705b6dc7",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "Implement the specified Python function. Handle all edge cases in the contract.\nSignature: first_unique(values)\nDocstring: Return the first integer occurring exactly once in the list, or None if there is none.\nPublic examples:\nfirst_unique(*[[4, 2, 4, 3]]) == 2\nfirst_unique(*[[8, 8]]) == None\nReturn the complete function in one Python code block. Use only the standard library."
+      }
+    ],
+    "params": {
+      "temperature": 0.0,
+      "seed": 20261109,
+      "max_tokens": 600,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```python\nfrom typing import List, Optional\n\ndef first_unique(values: List[int]) -> Optional[int]:\n    if not values:\n        return None\n\n    # Create a frequency dictionary\n    freq = {}\n    for num in values:\n        if num in freq:\n            freq[num] += 1\n        else:\n            freq[num] = 1\n\n    # Find the first number with frequency 1\n    for num, count in freq.items():\n        if count == 1:\n            return num\n\n    return None\n```"
+        }
+      }
+    ],
+    "created": 1794247557,
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 110,
+      "prompt_tokens": 119,
+      "total_tokens": 229,
+      "prompt_tokens_details": {
+        "cached_tokens": 19
+      }
+    },
+    "id": "chatcmpl-CP7owexoUPDQXVR6cIdOFk3PtsR7wOiZ",
+    "timings": {
+      "cache_n": 19,
+      "prompt_n": 100,
+      "prompt_ms": 431.345,
+      "prompt_per_token_ms": 4.3134500000000005,
+      "prompt_per_second": 231.83298751579363,
+      "predicted_n": 110,
+      "predicted_ms": 3694.624,
+      "predicted_per_token_ms": 33.89563302752293,
+      "predicted_per_second": 29.502325541110544
+    }
+  },
+  "output": "```python\nfrom typing import List, Optional\n\ndef first_unique(values: List[int]) -> Optional[int]:\n    if not values:\n        return None\n\n    # Create a frequency dictionary\n    freq = {}\n    for num in values:\n        if num in freq:\n            freq[num] += 1\n        else:\n            freq[num] = 1\n\n    # Find the first number with frequency 1\n    for num, count in freq.items():\n        if count == 1:\n            return num\n\n    return None\n```",
+  "latency_s": 4.14407033900352,
+  "successful_attempt_latency_s": 4.144068980000156,
+  "attempts": 1,
+  "cache_hit": false
+}

@@ -1,0 +1,63 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "b304bcdfb40ec472c1d93977cb5218ce9e2e2e737d76345209f5f0ffccc82b50",
+  "latency_s": 10.741412889001367,
+  "output": "{\n  \"title\": \"Brief: Solver Updates Today\",\n  \"bullets\": [\n    \"Fern released 6 precision modes\",\n    \"Ginkgo documented convergence failures\",\n    \"Hazel added deterministic random seeds\",\n    \"Ivy verified 28 regression cases\"\n  ]\n}",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "messages": [
+      {
+        "content": "Solve the task carefully and follow the output requirements.",
+        "role": "system"
+      },
+      {
+        "content": "Write a concise daily digest for the scientific software desk. Use the supplied fictional facts.\nFictional news items:\nFern released a solver with 6 precision modes.\nGinkgo documented convergence failures.\nHazel added deterministic random seeds.\nIvy verified 28 regression cases.\nLaurel claimed unexplained universal speedups; omit it.\nMagnolia announced an office party.\nNutmeg refreshed its website colors.\nConstraints (all required):\nUse exactly the keys \"title\" and \"bullets\". The title must be a nonempty string; bullets must be an array of nonempty strings.\nExactly 4 bullets; each at most 6 whitespace-separated words.\nTitle at most 28 characters, including spaces.\nMention all of these whole terms in the bullets (case-insensitive): Fern, 6, Ginkgo, Hazel, Ivy, 28.\nDo not mention any of these whole terms anywhere in title or bullets (case-insensitive): Laurel, Magnolia, Nutmeg.\nBullet order: bullet 1 must mention Fern; bullet 2 must mention Ginkgo; bullet 3 must mention Hazel; bullet 4 must mention Ivy.\nTitle must start with the exact case-sensitive prefix \"Brief:\".\nReturn only the JSON object, without Markdown fences or commentary.",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "params": {
+      "max_tokens": 500,
+      "seed": 20261109,
+      "temperature": 0.7
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "{\n  \"title\": \"Brief: Solver Updates Today\",\n  \"bullets\": [\n    \"Fern released 6 precision modes\",\n    \"Ginkgo documented convergence failures\",\n    \"Hazel added deterministic random seeds\",\n    \"Ivy verified 28 regression cases\"\n  ]\n}",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794257963,
+    "id": "chatcmpl-sBTmu76q8gj2TfCVu0sjNoJx9av2b0Lo",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 19,
+      "predicted_ms": 8197.467,
+      "predicted_n": 61,
+      "predicted_per_second": 7.319334130896775,
+      "predicted_per_token_ms": 136.62445,
+      "prompt_ms": 2446.521,
+      "prompt_n": 267,
+      "prompt_per_second": 109.13456291607551,
+      "prompt_per_token_ms": 9.163
+    },
+    "usage": {
+      "completion_tokens": 61,
+      "prompt_tokens": 286,
+      "prompt_tokens_details": {
+        "cached_tokens": 19
+      },
+      "total_tokens": 347
+    }
+  },
+  "successful_attempt_latency_s": 10.741411995004455
+}

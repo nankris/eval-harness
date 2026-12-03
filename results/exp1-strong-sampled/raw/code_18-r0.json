@@ -1,0 +1,63 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "33e95a2fc82de4466ff43bc0611ad350e055535369b9befc514be0df2bf2951e",
+  "latency_s": 47.25304055000015,
+  "output": "```python\ndef flatten_paths(tree):\n    \"\"\"\n    Flatten a nested dictionary into a dictionary mapping dot-joined leaf paths to values.\n    \n    Args:\n        tree: A dictionary with string keys and either integer leaves or nested dictionaries.\n              Keys contain no dots.\n    \n    Returns:\n        A dictionary mapping dot-joined paths (strings) to values. Empty nested dictionaries contribute no entries.\n    \n    Examples:\n        flatten_paths({'a': {'b': 2}, 'c': 3}) == {'a.b': 2, 'c': 3}\n        flatten_paths({'x': 1}) == {'x': 1}\n    \"\"\"\n    result = {}\n    \n    def _flatten(current_dict, path=\"\"):\n        for key, value in current_dict.items():\n            new_path = path + \".\" + key if path else key\n            \n            if isinstance(value, dict) and value:\n                _flatten(value, new_path)\n            else:\n                result[new_path] = value\n    \n    _flatten(tree)\n    return result\n```",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "messages": [
+      {
+        "content": "Solve the task carefully and follow the output requirements.",
+        "role": "system"
+      },
+      {
+        "content": "Implement the specified Python function. Handle all edge cases in the contract.\nSignature: flatten_paths(tree)\nDocstring: Tree is a dict with string keys and integer leaves or nested dicts. Keys contain no dots. Return a dict mapping dot-joined leaf paths to values. Empty nested dicts contribute no entries.\nPublic examples:\nflatten_paths(*[{'a': {'b': 2}, 'c': 3}]) == {'a.b': 2, 'c': 3}\nflatten_paths(*[{'x': 1}]) == {'x': 1}\nReturn the complete function in one Python code block. Use only the standard library.",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "params": {
+      "max_tokens": 600,
+      "seed": 20261109,
+      "temperature": 0.7
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "```python\ndef flatten_paths(tree):\n    \"\"\"\n    Flatten a nested dictionary into a dictionary mapping dot-joined leaf paths to values.\n    \n    Args:\n        tree: A dictionary with string keys and either integer leaves or nested dictionaries.\n              Keys contain no dots.\n    \n    Returns:\n        A dictionary mapping dot-joined paths (strings) to values. Empty nested dictionaries contribute no entries.\n    \n    Examples:\n        flatten_paths({'a': {'b': 2}, 'c': 3}) == {'a.b': 2, 'c': 3}\n        flatten_paths({'x': 1}) == {'x': 1}\n    \"\"\"\n    result = {}\n    \n    def _flatten(current_dict, path=\"\"):\n        for key, value in current_dict.items():\n            new_path = path + \".\" + key if path else key\n            \n            if isinstance(value, dict) and value:\n                _flatten(value, new_path)\n            else:\n                result[new_path] = value\n    \n    _flatten(tree)\n    return result\n```",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794258254,
+    "id": "chatcmpl-yBbSQY3Ua3riEjq5GkIZ3EQ2MbahGsUx",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 19,
+      "predicted_ms": 46001.672,
+      "predicted_n": 211,
+      "predicted_per_second": 4.5650514616077436,
+      "predicted_per_token_ms": 219.05558095238095,
+      "prompt_ms": 1177.255,
+      "prompt_n": 137,
+      "prompt_per_second": 116.3724086965016,
+      "prompt_per_token_ms": 8.593102189781023
+    },
+    "usage": {
+      "completion_tokens": 211,
+      "prompt_tokens": 156,
+      "prompt_tokens_details": {
+        "cached_tokens": 19
+      },
+      "total_tokens": 367
+    }
+  },
+  "successful_attempt_latency_s": 47.2530390910033
+}

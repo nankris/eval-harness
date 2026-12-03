@@ -1,0 +1,66 @@
+{
+  "key": "ee11fc4f5757d11f4986e38dde1cc0b6e90eaba24f7c8a2b92d71f0cd1313f58",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "A database has 5000 records. On day 1, 12% are deleted and 300 new records are added. On day 2, 10% of the resulting records are deleted and 170 new records are added. How many records remain?\nFinish with a line: Answer: <number> (decimal, no units)."
+      }
+    ],
+    "params": {
+      "temperature": 0.7,
+      "seed": 20261111,
+      "max_tokens": 400,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "To solve the problem, we need to track the number of records over two days.\n\n- **Day 1:**\n  - 12% of 5000 records are deleted:  \n    $ 0.12 \\times 5000 = 600 $ records deleted  \n  - 300 new records are added:  \n    $ 300 $ records added  \n  - Remaining records: $ 5000 - 600 + 300 = 4700 $\n\n- **Day 2:**\n  - 10% of the remaining records are deleted:  \n    $ 0.10 \\times 4700 = 470 $ records deleted  \n  - 170 new records are added:  \n    $ 170 $ records added  \n  - Remaining records: $ 4700 - 470 + 170 = 4400 $\n\n**Answer: <4400> (decimal, no units)**."
+        }
+      }
+    ],
+    "created": 1794248579,
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 225,
+      "prompt_tokens": 105,
+      "total_tokens": 330,
+      "prompt_tokens_details": {
+        "cached_tokens": 104
+      }
+    },
+    "id": "chatcmpl-HcArjQcvVaQtHyNcUmOO3ATb49WScIuk",
+    "timings": {
+      "cache_n": 104,
+      "prompt_n": 1,
+      "prompt_ms": 28.196,
+      "prompt_per_token_ms": 28.196,
+      "prompt_per_second": 35.46602354943963,
+      "predicted_n": 225,
+      "predicted_ms": 6871.042,
+      "predicted_per_token_ms": 30.674294642857145,
+      "predicted_per_second": 32.600586635913444
+    }
+  },
+  "output": "To solve the problem, we need to track the number of records over two days.\n\n- **Day 1:**\n  - 12% of 5000 records are deleted:  \n    $ 0.12 \\times 5000 = 600 $ records deleted  \n  - 300 new records are added:  \n    $ 300 $ records added  \n  - Remaining records: $ 5000 - 600 + 300 = 4700 $\n\n- **Day 2:**\n  - 10% of the remaining records are deleted:  \n    $ 0.10 \\times 4700 = 470 $ records deleted  \n  - 170 new records are added:  \n    $ 170 $ records added  \n  - Remaining records: $ 4700 - 470 + 170 = 4400 $\n\n**Answer: <4400> (decimal, no units)**.",
+  "latency_s": 7.065202701000089,
+  "successful_attempt_latency_s": 7.065201512996282,
+  "attempts": 1,
+  "cache_hit": false
+}

@@ -1,0 +1,746 @@
+[1/180] strong math_01 repeat=0 pass=True score=1.000 latency=60.31s cache=True
+[2/180] strong code_01 repeat=0 pass=True score=1.000 latency=167.95s cache=True
+[3/180] strong digest_01 repeat=0 pass=False score=0.917 latency=182.21s cache=True
+[4/180] strong math_02 repeat=0 pass=True score=1.000 latency=7.06s cache=True
+[5/180] strong code_02 repeat=0 pass=True score=1.000 latency=21.03s cache=True
+[6/180] strong digest_02 repeat=0 pass=False score=0.909 latency=7.40s cache=True
+[7/180] strong math_03 repeat=0 pass=True score=1.000 latency=9.99s cache=True
+[8/180] strong code_03 repeat=0 pass=True score=1.000 latency=32.29s cache=True
+[9/180] strong digest_03 repeat=0 pass=False score=0.909 latency=11.85s cache=True
+[10/180] strong math_04 repeat=0 pass=True score=1.000 latency=29.11s cache=True
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/dist-packages/urllib3/connection.py", line 239, in _new_conn
+    sock = connection.create_connection(
+        (self._dns_host, self.port),
+    ...<2 lines>...
+        socket_options=self.socket_options,
+    )
+  File "/usr/local/lib/python3.13/dist-packages/urllib3/util/connection.py", line 85, in create_connection
+    raise err
+  File "/usr/local/lib/python3.13/dist-packages/urllib3/util/connection.py", line 73, in create_connection
+    sock.connect(sa)
+    ~~~~~~~~~~~~^^^^
+ConnectionRefusedError: [Errno 111] Connection refused
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/dist-packages/urllib3/connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "/usr/local/lib/python3.13/dist-packages/urllib3/connectionpool.py", line 499, in _make_request
+    conn.request(
+    ~~~~~~~~~~~~^
+        method,
+        ^^^^^^^
+    ...<6 lines>...
+        enforce_content_length=enforce_content_length,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/urllib3/connection.py", line 567, in request
+    self.endheaders()
+    ~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/client.py", line 1362, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/http/client.py", line 1122, in _send_output
+    self.send(msg)
+    ~~~~~~~~~^^^^^
+  File "/usr/lib/python3.13/http/client.py", line 1066, in send
+    self.connect()
+    ~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/dist-packages/urllib3/connection.py", line 398, in connect
+    self.sock = self._new_conn()
+                ~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/dist-packages/urllib3/connection.py", line 254, in _new_conn
+    raise NewConnectionError(
+        self, f"Failed to establish a new connection: {e}"
+    ) from e
+urllib3.exceptions.NewConnectionError: HTTPConnection(host='127.0.0.1', port=8082): Failed to establish a new connection: [Errno 111] Connection refused
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/dist-packages/requests/adapters.py", line 696, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "/usr/local/lib/python3.13/dist-packages/urllib3/connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "/usr/local/lib/python3.13/dist-packages/urllib3/util/retry.py", line 555, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.MaxRetryError: HTTPConnectionPool(host='127.0.0.1', port=8082): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError("HTTPConnection(host='127.0.0.1', port=8082): Failed to establish a new connection: [Errno 111] Connection refused"))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/experiments/eval-harness/harness/client.py", line 64, in complete
+    response = self.session.post(self.base_url + '/chat/completions',
+                json={'model': self.model, 'messages': messages, **params}, timeout=self.timeout)
+  File "/usr/local/lib/python3.13/dist-packages/requests/sessions.py", line 712, in post
+    return self.request("POST", url, data=data, json=json, **kwargs)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/requests/adapters.py", line 729, in send
+    raise ConnectionError(e, request=request)
+requests.exceptions.ConnectionError: HTTPConnectionPool(host='127.0.0.1', port=8082): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError("HTTPConnection(host='127.0.0.1', port=8082): Failed to establish a new connection: [Errno 111] Connection refused"))
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/workspace/experiments/eval-harness/run.py", line 88, in <module>
+    main()
+    ~~~~^^
+  File "/workspace/experiments/eval-harness/run.py", line 61, in main
+    completion = client.complete(messages, params)
+  File "/workspace/experiments/eval-harness/harness/client.py", line 83, in complete
+    raise RuntimeError(f'Inference failed after {attempt + 1} attempt(s): {exc}') from exc
+RuntimeError: Inference failed after 3 attempt(s): HTTPConnectionPool(host='127.0.0.1', port=8082): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError("HTTPConnection(host='127.0.0.1', port=8082): Failed to establish a new connection: [Errno 111] Connection refused"))
+[1/180] strong math_01 repeat=0 pass=True score=1.000 latency=60.31s cache=True
+[2/180] strong code_01 repeat=0 pass=True score=1.000 latency=167.95s cache=True
+[3/180] strong digest_01 repeat=0 pass=False score=0.917 latency=182.21s cache=True
+[4/180] strong math_02 repeat=0 pass=True score=1.000 latency=7.06s cache=True
+[5/180] strong code_02 repeat=0 pass=True score=1.000 latency=21.03s cache=True
+[6/180] strong digest_02 repeat=0 pass=False score=0.909 latency=7.40s cache=True
+[7/180] strong math_03 repeat=0 pass=True score=1.000 latency=9.99s cache=True
+[8/180] strong code_03 repeat=0 pass=True score=1.000 latency=32.29s cache=True
+[9/180] strong digest_03 repeat=0 pass=False score=0.909 latency=11.85s cache=True
+[10/180] strong math_04 repeat=0 pass=True score=1.000 latency=29.11s cache=True
+[11/180] strong code_04 repeat=0 pass=True score=1.000 latency=19.39s cache=False
+[12/180] strong digest_04 repeat=0 pass=True score=1.000 latency=8.21s cache=False
+[13/180] strong math_05 repeat=0 pass=True score=1.000 latency=13.24s cache=False
+[14/180] strong code_05 repeat=0 pass=True score=1.000 latency=42.98s cache=False
+[15/180] strong digest_05 repeat=0 pass=False score=0.909 latency=9.79s cache=False
+[16/180] strong math_06 repeat=0 pass=True score=1.000 latency=15.96s cache=False
+[17/180] strong code_06 repeat=0 pass=True score=1.000 latency=49.20s cache=False
+[18/180] strong digest_06 repeat=0 pass=True score=1.000 latency=14.00s cache=False
+[19/180] strong math_07 repeat=0 pass=True score=1.000 latency=35.59s cache=False
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/dist-packages/urllib3/connection.py", line 239, in _new_conn
+    sock = connection.create_connection(
+        (self._dns_host, self.port),
+    ...<2 lines>...
+        socket_options=self.socket_options,
+    )
+  File "/usr/local/lib/python3.13/dist-packages/urllib3/util/connection.py", line 85, in create_connection
+    raise err
+  File "/usr/local/lib/python3.13/dist-packages/urllib3/util/connection.py", line 73, in create_connection
+    sock.connect(sa)
+    ~~~~~~~~~~~~^^^^
+ConnectionRefusedError: [Errno 111] Connection refused
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/dist-packages/urllib3/connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "/usr/local/lib/python3.13/dist-packages/urllib3/connectionpool.py", line 499, in _make_request
+    conn.request(
+    ~~~~~~~~~~~~^
+        method,
+        ^^^^^^^
+    ...<6 lines>...
+        enforce_content_length=enforce_content_length,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/urllib3/connection.py", line 567, in request
+    self.endheaders()
+    ~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/client.py", line 1362, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/http/client.py", line 1122, in _send_output
+    self.send(msg)
+    ~~~~~~~~~^^^^^
+  File "/usr/lib/python3.13/http/client.py", line 1066, in send
+    self.connect()
+    ~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/dist-packages/urllib3/connection.py", line 398, in connect
+    self.sock = self._new_conn()
+                ~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/dist-packages/urllib3/connection.py", line 254, in _new_conn
+    raise NewConnectionError(
+        self, f"Failed to establish a new connection: {e}"
+    ) from e
+urllib3.exceptions.NewConnectionError: HTTPConnection(host='127.0.0.1', port=8082): Failed to establish a new connection: [Errno 111] Connection refused
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/dist-packages/requests/adapters.py", line 696, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "/usr/local/lib/python3.13/dist-packages/urllib3/connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "/usr/local/lib/python3.13/dist-packages/urllib3/util/retry.py", line 555, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.MaxRetryError: HTTPConnectionPool(host='127.0.0.1', port=8082): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError("HTTPConnection(host='127.0.0.1', port=8082): Failed to establish a new connection: [Errno 111] Connection refused"))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/experiments/eval-harness/harness/client.py", line 64, in complete
+    response = self.session.post(self.base_url + '/chat/completions',
+                json={'model': self.model, 'messages': messages, **params}, timeout=self.timeout)
+  File "/usr/local/lib/python3.13/dist-packages/requests/sessions.py", line 712, in post
+    return self.request("POST", url, data=data, json=json, **kwargs)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/requests/adapters.py", line 729, in send
+    raise ConnectionError(e, request=request)
+requests.exceptions.ConnectionError: HTTPConnectionPool(host='127.0.0.1', port=8082): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError("HTTPConnection(host='127.0.0.1', port=8082): Failed to establish a new connection: [Errno 111] Connection refused"))
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/workspace/experiments/eval-harness/run.py", line 88, in <module>
+    main()
+    ~~~~^^
+  File "/workspace/experiments/eval-harness/run.py", line 61, in main
+    completion = client.complete(messages, params)
+  File "/workspace/experiments/eval-harness/harness/client.py", line 83, in complete
+    raise RuntimeError(f'Inference failed after {attempt + 1} attempt(s): {exc}') from exc
+RuntimeError: Inference failed after 3 attempt(s): HTTPConnectionPool(host='127.0.0.1', port=8082): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError("HTTPConnection(host='127.0.0.1', port=8082): Failed to establish a new connection: [Errno 111] Connection refused"))
+[1/180] strong math_01 repeat=0 pass=True score=1.000 latency=60.31s cache=True
+[2/180] strong code_01 repeat=0 pass=True score=1.000 latency=167.95s cache=True
+[3/180] strong digest_01 repeat=0 pass=False score=0.917 latency=182.21s cache=True
+[4/180] strong math_02 repeat=0 pass=True score=1.000 latency=7.06s cache=True
+[5/180] strong code_02 repeat=0 pass=True score=1.000 latency=21.03s cache=True
+[6/180] strong digest_02 repeat=0 pass=False score=0.909 latency=7.40s cache=True
+[7/180] strong math_03 repeat=0 pass=True score=1.000 latency=9.99s cache=True
+[8/180] strong code_03 repeat=0 pass=True score=1.000 latency=32.29s cache=True
+[9/180] strong digest_03 repeat=0 pass=False score=0.909 latency=11.85s cache=True
+[10/180] strong math_04 repeat=0 pass=True score=1.000 latency=29.11s cache=True
+[11/180] strong code_04 repeat=0 pass=True score=1.000 latency=19.39s cache=True
+[12/180] strong digest_04 repeat=0 pass=True score=1.000 latency=8.21s cache=True
+[13/180] strong math_05 repeat=0 pass=True score=1.000 latency=13.24s cache=True
+[14/180] strong code_05 repeat=0 pass=True score=1.000 latency=42.98s cache=True
+[15/180] strong digest_05 repeat=0 pass=False score=0.909 latency=9.79s cache=True
+[16/180] strong math_06 repeat=0 pass=True score=1.000 latency=15.96s cache=True
+[17/180] strong code_06 repeat=0 pass=True score=1.000 latency=49.20s cache=True
+[18/180] strong digest_06 repeat=0 pass=True score=1.000 latency=14.00s cache=True
+[19/180] strong math_07 repeat=0 pass=True score=1.000 latency=35.59s cache=True
+[1/180] strong math_01 repeat=0 pass=True score=1.000 latency=60.31s cache=True
+[2/180] strong code_01 repeat=0 pass=True score=1.000 latency=167.95s cache=True
+[3/180] strong digest_01 repeat=0 pass=False score=0.917 latency=182.21s cache=True
+[4/180] strong math_02 repeat=0 pass=True score=1.000 latency=7.06s cache=True
+[5/180] strong code_02 repeat=0 pass=True score=1.000 latency=21.03s cache=True
+[6/180] strong digest_02 repeat=0 pass=False score=0.909 latency=7.40s cache=True
+[7/180] strong math_03 repeat=0 pass=True score=1.000 latency=9.99s cache=True
+[8/180] strong code_03 repeat=0 pass=True score=1.000 latency=32.29s cache=True
+[9/180] strong digest_03 repeat=0 pass=False score=0.909 latency=11.85s cache=True
+[10/180] strong math_04 repeat=0 pass=True score=1.000 latency=29.11s cache=True
+[11/180] strong code_04 repeat=0 pass=True score=1.000 latency=19.39s cache=True
+[12/180] strong digest_04 repeat=0 pass=True score=1.000 latency=8.21s cache=True
+[13/180] strong math_05 repeat=0 pass=True score=1.000 latency=13.24s cache=True
+[14/180] strong code_05 repeat=0 pass=True score=1.000 latency=42.98s cache=True
+[15/180] strong digest_05 repeat=0 pass=False score=0.909 latency=9.79s cache=True
+[16/180] strong math_06 repeat=0 pass=True score=1.000 latency=15.96s cache=True
+[17/180] strong code_06 repeat=0 pass=True score=1.000 latency=49.20s cache=True
+[18/180] strong digest_06 repeat=0 pass=True score=1.000 latency=14.00s cache=True
+[19/180] strong math_07 repeat=0 pass=True score=1.000 latency=35.59s cache=True
+[20/180] strong code_07 repeat=0 pass=True score=1.000 latency=64.08s cache=False
+[21/180] strong digest_07 repeat=0 pass=True score=1.000 latency=6.65s cache=False
+[22/180] strong math_08 repeat=0 pass=True score=1.000 latency=33.08s cache=False
+[23/180] strong code_08 repeat=0 pass=True score=1.000 latency=32.68s cache=False
+[24/180] strong digest_08 repeat=0 pass=True score=1.000 latency=11.66s cache=False
+[25/180] strong math_09 repeat=0 pass=True score=1.000 latency=18.08s cache=False
+[26/180] strong code_09 repeat=0 pass=True score=1.000 latency=31.53s cache=False
+[27/180] strong digest_09 repeat=0 pass=True score=1.000 latency=6.06s cache=False
+[28/180] strong math_10 repeat=0 pass=True score=1.000 latency=18.56s cache=False
+[29/180] strong code_10 repeat=0 pass=True score=1.000 latency=33.17s cache=False
+[30/180] strong digest_10 repeat=0 pass=True score=1.000 latency=6.90s cache=False
+[31/180] strong math_11 repeat=0 pass=True score=1.000 latency=22.76s cache=False
+[32/180] strong code_11 repeat=0 pass=True score=1.000 latency=51.21s cache=False
+[33/180] strong digest_11 repeat=0 pass=True score=1.000 latency=6.05s cache=False
+[34/180] strong math_12 repeat=0 pass=True score=1.000 latency=12.59s cache=False
+[35/180] strong code_12 repeat=0 pass=True score=1.000 latency=156.21s cache=False
+[36/180] strong digest_12 repeat=0 pass=True score=1.000 latency=8.97s cache=False
+[37/180] strong math_13 repeat=0 pass=True score=1.000 latency=44.55s cache=False
+[38/180] strong code_13 repeat=0 pass=False score=0.875 latency=73.73s cache=False
+[39/180] strong digest_13 repeat=0 pass=False score=0.950 latency=11.69s cache=False
+[40/180] strong math_14 repeat=0 pass=True score=1.000 latency=57.39s cache=False
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/dist-packages/urllib3/connection.py", line 239, in _new_conn
+    sock = connection.create_connection(
+        (self._dns_host, self.port),
+    ...<2 lines>...
+        socket_options=self.socket_options,
+    )
+  File "/usr/local/lib/python3.13/dist-packages/urllib3/util/connection.py", line 85, in create_connection
+    raise err
+  File "/usr/local/lib/python3.13/dist-packages/urllib3/util/connection.py", line 73, in create_connection
+    sock.connect(sa)
+    ~~~~~~~~~~~~^^^^
+ConnectionRefusedError: [Errno 111] Connection refused
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/dist-packages/urllib3/connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "/usr/local/lib/python3.13/dist-packages/urllib3/connectionpool.py", line 499, in _make_request
+    conn.request(
+    ~~~~~~~~~~~~^
+        method,
+        ^^^^^^^
+    ...<6 lines>...
+        enforce_content_length=enforce_content_length,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/urllib3/connection.py", line 567, in request
+    self.endheaders()
+    ~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/client.py", line 1362, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/http/client.py", line 1122, in _send_output
+    self.send(msg)
+    ~~~~~~~~~^^^^^
+  File "/usr/lib/python3.13/http/client.py", line 1066, in send
+    self.connect()
+    ~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/dist-packages/urllib3/connection.py", line 398, in connect
+    self.sock = self._new_conn()
+                ~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/dist-packages/urllib3/connection.py", line 254, in _new_conn
+    raise NewConnectionError(
+        self, f"Failed to establish a new connection: {e}"
+    ) from e
+urllib3.exceptions.NewConnectionError: HTTPConnection(host='127.0.0.1', port=8082): Failed to establish a new connection: [Errno 111] Connection refused
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/dist-packages/requests/adapters.py", line 696, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "/usr/local/lib/python3.13/dist-packages/urllib3/connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "/usr/local/lib/python3.13/dist-packages/urllib3/util/retry.py", line 555, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.MaxRetryError: HTTPConnectionPool(host='127.0.0.1', port=8082): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError("HTTPConnection(host='127.0.0.1', port=8082): Failed to establish a new connection: [Errno 111] Connection refused"))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/experiments/eval-harness/harness/client.py", line 64, in complete
+    response = self.session.post(self.base_url + '/chat/completions',
+                json={'model': self.model, 'messages': messages, **params}, timeout=self.timeout)
+  File "/usr/local/lib/python3.13/dist-packages/requests/sessions.py", line 712, in post
+    return self.request("POST", url, data=data, json=json, **kwargs)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/requests/adapters.py", line 729, in send
+    raise ConnectionError(e, request=request)
+requests.exceptions.ConnectionError: HTTPConnectionPool(host='127.0.0.1', port=8082): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError("HTTPConnection(host='127.0.0.1', port=8082): Failed to establish a new connection: [Errno 111] Connection refused"))
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/workspace/experiments/eval-harness/run.py", line 88, in <module>
+    main()
+    ~~~~^^
+  File "/workspace/experiments/eval-harness/run.py", line 61, in main
+    completion = client.complete(messages, params)
+  File "/workspace/experiments/eval-harness/harness/client.py", line 83, in complete
+    raise RuntimeError(f'Inference failed after {attempt + 1} attempt(s): {exc}') from exc
+RuntimeError: Inference failed after 3 attempt(s): HTTPConnectionPool(host='127.0.0.1', port=8082): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError("HTTPConnection(host='127.0.0.1', port=8082): Failed to establish a new connection: [Errno 111] Connection refused"))
+[1/180] strong math_01 repeat=0 pass=True score=1.000 latency=60.31s cache=True
+[2/180] strong code_01 repeat=0 pass=True score=1.000 latency=167.95s cache=True
+[3/180] strong digest_01 repeat=0 pass=False score=0.917 latency=182.21s cache=True
+[4/180] strong math_02 repeat=0 pass=True score=1.000 latency=7.06s cache=True
+[5/180] strong code_02 repeat=0 pass=True score=1.000 latency=21.03s cache=True
+[6/180] strong digest_02 repeat=0 pass=False score=0.909 latency=7.40s cache=True
+[7/180] strong math_03 repeat=0 pass=True score=1.000 latency=9.99s cache=True
+[8/180] strong code_03 repeat=0 pass=True score=1.000 latency=32.29s cache=True
+[9/180] strong digest_03 repeat=0 pass=False score=0.909 latency=11.85s cache=True
+[10/180] strong math_04 repeat=0 pass=True score=1.000 latency=29.11s cache=True
+[11/180] strong code_04 repeat=0 pass=True score=1.000 latency=19.39s cache=True
+[12/180] strong digest_04 repeat=0 pass=True score=1.000 latency=8.21s cache=True
+[13/180] strong math_05 repeat=0 pass=True score=1.000 latency=13.24s cache=True
+[14/180] strong code_05 repeat=0 pass=True score=1.000 latency=42.98s cache=True
+[15/180] strong digest_05 repeat=0 pass=False score=0.909 latency=9.79s cache=True
+[16/180] strong math_06 repeat=0 pass=True score=1.000 latency=15.96s cache=True
+[17/180] strong code_06 repeat=0 pass=True score=1.000 latency=49.20s cache=True
+[18/180] strong digest_06 repeat=0 pass=True score=1.000 latency=14.00s cache=True
+[19/180] strong math_07 repeat=0 pass=True score=1.000 latency=35.59s cache=True
+[20/180] strong code_07 repeat=0 pass=True score=1.000 latency=64.08s cache=True
+[21/180] strong digest_07 repeat=0 pass=True score=1.000 latency=6.65s cache=True
+[22/180] strong math_08 repeat=0 pass=True score=1.000 latency=33.08s cache=True
+[23/180] strong code_08 repeat=0 pass=True score=1.000 latency=32.68s cache=True
+[24/180] strong digest_08 repeat=0 pass=True score=1.000 latency=11.66s cache=True
+[25/180] strong math_09 repeat=0 pass=True score=1.000 latency=18.08s cache=True
+[26/180] strong code_09 repeat=0 pass=True score=1.000 latency=31.53s cache=True
+[27/180] strong digest_09 repeat=0 pass=True score=1.000 latency=6.06s cache=True
+[28/180] strong math_10 repeat=0 pass=True score=1.000 latency=18.56s cache=True
+[29/180] strong code_10 repeat=0 pass=True score=1.000 latency=33.17s cache=True
+[30/180] strong digest_10 repeat=0 pass=True score=1.000 latency=6.90s cache=True
+[31/180] strong math_11 repeat=0 pass=True score=1.000 latency=22.76s cache=True
+[32/180] strong code_11 repeat=0 pass=True score=1.000 latency=51.21s cache=True
+[33/180] strong digest_11 repeat=0 pass=True score=1.000 latency=6.05s cache=True
+[34/180] strong math_12 repeat=0 pass=True score=1.000 latency=12.59s cache=True
+[35/180] strong code_12 repeat=0 pass=True score=1.000 latency=156.21s cache=True
+[36/180] strong digest_12 repeat=0 pass=True score=1.000 latency=8.97s cache=True
+[37/180] strong math_13 repeat=0 pass=True score=1.000 latency=44.55s cache=True
+[38/180] strong code_13 repeat=0 pass=False score=0.875 latency=73.73s cache=True
+[39/180] strong digest_13 repeat=0 pass=False score=0.950 latency=11.69s cache=True
+[40/180] strong math_14 repeat=0 pass=True score=1.000 latency=57.39s cache=True
+[41/180] strong code_14 repeat=0 pass=True score=1.000 latency=20.32s cache=False
+[42/180] strong digest_14 repeat=0 pass=False score=0.950 latency=11.95s cache=False
+[43/180] strong math_15 repeat=0 pass=True score=1.000 latency=31.01s cache=False
+[44/180] strong code_15 repeat=0 pass=True score=1.000 latency=24.85s cache=False
+[45/180] strong digest_15 repeat=0 pass=True score=1.000 latency=7.88s cache=False
+[46/180] strong math_16 repeat=0 pass=True score=1.000 latency=29.00s cache=False
+[47/180] strong code_16 repeat=0 pass=True score=1.000 latency=39.98s cache=False
+[48/180] strong digest_16 repeat=0 pass=False score=0.952 latency=10.37s cache=False
+[49/180] strong math_17 repeat=0 pass=True score=1.000 latency=43.03s cache=False
+[50/180] strong code_17 repeat=0 pass=True score=1.000 latency=41.27s cache=False
+[51/180] strong digest_17 repeat=0 pass=True score=1.000 latency=10.74s cache=False
+[52/180] strong math_18 repeat=0 pass=True score=1.000 latency=179.21s cache=False
+[53/180] strong code_18 repeat=0 pass=False score=0.600 latency=47.25s cache=False
+[54/180] strong digest_18 repeat=0 pass=True score=1.000 latency=10.32s cache=False
+[55/180] strong math_19 repeat=0 pass=False score=0.000 latency=39.94s cache=False
+[56/180] strong code_19 repeat=0 pass=True score=1.000 latency=21.29s cache=False
+[57/180] strong digest_19 repeat=0 pass=False score=0.955 latency=9.83s cache=False
+[58/180] strong math_20 repeat=0 pass=True score=1.000 latency=33.74s cache=False
+[59/180] strong code_20 repeat=0 pass=False score=0.667 latency=47.60s cache=False
+[60/180] strong digest_20 repeat=0 pass=False score=0.955 latency=10.66s cache=False
+[61/180] strong math_01 repeat=1 pass=True score=1.000 latency=7.20s cache=False
+[62/180] strong code_01 repeat=1 pass=True score=1.000 latency=18.14s cache=False
+[63/180] strong digest_01 repeat=1 pass=False score=0.917 latency=6.99s cache=False
+[64/180] strong math_02 repeat=1 pass=True score=1.000 latency=5.30s cache=False
+[65/180] strong code_02 repeat=1 pass=True score=1.000 latency=18.58s cache=False
+[66/180] strong digest_02 repeat=1 pass=False score=0.818 latency=9.90s cache=False
+[67/180] strong math_03 repeat=1 pass=True score=1.000 latency=10.62s cache=False
+[68/180] strong code_03 repeat=1 pass=True score=1.000 latency=27.87s cache=False
+[69/180] strong digest_03 repeat=1 pass=False score=0.909 latency=6.76s cache=False
+[70/180] strong math_04 repeat=1 pass=True score=1.000 latency=13.40s cache=False
+[71/180] strong code_04 repeat=1 pass=True score=1.000 latency=14.65s cache=False
+[72/180] strong digest_04 repeat=1 pass=True score=1.000 latency=6.46s cache=False
+[73/180] strong math_05 repeat=1 pass=True score=1.000 latency=8.87s cache=False
+[74/180] strong code_05 repeat=1 pass=True score=1.000 latency=347.11s cache=False
+[75/180] strong digest_05 repeat=1 pass=False score=0.909 latency=9.84s cache=False
+[76/180] strong math_06 repeat=1 pass=True score=1.000 latency=26.58s cache=False
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/dist-packages/urllib3/connection.py", line 239, in _new_conn
+    sock = connection.create_connection(
+        (self._dns_host, self.port),
+    ...<2 lines>...
+        socket_options=self.socket_options,
+    )
+  File "/usr/local/lib/python3.13/dist-packages/urllib3/util/connection.py", line 85, in create_connection
+    raise err
+  File "/usr/local/lib/python3.13/dist-packages/urllib3/util/connection.py", line 73, in create_connection
+    sock.connect(sa)
+    ~~~~~~~~~~~~^^^^
+ConnectionRefusedError: [Errno 111] Connection refused
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/dist-packages/urllib3/connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "/usr/local/lib/python3.13/dist-packages/urllib3/connectionpool.py", line 499, in _make_request
+    conn.request(
+    ~~~~~~~~~~~~^
+        method,
+        ^^^^^^^
+    ...<6 lines>...
+        enforce_content_length=enforce_content_length,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/urllib3/connection.py", line 567, in request
+    self.endheaders()
+    ~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/client.py", line 1362, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/http/client.py", line 1122, in _send_output
+    self.send(msg)
+    ~~~~~~~~~^^^^^
+  File "/usr/lib/python3.13/http/client.py", line 1066, in send
+    self.connect()
+    ~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/dist-packages/urllib3/connection.py", line 398, in connect
+    self.sock = self._new_conn()
+                ~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/dist-packages/urllib3/connection.py", line 254, in _new_conn
+    raise NewConnectionError(
+        self, f"Failed to establish a new connection: {e}"
+    ) from e
+urllib3.exceptions.NewConnectionError: HTTPConnection(host='127.0.0.1', port=8082): Failed to establish a new connection: [Errno 111] Connection refused
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/dist-packages/requests/adapters.py", line 696, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "/usr/local/lib/python3.13/dist-packages/urllib3/connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "/usr/local/lib/python3.13/dist-packages/urllib3/util/retry.py", line 555, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.MaxRetryError: HTTPConnectionPool(host='127.0.0.1', port=8082): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError("HTTPConnection(host='127.0.0.1', port=8082): Failed to establish a new connection: [Errno 111] Connection refused"))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/experiments/eval-harness/harness/client.py", line 64, in complete
+    response = self.session.post(self.base_url + '/chat/completions',
+                json={'model': self.model, 'messages': messages, **params}, timeout=self.timeout)
+  File "/usr/local/lib/python3.13/dist-packages/requests/sessions.py", line 712, in post
+    return self.request("POST", url, data=data, json=json, **kwargs)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/requests/adapters.py", line 729, in send
+    raise ConnectionError(e, request=request)
+requests.exceptions.ConnectionError: HTTPConnectionPool(host='127.0.0.1', port=8082): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError("HTTPConnection(host='127.0.0.1', port=8082): Failed to establish a new connection: [Errno 111] Connection refused"))
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/workspace/experiments/eval-harness/run.py", line 88, in <module>
+    main()
+    ~~~~^^
+  File "/workspace/experiments/eval-harness/run.py", line 61, in main
+    completion = client.complete(messages, params)
+  File "/workspace/experiments/eval-harness/harness/client.py", line 83, in complete
+    raise RuntimeError(f'Inference failed after {attempt + 1} attempt(s): {exc}') from exc
+RuntimeError: Inference failed after 3 attempt(s): HTTPConnectionPool(host='127.0.0.1', port=8082): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError("HTTPConnection(host='127.0.0.1', port=8082): Failed to establish a new connection: [Errno 111] Connection refused"))
+[1/180] strong math_01 repeat=0 pass=True score=1.000 latency=60.31s cache=True
+[2/180] strong code_01 repeat=0 pass=True score=1.000 latency=167.95s cache=True
+[3/180] strong digest_01 repeat=0 pass=False score=0.917 latency=182.21s cache=True
+[4/180] strong math_02 repeat=0 pass=True score=1.000 latency=7.06s cache=True
+[5/180] strong code_02 repeat=0 pass=True score=1.000 latency=21.03s cache=True
+[6/180] strong digest_02 repeat=0 pass=False score=0.909 latency=7.40s cache=True
+[7/180] strong math_03 repeat=0 pass=True score=1.000 latency=9.99s cache=True
+[8/180] strong code_03 repeat=0 pass=True score=1.000 latency=32.29s cache=True
+[9/180] strong digest_03 repeat=0 pass=False score=0.909 latency=11.85s cache=True
+[10/180] strong math_04 repeat=0 pass=True score=1.000 latency=29.11s cache=True
+[11/180] strong code_04 repeat=0 pass=True score=1.000 latency=19.39s cache=True
+[12/180] strong digest_04 repeat=0 pass=True score=1.000 latency=8.21s cache=True
+[13/180] strong math_05 repeat=0 pass=True score=1.000 latency=13.24s cache=True
+[14/180] strong code_05 repeat=0 pass=True score=1.000 latency=42.98s cache=True
+[15/180] strong digest_05 repeat=0 pass=False score=0.909 latency=9.79s cache=True
+[16/180] strong math_06 repeat=0 pass=True score=1.000 latency=15.96s cache=True
+[17/180] strong code_06 repeat=0 pass=True score=1.000 latency=49.20s cache=True
+[18/180] strong digest_06 repeat=0 pass=True score=1.000 latency=14.00s cache=True
+[19/180] strong math_07 repeat=0 pass=True score=1.000 latency=35.59s cache=True
+[20/180] strong code_07 repeat=0 pass=True score=1.000 latency=64.08s cache=True
+[21/180] strong digest_07 repeat=0 pass=True score=1.000 latency=6.65s cache=True
+[22/180] strong math_08 repeat=0 pass=True score=1.000 latency=33.08s cache=True
+[23/180] strong code_08 repeat=0 pass=True score=1.000 latency=32.68s cache=True
+[24/180] strong digest_08 repeat=0 pass=True score=1.000 latency=11.66s cache=True
+[25/180] strong math_09 repeat=0 pass=True score=1.000 latency=18.08s cache=True
+[26/180] strong code_09 repeat=0 pass=True score=1.000 latency=31.53s cache=True
+[27/180] strong digest_09 repeat=0 pass=True score=1.000 latency=6.06s cache=True
+[28/180] strong math_10 repeat=0 pass=True score=1.000 latency=18.56s cache=True
+[29/180] strong code_10 repeat=0 pass=True score=1.000 latency=33.17s cache=True
+[30/180] strong digest_10 repeat=0 pass=True score=1.000 latency=6.90s cache=True
+[31/180] strong math_11 repeat=0 pass=True score=1.000 latency=22.76s cache=True
+[32/180] strong code_11 repeat=0 pass=True score=1.000 latency=51.21s cache=True
+[33/180] strong digest_11 repeat=0 pass=True score=1.000 latency=6.05s cache=True
+[34/180] strong math_12 repeat=0 pass=True score=1.000 latency=12.59s cache=True
+[35/180] strong code_12 repeat=0 pass=True score=1.000 latency=156.21s cache=True
+[36/180] strong digest_12 repeat=0 pass=True score=1.000 latency=8.97s cache=True
+[37/180] strong math_13 repeat=0 pass=True score=1.000 latency=44.55s cache=True
+[38/180] strong code_13 repeat=0 pass=False score=0.875 latency=73.73s cache=True
+[39/180] strong digest_13 repeat=0 pass=False score=0.950 latency=11.69s cache=True
+[40/180] strong math_14 repeat=0 pass=True score=1.000 latency=57.39s cache=True
+[41/180] strong code_14 repeat=0 pass=True score=1.000 latency=20.32s cache=True
+[42/180] strong digest_14 repeat=0 pass=False score=0.950 latency=11.95s cache=True
+[43/180] strong math_15 repeat=0 pass=True score=1.000 latency=31.01s cache=True
+[44/180] strong code_15 repeat=0 pass=True score=1.000 latency=24.85s cache=True
+[45/180] strong digest_15 repeat=0 pass=True score=1.000 latency=7.88s cache=True
+[46/180] strong math_16 repeat=0 pass=True score=1.000 latency=29.00s cache=True
+[47/180] strong code_16 repeat=0 pass=True score=1.000 latency=39.98s cache=True
+[48/180] strong digest_16 repeat=0 pass=False score=0.952 latency=10.37s cache=True
+[49/180] strong math_17 repeat=0 pass=True score=1.000 latency=43.03s cache=True
+[50/180] strong code_17 repeat=0 pass=True score=1.000 latency=41.27s cache=True
+[51/180] strong digest_17 repeat=0 pass=True score=1.000 latency=10.74s cache=True
+[52/180] strong math_18 repeat=0 pass=True score=1.000 latency=179.21s cache=True
+[53/180] strong code_18 repeat=0 pass=False score=0.600 latency=47.25s cache=True
+[54/180] strong digest_18 repeat=0 pass=True score=1.000 latency=10.32s cache=True
+[55/180] strong math_19 repeat=0 pass=False score=0.000 latency=39.94s cache=True
+[56/180] strong code_19 repeat=0 pass=True score=1.000 latency=21.29s cache=True
+[57/180] strong digest_19 repeat=0 pass=False score=0.955 latency=9.83s cache=True
+[58/180] strong math_20 repeat=0 pass=True score=1.000 latency=33.74s cache=True
+[59/180] strong code_20 repeat=0 pass=False score=0.667 latency=47.60s cache=True
+[60/180] strong digest_20 repeat=0 pass=False score=0.955 latency=10.66s cache=True
+[61/180] strong math_01 repeat=1 pass=True score=1.000 latency=7.20s cache=True
+[62/180] strong code_01 repeat=1 pass=True score=1.000 latency=18.14s cache=True
+[63/180] strong digest_01 repeat=1 pass=False score=0.917 latency=6.99s cache=True
+[64/180] strong math_02 repeat=1 pass=True score=1.000 latency=5.30s cache=True
+[65/180] strong code_02 repeat=1 pass=True score=1.000 latency=18.58s cache=True
+[66/180] strong digest_02 repeat=1 pass=False score=0.818 latency=9.90s cache=True
+[67/180] strong math_03 repeat=1 pass=True score=1.000 latency=10.62s cache=True
+[68/180] strong code_03 repeat=1 pass=True score=1.000 latency=27.87s cache=True
+[69/180] strong digest_03 repeat=1 pass=False score=0.909 latency=6.76s cache=True
+[70/180] strong math_04 repeat=1 pass=True score=1.000 latency=13.40s cache=True
+[71/180] strong code_04 repeat=1 pass=True score=1.000 latency=14.65s cache=True
+[72/180] strong digest_04 repeat=1 pass=True score=1.000 latency=6.46s cache=True
+[73/180] strong math_05 repeat=1 pass=True score=1.000 latency=8.87s cache=True
+[74/180] strong code_05 repeat=1 pass=True score=1.000 latency=347.11s cache=True
+[75/180] strong digest_05 repeat=1 pass=False score=0.909 latency=9.84s cache=True
+[76/180] strong math_06 repeat=1 pass=True score=1.000 latency=26.58s cache=True
+[77/180] strong code_06 repeat=1 pass=True score=1.000 latency=31.51s cache=False
+[78/180] strong digest_06 repeat=1 pass=True score=1.000 latency=6.44s cache=False
+[79/180] strong math_07 repeat=1 pass=False score=0.000 latency=23.27s cache=False
+[80/180] strong code_07 repeat=1 pass=False score=0.000 latency=60.97s cache=False
+[81/180] strong digest_07 repeat=1 pass=True score=1.000 latency=6.65s cache=False
+[82/180] strong math_08 repeat=1 pass=True score=1.000 latency=34.01s cache=False
+[83/180] strong code_08 repeat=1 pass=True score=1.000 latency=20.12s cache=False
+[84/180] strong digest_08 repeat=1 pass=True score=1.000 latency=6.50s cache=False
+[85/180] strong math_09 repeat=1 pass=True score=1.000 latency=24.50s cache=False
+[86/180] strong code_09 repeat=1 pass=True score=1.000 latency=29.55s cache=False
+[87/180] strong digest_09 repeat=1 pass=True score=1.000 latency=7.34s cache=False
+[88/180] strong math_10 repeat=1 pass=True score=1.000 latency=18.28s cache=False
+[89/180] strong code_10 repeat=1 pass=True score=1.000 latency=30.15s cache=False
+[90/180] strong digest_10 repeat=1 pass=True score=1.000 latency=5.57s cache=False
+[91/180] strong math_11 repeat=1 pass=True score=1.000 latency=18.50s cache=False
+[92/180] strong code_11 repeat=1 pass=True score=1.000 latency=42.38s cache=False
+[93/180] strong digest_11 repeat=1 pass=True score=1.000 latency=6.16s cache=False
+[94/180] strong math_12 repeat=1 pass=True score=1.000 latency=12.32s cache=False
+[95/180] strong code_12 repeat=1 pass=True score=1.000 latency=20.70s cache=False
+[96/180] strong digest_12 repeat=1 pass=True score=1.000 latency=8.86s cache=False
+[97/180] strong math_13 repeat=1 pass=True score=1.000 latency=27.91s cache=False
+[98/180] strong code_13 repeat=1 pass=False score=0.875 latency=21.61s cache=False
+[99/180] strong digest_13 repeat=1 pass=False score=0.950 latency=7.56s cache=False
+[100/180] strong math_14 repeat=1 pass=True score=1.000 latency=34.85s cache=False
+[101/180] strong code_14 repeat=1 pass=True score=1.000 latency=15.81s cache=False
+[102/180] strong digest_14 repeat=1 pass=False score=0.850 latency=8.12s cache=False
+[103/180] strong math_15 repeat=1 pass=True score=1.000 latency=25.94s cache=False
+[104/180] strong code_15 repeat=1 pass=True score=1.000 latency=28.64s cache=False
+[105/180] strong digest_15 repeat=1 pass=True score=1.000 latency=8.14s cache=False
+[106/180] strong math_16 repeat=1 pass=True score=1.000 latency=27.25s cache=False
+[107/180] strong code_16 repeat=1 pass=True score=1.000 latency=265.78s cache=False
+[108/180] strong digest_16 repeat=1 pass=True score=1.000 latency=7.73s cache=False
+[109/180] strong math_17 repeat=1 pass=True score=1.000 latency=30.20s cache=False
+[110/180] strong code_17 repeat=1 pass=True score=1.000 latency=20.39s cache=False
+[111/180] strong digest_17 repeat=1 pass=True score=1.000 latency=6.98s cache=False
+[112/180] strong math_18 repeat=1 pass=True score=1.000 latency=33.26s cache=False
+[113/180] strong code_18 repeat=1 pass=True score=1.000 latency=23.94s cache=False
+[114/180] strong digest_18 repeat=1 pass=False score=0.952 latency=9.56s cache=False
+[115/180] strong math_19 repeat=1 pass=False score=0.000 latency=41.63s cache=False
+[116/180] strong code_19 repeat=1 pass=True score=1.000 latency=18.71s cache=False
+[117/180] strong digest_19 repeat=1 pass=False score=0.955 latency=8.17s cache=False
+[118/180] strong math_20 repeat=1 pass=True score=1.000 latency=30.59s cache=False
+[119/180] strong code_20 repeat=1 pass=True score=1.000 latency=46.58s cache=False
+[120/180] strong digest_20 repeat=1 pass=False score=0.955 latency=8.75s cache=False
+[121/180] strong math_01 repeat=2 pass=True score=1.000 latency=6.23s cache=False
+[122/180] strong code_01 repeat=2 pass=True score=1.000 latency=18.81s cache=False
+[123/180] strong digest_01 repeat=2 pass=True score=1.000 latency=6.88s cache=False
+[124/180] strong math_02 repeat=2 pass=True score=1.000 latency=5.80s cache=False
+[125/180] strong code_02 repeat=2 pass=True score=1.000 latency=15.40s cache=False
+[126/180] strong digest_02 repeat=2 pass=False score=0.909 latency=87.65s cache=False
+[127/180] strong math_03 repeat=2 pass=True score=1.000 latency=7.68s cache=False
+[128/180] strong code_03 repeat=2 pass=True score=1.000 latency=36.32s cache=False
+[129/180] strong digest_03 repeat=2 pass=False score=0.909 latency=9.31s cache=False
+[130/180] strong math_04 repeat=2 pass=True score=1.000 latency=15.93s cache=False
+[131/180] strong code_04 repeat=2 pass=True score=1.000 latency=17.93s cache=False
+[132/180] strong digest_04 repeat=2 pass=False score=0.917 latency=7.49s cache=False
+[133/180] strong math_05 repeat=2 pass=True score=1.000 latency=8.44s cache=False
+[134/180] strong code_05 repeat=2 pass=False score=0.667 latency=29.46s cache=False
+[135/180] strong digest_05 repeat=2 pass=False score=0.909 latency=6.32s cache=False
+[136/180] strong math_06 repeat=2 pass=True score=1.000 latency=12.42s cache=False
+[137/180] strong code_06 repeat=2 pass=True score=1.000 latency=34.12s cache=False
+[138/180] strong digest_06 repeat=2 pass=True score=1.000 latency=4.83s cache=False
+[139/180] strong math_07 repeat=2 pass=True score=1.000 latency=21.59s cache=False
+[140/180] strong code_07 repeat=2 pass=False score=0.667 latency=28.11s cache=False
+[141/180] strong digest_07 repeat=2 pass=True score=1.000 latency=5.48s cache=False
+[142/180] strong math_08 repeat=2 pass=True score=1.000 latency=32.99s cache=False
+[143/180] strong code_08 repeat=2 pass=True score=1.000 latency=19.87s cache=False
+[144/180] strong digest_08 repeat=2 pass=True score=1.000 latency=5.63s cache=False
+[145/180] strong math_09 repeat=2 pass=True score=1.000 latency=21.84s cache=False
+[146/180] strong code_09 repeat=2 pass=False score=0.000 latency=29.35s cache=False
+[147/180] strong digest_09 repeat=2 pass=True score=1.000 latency=4.51s cache=False
+[148/180] strong math_10 repeat=2 pass=True score=1.000 latency=19.44s cache=False
+[149/180] strong code_10 repeat=2 pass=True score=1.000 latency=31.82s cache=False
+[150/180] strong digest_10 repeat=2 pass=True score=1.000 latency=4.47s cache=False
+[151/180] strong math_11 repeat=2 pass=True score=1.000 latency=22.00s cache=False
+[152/180] strong code_11 repeat=2 pass=True score=1.000 latency=45.00s cache=False
+[153/180] strong digest_11 repeat=2 pass=True score=1.000 latency=4.59s cache=False
+[154/180] strong math_12 repeat=2 pass=True score=1.000 latency=13.38s cache=False
+[155/180] strong code_12 repeat=2 pass=True score=1.000 latency=16.71s cache=False
+[156/180] strong digest_12 repeat=2 pass=True score=1.000 latency=4.71s cache=False
+[157/180] strong math_13 repeat=2 pass=True score=1.000 latency=27.53s cache=False
+[158/180] strong code_13 repeat=2 pass=False score=0.875 latency=30.16s cache=False
+[159/180] strong digest_13 repeat=2 pass=False score=0.950 latency=5.69s cache=False
+[160/180] strong math_14 repeat=2 pass=True score=1.000 latency=35.24s cache=False
+[161/180] strong code_14 repeat=2 pass=True score=1.000 latency=22.74s cache=False
+[162/180] strong digest_14 repeat=2 pass=False score=0.850 latency=5.86s cache=False
+[163/180] strong math_15 repeat=2 pass=True score=1.000 latency=26.01s cache=False
+[164/180] strong code_15 repeat=2 pass=True score=1.000 latency=22.11s cache=False
+[165/180] strong digest_15 repeat=2 pass=False score=0.950 latency=6.15s cache=False
+[166/180] strong math_16 repeat=2 pass=True score=1.000 latency=19.98s cache=False
+[167/180] strong code_16 repeat=2 pass=True score=1.000 latency=34.40s cache=False
+[168/180] strong digest_16 repeat=2 pass=True score=1.000 latency=5.90s cache=False
+[169/180] strong math_17 repeat=2 pass=True score=1.000 latency=115.28s cache=False
+[170/180] strong code_17 repeat=2 pass=True score=1.000 latency=38.72s cache=False
+[171/180] strong digest_17 repeat=2 pass=False score=0.952 latency=8.20s cache=False
+[172/180] strong math_18 repeat=2 pass=False score=0.000 latency=46.44s cache=False
+[173/180] strong code_18 repeat=2 pass=False score=0.600 latency=21.17s cache=False
+[174/180] strong digest_18 repeat=2 pass=False score=0.952 latency=6.87s cache=False
+[175/180] strong math_19 repeat=2 pass=False score=0.000 latency=41.82s cache=False
+[176/180] strong code_19 repeat=2 pass=True score=1.000 latency=16.83s cache=False
+[177/180] strong digest_19 repeat=2 pass=False score=0.955 latency=6.79s cache=False
+[178/180] strong math_20 repeat=2 pass=True score=1.000 latency=32.65s cache=False
+[179/180] strong code_20 repeat=2 pass=True score=1.000 latency=50.64s cache=False
+[180/180] strong digest_20 repeat=2 pass=False score=0.955 latency=6.39s cache=False
+Results: /workspace/experiments/eval-harness/results/exp1-strong-sampled
+Passed 136/180

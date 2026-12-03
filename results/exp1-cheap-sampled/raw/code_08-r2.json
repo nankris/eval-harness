@@ -1,0 +1,66 @@
+{
+  "key": "11eaeed3879d0315ddaac61337755a7d0b3b1a96285ace2aca3cc374c95f32fe",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "Implement the specified Python function. Handle all edge cases in the contract.\nSignature: window_peaks(values, width)\nDocstring: Return the maximum of every contiguous window of size width. If width <= 0 or width > len(values), return [].\nPublic examples:\nwindow_peaks(*[[1, 4, 2, 3], 2]) == [4, 4, 3]\nwindow_peaks(*[[5, 1, 7], 3]) == [7]\nReturn the complete function in one Python code block. Use only the standard library."
+      }
+    ],
+    "params": {
+      "temperature": 0.7,
+      "seed": 20261111,
+      "max_tokens": 600,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```python\ndef window_peaks(values, width):\n    if width <= 0 or width > len(values):\n        return []\n    \n    result = []\n    for i in range(len(values) - width + 1):\n        result.append(values[i:i+width])\n    \n    return result\n```"
+        }
+      }
+    ],
+    "created": 1794248230,
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 61,
+      "prompt_tokens": 147,
+      "total_tokens": 208,
+      "prompt_tokens_details": {
+        "cached_tokens": 146
+      }
+    },
+    "id": "chatcmpl-j95N8zOoVAjNGXFN8Qum2ZFilnxfO3Cv",
+    "timings": {
+      "cache_n": 146,
+      "prompt_n": 1,
+      "prompt_ms": 29.418,
+      "prompt_per_token_ms": 29.418,
+      "prompt_per_second": 33.992793527772115,
+      "predicted_n": 61,
+      "predicted_ms": 1650.091,
+      "predicted_per_token_ms": 27.501516666666664,
+      "predicted_per_second": 36.36163096459529
+    }
+  },
+  "output": "```python\ndef window_peaks(values, width):\n    if width <= 0 or width > len(values):\n        return []\n    \n    result = []\n    for i in range(len(values) - width + 1):\n        result.append(values[i:i+width])\n    \n    return result\n```",
+  "latency_s": 1.7546451200032607,
+  "successful_attempt_latency_s": 1.7546442149978247,
+  "attempts": 1,
+  "cache_hit": false
+}

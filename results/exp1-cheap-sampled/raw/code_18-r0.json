@@ -1,0 +1,66 @@
+{
+  "key": "b3e03836f109f4c6154e61a8afc995e5b6d3fb92f96f4b60adec8a74fcca4ba1",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "Implement the specified Python function. Handle all edge cases in the contract.\nSignature: flatten_paths(tree)\nDocstring: Tree is a dict with string keys and integer leaves or nested dicts. Keys contain no dots. Return a dict mapping dot-joined leaf paths to values. Empty nested dicts contribute no entries.\nPublic examples:\nflatten_paths(*[{'a': {'b': 2}, 'c': 3}]) == {'a.b': 2, 'c': 3}\nflatten_paths(*[{'x': 1}]) == {'x': 1}\nReturn the complete function in one Python code block. Use only the standard library."
+      }
+    ],
+    "params": {
+      "temperature": 0.7,
+      "seed": 20261109,
+      "max_tokens": 600,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```python\ndef flatten_paths(tree):\n    def _flatten(path, value, result):\n        # Process each key in the path\n        for key, child in path.items():\n            if isinstance(child, dict):\n                child = _flatten(child, value, result)\n            else:\n                child = value\n            result[key] = child\n\n    result = {}\n    _flatten(tree, {}, result)\n    return result\n```"
+        }
+      }
+    ],
+    "created": 1794247913,
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 87,
+      "prompt_tokens": 160,
+      "total_tokens": 247,
+      "prompt_tokens_details": {
+        "cached_tokens": 159
+      }
+    },
+    "id": "chatcmpl-MyWhjkUObXszivmIR3qZWXpjSujH19SG",
+    "timings": {
+      "cache_n": 159,
+      "prompt_n": 1,
+      "prompt_ms": 35.698,
+      "prompt_per_token_ms": 35.698,
+      "prompt_per_second": 28.012773824864137,
+      "predicted_n": 87,
+      "predicted_ms": 2502.282,
+      "predicted_per_token_ms": 29.096302325581398,
+      "predicted_per_second": 34.368628316073085
+    }
+  },
+  "output": "```python\ndef flatten_paths(tree):\n    def _flatten(path, value, result):\n        # Process each key in the path\n        for key, child in path.items():\n            if isinstance(child, dict):\n                child = _flatten(child, value, result)\n            else:\n                child = value\n            result[key] = child\n\n    result = {}\n    _flatten(tree, {}, result)\n    return result\n```",
+  "latency_s": 2.5720623989982414,
+  "successful_attempt_latency_s": 2.5720612700024503,
+  "attempts": 1,
+  "cache_hit": false
+}

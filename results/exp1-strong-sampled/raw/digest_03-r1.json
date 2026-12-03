@@ -1,0 +1,63 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "f7b22ecc9a25016e8a941a4ec258b20cad6904b068ad3c074cee6729a23c4280",
+  "latency_s": 6.761725394004316,
+  "output": "{\n  \"title\": \"Robotics Updates Today\",\n  \"bullets\": [\n    \"Juniper tested 6 warehouse robots in supervised trial with Kite's safety checklist\",\n    \"Lumen opened robotics museum; Kite's checklist supports 6 robot operations\"\n  ]\n}",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "messages": [
+      {
+        "content": "Solve the task carefully and follow the output requirements.",
+        "role": "system"
+      },
+      {
+        "content": "Write a concise daily digest for the robotics desk desk. Use the supplied fictional facts.\nFictional news items:\nJuniper tested 6 warehouse robots in a supervised trial.\nKite released a robot safety checklist.\nLumen opened a robotics museum exhibition.\nMica announced a new office lease.\nConstraints (all required):\nUse exactly the keys \"title\" and \"bullets\". The title must be a nonempty string; bullets must be an array of nonempty strings.\nExactly 2 bullets; each at most 10 whitespace-separated words.\nTitle at most 30 characters, including spaces.\nMention all of these whole terms in the bullets (case-insensitive): Juniper, 6, Kite.\nDo not mention any of these whole terms anywhere in title or bullets (case-insensitive): Mica.\nReturn only the JSON object, without Markdown fences or commentary.",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "params": {
+      "max_tokens": 500,
+      "seed": 20261110,
+      "temperature": 0.7
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "{\n  \"title\": \"Robotics Updates Today\",\n  \"bullets\": [\n    \"Juniper tested 6 warehouse robots in supervised trial with Kite's safety checklist\",\n    \"Lumen opened robotics museum; Kite's checklist supports 6 robot operations\"\n  ]\n}",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794258539,
+    "id": "chatcmpl-lUYBm2bhnhOkfeaviwOoqtneAiyStIb4",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 19,
+      "predicted_ms": 5427.454,
+      "predicted_n": 58,
+      "predicted_per_second": 10.502161787092069,
+      "predicted_per_token_ms": 95.21849122807016,
+      "prompt_ms": 1298.905,
+      "prompt_n": 183,
+      "prompt_per_second": 140.88790173261324,
+      "prompt_per_token_ms": 7.0978415300546445
+    },
+    "usage": {
+      "completion_tokens": 58,
+      "prompt_tokens": 202,
+      "prompt_tokens_details": {
+        "cached_tokens": 19
+      },
+      "total_tokens": 260
+    }
+  },
+  "successful_attempt_latency_s": 6.761724536001566
+}

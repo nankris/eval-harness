@@ -1,0 +1,66 @@
+{
+  "key": "9405915d58439ca9d972cf0cf8d32b819d2eb94c8b925e3855a3d78f77b19269",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "A tool license costs 180 credits annually or 19 credits per month. A team needs 8 licenses for exactly 9 months. Annual licenses cannot be prorated. What is the minimum total cost?\nFinish with a line: Answer: <number> (decimal, no units)."
+      }
+    ],
+    "params": {
+      "temperature": 0.7,
+      "seed": 20261111,
+      "max_tokens": 400,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Answer: 180.00 (decimal, no units)."
+        }
+      }
+    ],
+    "created": 1794248565,
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 16,
+      "prompt_tokens": 89,
+      "total_tokens": 105,
+      "prompt_tokens_details": {
+        "cached_tokens": 88
+      }
+    },
+    "id": "chatcmpl-W0ev6YpBdZ5UnU6IvebwUqjmRfPjHwAb",
+    "timings": {
+      "cache_n": 88,
+      "prompt_n": 1,
+      "prompt_ms": 38.033,
+      "prompt_per_token_ms": 38.033,
+      "prompt_per_second": 26.29295611705624,
+      "predicted_n": 16,
+      "predicted_ms": 486.477,
+      "predicted_per_token_ms": 32.431799999999996,
+      "predicted_per_second": 30.83393459505794
+    }
+  },
+  "output": "Answer: 180.00 (decimal, no units).",
+  "latency_s": 0.581425593001768,
+  "successful_attempt_latency_s": 0.581424509997305,
+  "attempts": 1,
+  "cache_hit": false
+}

@@ -1,0 +1,63 @@
+{
+  "key": "f3eaa911908debe08908affb5d6ed335df31abcad6e743b4d44f0526292f7276",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "Implement the specified Python function. Handle all edge cases in the contract.\nSignature: version_compare(left, right)\nDocstring: Versions contain nonnegative decimal components separated by dots. Compare numerically, padding missing trailing components with zeros. Return -1, 0, or 1.\nPublic examples:\nversion_compare(*['1.2', '1.10']) == -1\nversion_compare(*['2.0', '2']) == 0\nReturn the complete function in one Python code block. Use only the standard library."
+      }
+    ],
+    "params": {
+      "temperature": 0.7,
+      "seed": 20261111,
+      "max_tokens": 600
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```python\ndef version_compare(left, right):\n    \"\"\"\n    Compare two version strings numerically.\n    \n    Versions contain nonnegative decimal components separated by dots.\n    Missing trailing components are padded with zeros.\n    Return -1 if left < right, 0 if left == right, 1 if left > right.\n    \n    Args:\n        left: String representing the first version\n        right: String representing the second version\n        \n    Returns:\n        -1 if left < right, 0 if left == right, 1 if left > right\n    \"\"\"\n    def parse_version(version_str):\n        # Split by dots and convert to integers, padding missing parts with 0\n        components = version_str.split('.')\n        parsed = []\n        for component in components:\n            if component.isdigit():\n                parsed.append(int(component))\n            else:\n                # Should not happen with valid input, but handle just in case\n                parsed.append(0)\n        # Pad to ensure equal length (longer version has trailing zeros)\n        max_len = max(len(parsed), len(parse_version(right)))\n        return [parsed[i] if i < len(parsed) else 0 for i in range(max_len)]\n    \n    left_components = parse_version(left)\n    right_components = parse_version(right)\n    \n    # Compare component by component\n    for i in range(len(left_components)):\n        if left_components[i] < right_components[i]:\n            return -1\n        elif left_components[i] > right_components[i]:\n            return 1\n    \n    # All components are equal\n    return 0\n```"
+        }
+      }
+    ],
+    "created": 1794260876,
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 319,
+      "prompt_tokens": 133,
+      "total_tokens": 452,
+      "prompt_tokens_details": {
+        "cached_tokens": 132
+      }
+    },
+    "id": "chatcmpl-xSchOQMf3UVrvvubvcyfAJkeK3DMxCsI",
+    "timings": {
+      "cache_n": 132,
+      "prompt_n": 1,
+      "prompt_ms": 86.592,
+      "prompt_per_token_ms": 86.592,
+      "prompt_per_second": 11.548410938654841,
+      "predicted_n": 319,
+      "predicted_ms": 29168.71,
+      "predicted_per_token_ms": 91.72550314465408,
+      "predicted_per_second": 10.902093373344245
+    }
+  },
+  "output": "```python\ndef version_compare(left, right):\n    \"\"\"\n    Compare two version strings numerically.\n    \n    Versions contain nonnegative decimal components separated by dots.\n    Missing trailing components are padded with zeros.\n    Return -1 if left < right, 0 if left == right, 1 if left > right.\n    \n    Args:\n        left: String representing the first version\n        right: String representing the second version\n        \n    Returns:\n        -1 if left < right, 0 if left == right, 1 if left > right\n    \"\"\"\n    def parse_version(version_str):\n        # Split by dots and convert to integers, padding missing parts with 0\n        components = version_str.split('.')\n        parsed = []\n        for component in components:\n            if component.isdigit():\n                parsed.append(int(component))\n            else:\n                # Should not happen with valid input, but handle just in case\n                parsed.append(0)\n        # Pad to ensure equal length (longer version has trailing zeros)\n        max_len = max(len(parsed), len(parse_version(right)))\n        return [parsed[i] if i < len(parsed) else 0 for i in range(max_len)]\n    \n    left_components = parse_version(left)\n    right_components = parse_version(right)\n    \n    # Compare component by component\n    for i in range(len(left_components)):\n        if left_components[i] < right_components[i]:\n            return -1\n        elif left_components[i] > right_components[i]:\n            return 1\n    \n    # All components are equal\n    return 0\n```",
+  "latency_s": 29.34780327000044,
+  "successful_attempt_latency_s": 29.347800980998727,
+  "attempts": 1,
+  "cache_hit": false
+}

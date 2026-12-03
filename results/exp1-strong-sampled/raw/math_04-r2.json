@@ -1,0 +1,63 @@
+{
+  "key": "f1ed4e6ae37365500df18052ebbd2d26d15a1a24d2d34d7c1ef0f5f7631c7a2a",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "A bot scans 135 pages in 9 minutes at a constant rate. How many pages does it scan in 14 minutes?\nFinish with a line: Answer: <number> (decimal, no units)."
+      }
+    ],
+    "params": {
+      "temperature": 0.7,
+      "seed": 20261111,
+      "max_tokens": 400
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "We are given that a bot scans 135 pages in 9 minutes at a constant rate. We want to find how many pages it scans in 14 minutes.\n\n### Step 1: Find the scanning rate (pages per minute)\n$$\n\\text{Rate} = \\frac{135 \\text{ pages}}{9 \\text{ minutes}} = 15 \\text{ pages per minute}\n$$\n\n### Step 2: Multiply the rate by 14 minutes\n$$\n15 \\times 14 = 210 \\text{ pages}\n$$\n\nAnswer: 210"
+        }
+      }
+    ],
+    "created": 1794260590,
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 131,
+      "prompt_tokens": 69,
+      "total_tokens": 200,
+      "prompt_tokens_details": {
+        "cached_tokens": 19
+      }
+    },
+    "id": "chatcmpl-Jjuj562xC0ZEFmoJeRauygKI4DPHVL9s",
+    "timings": {
+      "cache_n": 19,
+      "prompt_n": 50,
+      "prompt_ms": 532.915,
+      "prompt_per_token_ms": 10.658299999999999,
+      "prompt_per_second": 93.82359288066577,
+      "predicted_n": 131,
+      "predicted_ms": 15359.297,
+      "predicted_per_token_ms": 118.14843846153846,
+      "predicted_per_second": 8.46392904571088
+    }
+  },
+  "output": "We are given that a bot scans 135 pages in 9 minutes at a constant rate. We want to find how many pages it scans in 14 minutes.\n\n### Step 1: Find the scanning rate (pages per minute)\n$$\n\\text{Rate} = \\frac{135 \\text{ pages}}{9 \\text{ minutes}} = 15 \\text{ pages per minute}\n$$\n\n### Step 2: Multiply the rate by 14 minutes\n$$\n15 \\times 14 = 210 \\text{ pages}\n$$\n\nAnswer: 210",
+  "latency_s": 15.929252260000794,
+  "successful_attempt_latency_s": 15.92925057100365,
+  "attempts": 1,
+  "cache_hit": false
+}

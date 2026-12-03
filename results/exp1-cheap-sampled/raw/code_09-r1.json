@@ -1,0 +1,66 @@
+{
+  "key": "6e62d743e0f011aaf80cd042b94c1b47f6d95d1a168c86566424277eb002e3b8",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "Implement the specified Python function. Handle all edge cases in the contract.\nSignature: version_compare(left, right)\nDocstring: Versions contain nonnegative decimal components separated by dots. Compare numerically, padding missing trailing components with zeros. Return -1, 0, or 1.\nPublic examples:\nversion_compare(*['1.2', '1.10']) == -1\nversion_compare(*['2.0', '2']) == 0\nReturn the complete function in one Python code block. Use only the standard library."
+      }
+    ],
+    "params": {
+      "temperature": 0.7,
+      "seed": 20261110,
+      "max_tokens": 600,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```python\ndef version_compare(left, right):\n    # Handle empty strings\n    if not left or not right:\n        return 0\n    \n    # Convert both to strings\n    left_str = str(left)\n    right_str = str(right)\n    \n    # Compare as a numerical value, padding with zeros\n    left_num = int(left_str)\n    right_num = int(right_str)\n    \n    if left_num < right_num:\n        return -1\n    elif left_num > right_num:\n        return 1\n    else:\n        return 0\n```"
+        }
+      }
+    ],
+    "created": 1794248020,
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 116,
+      "prompt_tokens": 137,
+      "total_tokens": 253,
+      "prompt_tokens_details": {
+        "cached_tokens": 136
+      }
+    },
+    "id": "chatcmpl-RekxfvGjE1J3JVvTN9GsatXVvC1fjP1R",
+    "timings": {
+      "cache_n": 136,
+      "prompt_n": 1,
+      "prompt_ms": 35.242,
+      "prompt_per_token_ms": 35.242,
+      "prompt_per_second": 28.375234095681293,
+      "predicted_n": 116,
+      "predicted_ms": 3714.535,
+      "predicted_per_token_ms": 32.300304347826085,
+      "predicted_per_second": 30.959460605432447
+    }
+  },
+  "output": "```python\ndef version_compare(left, right):\n    # Handle empty strings\n    if not left or not right:\n        return 0\n    \n    # Convert both to strings\n    left_str = str(left)\n    right_str = str(right)\n    \n    # Compare as a numerical value, padding with zeros\n    left_num = int(left_str)\n    right_num = int(right_str)\n    \n    if left_num < right_num:\n        return -1\n    elif left_num > right_num:\n        return 1\n    else:\n        return 0\n```",
+  "latency_s": 4.665674963995116,
+  "successful_attempt_latency_s": 4.665673937997781,
+  "attempts": 1,
+  "cache_hit": false
+}

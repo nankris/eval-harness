@@ -1,0 +1,66 @@
+{
+  "key": "eb458dee71652e67bddeb7055a6e3b8ce0af5fc1621b9b0bacadd3bdb2ec968e",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "A bot scans 135 pages in 9 minutes at a constant rate. How many pages does it scan in 14 minutes?\nFinish with a line: Answer: <number> (decimal, no units)."
+      }
+    ],
+    "params": {
+      "temperature": 0.0,
+      "seed": 20261109,
+      "max_tokens": 400,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Answer: 135.00 (decimal, no units)"
+        }
+      }
+    ],
+    "created": 1794247553,
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 16,
+      "prompt_tokens": 73,
+      "total_tokens": 89,
+      "prompt_tokens_details": {
+        "cached_tokens": 19
+      }
+    },
+    "id": "chatcmpl-mDBVm5GZOEhKuL79lJ27xsOiNHDLoh6k",
+    "timings": {
+      "cache_n": 19,
+      "prompt_n": 54,
+      "prompt_ms": 222.571,
+      "prompt_per_token_ms": 4.121685185185185,
+      "prompt_per_second": 242.61920915123716,
+      "predicted_n": 16,
+      "predicted_ms": 472.945,
+      "predicted_per_token_ms": 31.529666666666667,
+      "predicted_per_second": 31.716161498694348
+    }
+  },
+  "output": "Answer: 135.00 (decimal, no units)",
+  "latency_s": 0.7275112869974691,
+  "successful_attempt_latency_s": 0.7275107769964961,
+  "attempts": 1,
+  "cache_hit": false
+}

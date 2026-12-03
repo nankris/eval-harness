@@ -1,0 +1,63 @@
+{
+  "key": "26d5ec98a3691f49b088a3c5caf8bb7a8ff47fff4863908647f99e513a7fcf8b",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "Write a concise daily digest for the morning lab notes desk. Use the supplied fictional facts.\nFictional news items:\nAster released a tiny language model with 12 supported languages.\nBirch opened 3 regional data centers for researchers.\nCobalt cut inference latency by 18 percent in its internal benchmark.\nDune announced a gaming headset; omit this consumer item.\nConstraints (all required):\nUse exactly the keys \"title\" and \"bullets\". The title must be a nonempty string; bullets must be an array of nonempty strings.\nExactly 2 bullets; each at most 12 whitespace-separated words.\nTitle at most 40 characters, including spaces.\nMention all of these whole terms in the bullets (case-insensitive): Aster, 12, Birch, 3.\nDo not mention any of these whole terms anywhere in title or bullets (case-insensitive): Dune.\nReturn only the JSON object, without Markdown fences or commentary."
+      }
+    ],
+    "params": {
+      "temperature": 0.7,
+      "seed": 20261111,
+      "max_tokens": 500
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"title\": \"AI & Data Center Updates\",\n  \"bullets\": [\n    \"Aster launched a model with 12 languages supported, boosting multilingual access.\",\n    \"Birch opened 3 regional data centers to serve researchers globally.\"\n  ]\n}"
+        }
+      }
+    ],
+    "created": 1794260334,
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 57,
+      "prompt_tokens": 223,
+      "total_tokens": 280,
+      "prompt_tokens_details": {
+        "cached_tokens": 19
+      }
+    },
+    "id": "chatcmpl-CW4qubTZz3RfYpf4kY0B7fnFkzdXW2fd",
+    "timings": {
+      "cache_n": 19,
+      "prompt_n": 204,
+      "prompt_ms": 1403.915,
+      "prompt_per_token_ms": 6.881936274509804,
+      "prompt_per_second": 145.3079424324122,
+      "predicted_n": 57,
+      "predicted_ms": 5444.436,
+      "predicted_per_token_ms": 97.22207142857143,
+      "predicted_per_second": 10.2857302390918
+    }
+  },
+  "output": "{\n  \"title\": \"AI & Data Center Updates\",\n  \"bullets\": [\n    \"Aster launched a model with 12 languages supported, boosting multilingual access.\",\n    \"Birch opened 3 regional data centers to serve researchers globally.\"\n  ]\n}",
+  "latency_s": 6.883349325995368,
+  "successful_attempt_latency_s": 6.883348451003258,
+  "attempts": 1,
+  "cache_hit": false
+}

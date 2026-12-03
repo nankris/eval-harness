@@ -1,0 +1,29 @@
+{
+  "run_id": "7346b34f3ad7d3cb",
+  "config": {
+    "model": "strong",
+    "backend": {
+      "base_url": "http://127.0.0.1:8082/v1",
+      "model": "../../_models/qwen3-4b-2507-q4km.gguf"
+    },
+    "repeats": 1,
+    "temperature": 0.7,
+    "seed": 20261109,
+    "task_ids": [
+      "math_01",
+      "code_01",
+      "digest_01"
+    ],
+    "suite_hash": "d89fc1cf5e27c0d7d02dbd67f898ffe50fe9067e422a745549e933cd70306240",
+    "max_tokens": {
+      "math": 400,
+      "code": 600,
+      "digest": 500
+    }
+  },
+  "started_at": "2026-11-09T17:55:56.724901+00:00",
+  "complete": true,
+  "expected_rows": 3,
+  "smoke": true,
+  "finished_at": "2026-11-09T17:55:56.750033+00:00"
+}

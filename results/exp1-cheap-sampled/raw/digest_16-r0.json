@@ -1,0 +1,66 @@
+{
+  "key": "7986968feafba68ab7063c7976a4519179b8adde32021f4b21ba75ef3089793e",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "Write a concise daily digest for the database reliability desk. Use the supplied fictional facts.\nFictional news items:\nYucca validated 7 restore drills.\nZinnia fixed transaction replay ordering.\nAcorn reduced replica lag to 4 seconds.\nBay added checksums to snapshots.\nClover published an unrelated hiring plan.\nDogwood withdrew a performance graph.\nElder scheduled a user forum.\nConstraints (all required):\nUse exactly the keys \"title\" and \"bullets\". The title must be a nonempty string; bullets must be an array of nonempty strings.\nExactly 4 bullets; each at most 7 whitespace-separated words.\nTitle at most 28 characters, including spaces.\nMention all of these whole terms in the bullets (case-insensitive): Yucca, 7, Zinnia, Acorn, 4, Bay.\nDo not mention any of these whole terms anywhere in title or bullets (case-insensitive): Clover, Dogwood, Elder.\nBullet order: bullet 1 must mention Yucca; bullet 2 must mention Zinnia; bullet 3 must mention Acorn; bullet 4 must mention Bay.\nTitle must start with the exact case-sensitive prefix \"Brief:\".\nReturn only the JSON object, without Markdown fences or commentary."
+      }
+    ],
+    "params": {
+      "temperature": 0.7,
+      "seed": 20261109,
+      "max_tokens": 500,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```json\n{\n  \"Brief:\" : [\n    \"Yucca validated 7 restore drills\",\n    \"Zinnia fixed transaction replay ordering\",\n    \"Acorn reduced replica lag to 4 seconds\",\n    \"Bay added checksums to snapshots\"\n  ]\n}\n```"
+        }
+      }
+    ],
+    "created": 1794247907,
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 57,
+      "prompt_tokens": 288,
+      "total_tokens": 345,
+      "prompt_tokens_details": {
+        "cached_tokens": 287
+      }
+    },
+    "id": "chatcmpl-VtW9QUz1L8gvEncXEDvG6EZ6nKidoHny",
+    "timings": {
+      "cache_n": 287,
+      "prompt_n": 1,
+      "prompt_ms": 41.431,
+      "prompt_per_token_ms": 41.431,
+      "prompt_per_second": 24.136516135261036,
+      "predicted_n": 57,
+      "predicted_ms": 1873.184,
+      "predicted_per_token_ms": 33.449714285714286,
+      "predicted_per_second": 29.89562157268053
+    }
+  },
+  "output": "```json\n{\n  \"Brief:\" : [\n    \"Yucca validated 7 restore drills\",\n    \"Zinnia fixed transaction replay ordering\",\n    \"Acorn reduced replica lag to 4 seconds\",\n    \"Bay added checksums to snapshots\"\n  ]\n}\n```",
+  "latency_s": 1.9608998959956807,
+  "successful_attempt_latency_s": 1.9608994539958076,
+  "attempts": 1,
+  "cache_hit": false
+}

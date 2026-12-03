@@ -1,0 +1,63 @@
+{
+  "key": "61f344d4db7b434206f9f25960c1d6bec7a7bb106d642ea4719bda97b3bccf08",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "A database has 5000 records. On day 1, 12% are deleted and 300 new records are added. On day 2, 10% of the resulting records are deleted and 170 new records are added. How many records remain?\nFinish with a line: Answer: <number> (decimal, no units)."
+      }
+    ],
+    "params": {
+      "temperature": 0.0,
+      "seed": 20261109,
+      "max_tokens": 400
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "We are given a database that starts with **5000 records**.\n\n---\n\n### **Day 1:**\n- 12% are deleted.\n- Then 300 new records are added.\n\n**Step 1: Delete 12% of 5000**\n\n$$\n12\\% \\text{ of } 5000 = 0.12 \\times 5000 = 600\n$$\n\nSo, records after deletion:\n\n$$\n5000 - 600 = 4400\n$$\n\n**Step 2: Add 300 new records**\n\n$$\n4400 + 300 = 4700\n$$\n\nSo, at the end of Day 1: **4700 records**\n\n---\n\n### **Day 2:**\n- 10% of the current records are deleted.\n- Then 170 new records are added.\n\n**Step 1: Delete 10% of 4700**\n\n$$\n10\\% \\text{ of } 4700 = 0.10 \\times 4700 = 470\n$$\n\nRecords after deletion:\n\n$$\n4700 - 470 = 4230\n$$\n\n**Step 2: Add 170 new records**\n\n$$\n4230 + 170 = 4400\n$$\n\n---\n\nAnswer: 4400"
+        }
+      }
+    ],
+    "created": 1794249819,
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 324,
+      "prompt_tokens": 101,
+      "total_tokens": 425,
+      "prompt_tokens_details": {
+        "cached_tokens": 19
+      }
+    },
+    "id": "chatcmpl-PjH8rWckIC65g0zhYieBicWfOtXn4psT",
+    "timings": {
+      "cache_n": 19,
+      "prompt_n": 82,
+      "prompt_ms": 1307.094,
+      "prompt_per_token_ms": 15.940170731707317,
+      "prompt_per_second": 62.73458527083744,
+      "predicted_n": 324,
+      "predicted_ms": 53404.436,
+      "predicted_per_token_ms": 165.33881114551085,
+      "predicted_per_second": 6.048186708684649
+    }
+  },
+  "output": "We are given a database that starts with **5000 records**.\n\n---\n\n### **Day 1:**\n- 12% are deleted.\n- Then 300 new records are added.\n\n**Step 1: Delete 12% of 5000**\n\n$$\n12\\% \\text{ of } 5000 = 0.12 \\times 5000 = 600\n$$\n\nSo, records after deletion:\n\n$$\n5000 - 600 = 4400\n$$\n\n**Step 2: Add 300 new records**\n\n$$\n4400 + 300 = 4700\n$$\n\nSo, at the end of Day 1: **4700 records**\n\n---\n\n### **Day 2:**\n- 10% of the current records are deleted.\n- Then 170 new records are added.\n\n**Step 1: Delete 10% of 4700**\n\n$$\n10\\% \\text{ of } 4700 = 0.10 \\times 4700 = 470\n$$\n\nRecords after deletion:\n\n$$\n4700 - 470 = 4230\n$$\n\n**Step 2: Add 170 new records**\n\n$$\n4230 + 170 = 4400\n$$\n\n---\n\nAnswer: 4400",
+  "latency_s": 54.75495072099875,
+  "successful_attempt_latency_s": 54.75495034800406,
+  "attempts": 1,
+  "cache_hit": false
+}

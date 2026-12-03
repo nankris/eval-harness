@@ -1,0 +1,63 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "b40698b2dfe87d021332b5937ae945673b2afd7c7389039b0373e9d2b11e57f4",
+  "latency_s": 35.594893674999184,
+  "output": "We are given:\n\n- 80 easy tasks, passed by 75%\n- 40 hard tasks, passed by 30%\n\nWe need to find the **percentage of all tasks** that the model passes.\n\n---\n\n**Step 1: Total number of tasks**\n\nTotal tasks = 80 (easy) + 40 (hard) = 120\n\n---\n\n**Step 2: Number of tasks passed**\n\n- Easy tasks passed = 75% of 80 =  \n  $ 0.75 \\times 80 = 60 $\n\n- Hard tasks passed = 30% of 40 =  \n  $ 0.30 \\times 40 = 12 $\n\n- Total passed = 60 + 12 = 72\n\n---\n\n**Step 3: Percentage of all tasks passed**\n\n$ \\frac{72}{120} \\times 100 = 0.6 \\times 100 = 60\\% $\n\nAnswer: 60",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "messages": [
+      {
+        "content": "Solve the task carefully and follow the output requirements.",
+        "role": "system"
+      },
+      {
+        "content": "A test set has 80 easy tasks and 40 hard tasks. A model passes 75% of easy tasks and 30% of hard tasks. What percentage of all tasks does it pass?\nFinish with a line: Answer: <number> (decimal, no units).",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "params": {
+      "max_tokens": 400,
+      "seed": 20261109,
+      "temperature": 0.7
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "We are given:\n\n- 80 easy tasks, passed by 75%\n- 40 hard tasks, passed by 30%\n\nWe need to find the **percentage of all tasks** that the model passes.\n\n---\n\n**Step 1: Total number of tasks**\n\nTotal tasks = 80 (easy) + 40 (hard) = 120\n\n---\n\n**Step 2: Number of tasks passed**\n\n- Easy tasks passed = 75% of 80 =  \n  $ 0.75 \\times 80 = 60 $\n\n- Hard tasks passed = 30% of 40 =  \n  $ 0.30 \\times 40 = 12 $\n\n- Total passed = 60 + 12 = 72\n\n---\n\n**Step 3: Percentage of all tasks passed**\n\n$ \\frac{72}{120} \\times 100 = 0.6 \\times 100 = 60\\% $\n\nAnswer: 60",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794254038,
+    "id": "chatcmpl-4ILspuxcWHVe7BeVNS7eqvuqXry23Jqa",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 19,
+      "predicted_ms": 34355.129,
+      "predicted_n": 223,
+      "predicted_per_second": 6.46191722930221,
+      "predicted_per_token_ms": 154.75283333333334,
+      "prompt_ms": 1201.162,
+      "prompt_n": 65,
+      "prompt_per_second": 54.11426601907153,
+      "prompt_per_token_ms": 18.479415384615386
+    },
+    "usage": {
+      "completion_tokens": 223,
+      "prompt_tokens": 84,
+      "prompt_tokens_details": {
+        "cached_tokens": 19
+      },
+      "total_tokens": 307
+    }
+  },
+  "successful_attempt_latency_s": 35.59489273899817
+}

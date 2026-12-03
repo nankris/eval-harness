@@ -1,0 +1,66 @@
+{
+  "key": "5563bc31041fdeca34836724f73cce650191accf52bfe54f0332ebc341aa8e94",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "Write a concise daily digest for the chip lab report desk. Use the supplied fictional facts.\nFictional news items:\nPrism measured 22 watts on its prototype accelerator.\nQuill shared thermal testing procedures.\nReed shipped 7 engineering samples.\nSpruce projected sales without evidence; exclude the projection.\nThistle opened a staff cafeteria.\nConstraints (all required):\nUse exactly the keys \"title\" and \"bullets\". The title must be a nonempty string; bullets must be an array of nonempty strings.\nExactly 3 bullets; each at most 7 whitespace-separated words.\nTitle at most 30 characters, including spaces.\nMention all of these whole terms in the bullets (case-insensitive): Prism, 22, Quill, Reed, 7.\nDo not mention any of these whole terms anywhere in title or bullets (case-insensitive): Spruce, Thistle.\nBullet order: bullet 1 must mention Prism; bullet 2 must mention Quill; bullet 3 must mention Reed.\nReturn only the JSON object, without Markdown fences or commentary."
+      }
+    ],
+    "params": {
+      "temperature": 0.7,
+      "seed": 20261109,
+      "max_tokens": 500,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```json\n{\n  \"title\": \"Daily Lab Report\",\n  \"bullets\": [\n    \"Prism measured 22 watts on its prototype accelerator.\",\n    \"Quill shared thermal testing procedures.\",\n    \"Reed shipped 7 engineering samples.\"\n  ]\n}\n```"
+        }
+      }
+    ],
+    "created": 1794247838,
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 57,
+      "prompt_tokens": 248,
+      "total_tokens": 305,
+      "prompt_tokens_details": {
+        "cached_tokens": 247
+      }
+    },
+    "id": "chatcmpl-L7tGym0PIclAJmkkWpPf8SLABcbpH6V4",
+    "timings": {
+      "cache_n": 247,
+      "prompt_n": 1,
+      "prompt_ms": 122.767,
+      "prompt_per_token_ms": 122.767,
+      "prompt_per_second": 8.14551141593425,
+      "predicted_n": 57,
+      "predicted_ms": 3133.098,
+      "predicted_per_token_ms": 55.94817857142857,
+      "predicted_per_second": 17.873682853201526
+    }
+  },
+  "output": "```json\n{\n  \"title\": \"Daily Lab Report\",\n  \"bullets\": [\n    \"Prism measured 22 watts on its prototype accelerator.\",\n    \"Quill shared thermal testing procedures.\",\n    \"Reed shipped 7 engineering samples.\"\n  ]\n}\n```",
+  "latency_s": 3.321816673997091,
+  "successful_attempt_latency_s": 3.321815413000877,
+  "attempts": 1,
+  "cache_hit": false
+}

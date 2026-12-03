@@ -1,0 +1,66 @@
+{
+  "key": "b796e0e5a5486084f99785f7c79978a35a3cfb6c1b7444aa6103f550a75b863d",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "Implement the specified Python function. Handle all edge cases in the contract.\nSignature: version_compare(left, right)\nDocstring: Versions contain nonnegative decimal components separated by dots. Compare numerically, padding missing trailing components with zeros. Return -1, 0, or 1.\nPublic examples:\nversion_compare(*['1.2', '1.10']) == -1\nversion_compare(*['2.0', '2']) == 0\nReturn the complete function in one Python code block. Use only the standard library."
+      }
+    ],
+    "params": {
+      "temperature": 0.7,
+      "seed": 20261111,
+      "max_tokens": 600,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```python\ndef version_compare(left, right):\n    # Convert both strings to version strings with dots for better parsing\n    left_version = left.replace('.', '')\n    right_version = right.replace('.', '')\n    \n    # Compare the left and right versions\n    if left_version < right_version:\n        return -1\n    elif left_version > right_version:\n        return 1\n    else:\n        return 0\n```"
+        }
+      }
+    ],
+    "created": 1794248235,
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 86,
+      "prompt_tokens": 137,
+      "total_tokens": 223,
+      "prompt_tokens_details": {
+        "cached_tokens": 136
+      }
+    },
+    "id": "chatcmpl-suZKKXCgRGNKEljCowR0GWMiW9bVhRUb",
+    "timings": {
+      "cache_n": 136,
+      "prompt_n": 1,
+      "prompt_ms": 26.714,
+      "prompt_per_token_ms": 26.714,
+      "prompt_per_second": 37.433555439095606,
+      "predicted_n": 86,
+      "predicted_ms": 2328.845,
+      "predicted_per_token_ms": 27.398176470588233,
+      "predicted_per_second": 36.49877943787586
+    }
+  },
+  "output": "```python\ndef version_compare(left, right):\n    # Convert both strings to version strings with dots for better parsing\n    left_version = left.replace('.', '')\n    right_version = right.replace('.', '')\n    \n    # Compare the left and right versions\n    if left_version < right_version:\n        return -1\n    elif left_version > right_version:\n        return 1\n    else:\n        return 0\n```",
+  "latency_s": 2.380211165997025,
+  "successful_attempt_latency_s": 2.3802099069944234,
+  "attempts": 1,
+  "cache_hit": false
+}

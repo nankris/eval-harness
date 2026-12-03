@@ -1,0 +1,63 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "afa27329482a8af409189dcced808b65715b84b5dc89b3454004b78c6a023ce7",
+  "latency_s": 6.909417279995978,
+  "output": "{\n  \"title\": \"Open Tools Update\",\n  \"bullets\": [\n    \"Forge released compiler under open license, Grove expanded documentation to 8 languages\",\n    \"Grove updated docs with 8 new language entries; Harbor maintenance scheduled for Friday\"\n  ]\n}",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "messages": [
+      {
+        "content": "Solve the task carefully and follow the output requirements.",
+        "role": "system"
+      },
+      {
+        "content": "Write a concise daily digest for the open tools update desk. Use the supplied fictional facts.\nFictional news items:\nForge published its compiler under an open license.\nGrove added 8 languages to its documentation site.\nHarbor scheduled maintenance for Friday.\nIris teased an unreleased phone case.\nConstraints (all required):\nUse exactly the keys \"title\" and \"bullets\". The title must be a nonempty string; bullets must be an array of nonempty strings.\nExactly 2 bullets; each at most 10 whitespace-separated words.\nTitle at most 32 characters, including spaces.\nMention all of these whole terms in the bullets (case-insensitive): Forge, Grove, 8.\nDo not mention any of these whole terms anywhere in title or bullets (case-insensitive): Iris.\nReturn only the JSON object, without Markdown fences or commentary.",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "params": {
+      "max_tokens": 500,
+      "seed": 20261109,
+      "temperature": 0.0
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "{\n  \"title\": \"Open Tools Update\",\n  \"bullets\": [\n    \"Forge released compiler under open license, Grove expanded documentation to 8 languages\",\n    \"Grove updated docs with 8 new language entries; Harbor maintenance scheduled for Friday\"\n  ]\n}",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794247607,
+    "id": "chatcmpl-5EZOQ5F4RsCczRwWzw4JEtAWw8U5rHr8",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 19,
+      "predicted_ms": 5229.644,
+      "predicted_n": 56,
+      "predicted_per_second": 10.516968267820907,
+      "predicted_per_token_ms": 95.08443636363637,
+      "prompt_ms": 1628.992,
+      "prompt_n": 181,
+      "prompt_per_second": 111.11165677916159,
+      "prompt_per_token_ms": 8.999955801104973
+    },
+    "usage": {
+      "completion_tokens": 56,
+      "prompt_tokens": 200,
+      "prompt_tokens_details": {
+        "cached_tokens": 19
+      },
+      "total_tokens": 256
+    }
+  },
+  "successful_attempt_latency_s": 6.909416259004502
+}

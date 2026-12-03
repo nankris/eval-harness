@@ -1,0 +1,63 @@
+{
+  "key": "1f48850a94365f9eaf21a2186671ec98894e908c7606521bb292836fd2df54b0",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "A store needs to ship 173 sensors in boxes holding at most 12 sensors. Each box costs 7 credits to ship, even when partly full. What is the total shipping cost?\nFinish with a line: Answer: <number> (decimal, no units)."
+      }
+    ],
+    "params": {
+      "temperature": 0.7,
+      "seed": 20261111,
+      "max_tokens": 400
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "We need to ship **173 sensors**, with each box holding **at most 12 sensors**.  \nEach box costs **7 credits**, regardless of how many sensors it contains (even if partly full).\n\n---\n\n### Step 1: Find the minimum number of boxes needed\n\nWe want to minimize the number of boxes to minimize the cost.\n\nEach box can hold up to 12 sensors.\n\nSo, divide the total number of sensors by the capacity:\n\n$$\n\\frac{173}{12} = 14.416\\ldots\n$$\n\nSince we can’t have a fraction of a box, we **round up** to the next whole number:\n\n$$\n\\lceil 14.416 \\rceil = 15 \\text{ boxes}\n$$\n\n---\n\n### Step 2: Calculate total shipping cost\n\nEach box costs 7 credits:\n\n$$\n15 \\times 7 = 105 \\text{ credits}\n$$\n\n---\n\nAnswer: 105"
+        }
+      }
+    ],
+    "created": 1794260958,
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 214,
+      "prompt_tokens": 81,
+      "total_tokens": 295,
+      "prompt_tokens_details": {
+        "cached_tokens": 80
+      }
+    },
+    "id": "chatcmpl-8uWesJJhJsPZJakW6zPv3JlXkGSEL1B1",
+    "timings": {
+      "cache_n": 80,
+      "prompt_n": 1,
+      "prompt_ms": 107.144,
+      "prompt_per_token_ms": 107.144,
+      "prompt_per_second": 9.333233778839691,
+      "predicted_n": 214,
+      "predicted_ms": 21748.699,
+      "predicted_per_token_ms": 102.10656807511738,
+      "predicted_per_second": 9.793689268493715
+    }
+  },
+  "output": "We need to ship **173 sensors**, with each box holding **at most 12 sensors**.  \nEach box costs **7 credits**, regardless of how many sensors it contains (even if partly full).\n\n---\n\n### Step 1: Find the minimum number of boxes needed\n\nWe want to minimize the number of boxes to minimize the cost.\n\nEach box can hold up to 12 sensors.\n\nSo, divide the total number of sensors by the capacity:\n\n$$\n\\frac{173}{12} = 14.416\\ldots\n$$\n\nSince we can’t have a fraction of a box, we **round up** to the next whole number:\n\n$$\n\\lceil 14.416 \\rceil = 15 \\text{ boxes}\n$$\n\n---\n\n### Step 2: Calculate total shipping cost\n\nEach box costs 7 credits:\n\n$$\n15 \\times 7 = 105 \\text{ credits}\n$$\n\n---\n\nAnswer: 105",
+  "latency_s": 22.002804785995977,
+  "successful_attempt_latency_s": 22.002803313000186,
+  "attempts": 1,
+  "cache_hit": false
+}

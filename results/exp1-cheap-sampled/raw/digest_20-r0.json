@@ -1,0 +1,66 @@
+{
+  "key": "81e3f13d7f244026adfaa238116af96a999da49be04be640aed39b6396353bb5",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "Write a concise daily digest for the multimodal research desk. Use the supplied fictional facts.\nFictional news items:\nPalm evaluated 64 paired image and audio clips.\nRowan published modality ablations.\nSycamore found 9 mislabeled clips.\nTupelo corrected the dataset manifest.\nWenge withdrew its leaderboard entry.\nYulan announced a holiday schedule.\nZelkova promoted a souvenir sale.\nAspen released an unrelated travel app.\nConstraints (all required):\nUse exactly the keys \"title\" and \"bullets\". The title must be a nonempty string; bullets must be an array of nonempty strings.\nExactly 4 bullets; each at most 6 whitespace-separated words.\nTitle at most 28 characters, including spaces.\nMention all of these whole terms in the bullets (case-insensitive): Palm, 64, Rowan, Sycamore, 9, Tupelo.\nDo not mention any of these whole terms anywhere in title or bullets (case-insensitive): Wenge, Yulan, Zelkova, Aspen.\nBullet order: bullet 1 must mention Palm; bullet 2 must mention Rowan; bullet 3 must mention Sycamore; bullet 4 must mention Tupelo.\nTitle must start with the exact case-sensitive prefix \"Brief:\".\nReturn only the JSON object, without Markdown fences or commentary."
+      }
+    ],
+    "params": {
+      "temperature": 0.7,
+      "seed": 20261109,
+      "max_tokens": 500,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"title\": \"Brief: Multimodal Research Desk Digest\",\n  \"bullets\": [\n    \"Palm evaluated 64 paired image and audio clips.\",\n    \"Rowan published modality ablations.\",\n    \"Sycamore found 9 mislabeled clips.\",\n    \"Tupelo corrected the dataset manifest.\"\n  ]\n}"
+        }
+      }
+    ],
+    "created": 1794247941,
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 73,
+      "prompt_tokens": 311,
+      "total_tokens": 384,
+      "prompt_tokens_details": {
+        "cached_tokens": 310
+      }
+    },
+    "id": "chatcmpl-eZM5CV7FE2Gr7YrFkTvK9oPjZuowrsT6",
+    "timings": {
+      "cache_n": 310,
+      "prompt_n": 1,
+      "prompt_ms": 36.398,
+      "prompt_per_token_ms": 36.398,
+      "prompt_per_second": 27.47403703500192,
+      "predicted_n": 73,
+      "predicted_ms": 2500.277,
+      "predicted_per_token_ms": 34.72606944444445,
+      "predicted_per_second": 28.796809313528062
+    }
+  },
+  "output": "{\n  \"title\": \"Brief: Multimodal Research Desk Digest\",\n  \"bullets\": [\n    \"Palm evaluated 64 paired image and audio clips.\",\n    \"Rowan published modality ablations.\",\n    \"Sycamore found 9 mislabeled clips.\",\n    \"Tupelo corrected the dataset manifest.\"\n  ]\n}",
+  "latency_s": 2.624486626002181,
+  "successful_attempt_latency_s": 2.624485772001208,
+  "attempts": 1,
+  "cache_hit": false
+}

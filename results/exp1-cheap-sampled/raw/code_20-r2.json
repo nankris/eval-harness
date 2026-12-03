@@ -1,0 +1,66 @@
+{
+  "key": "f76c0e9d29673350e1e6cf8c222107094d2487b261a0db5ccccf605991a96875",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "Implement the specified Python function. Handle all edge cases in the contract.\nSignature: dependency_order(nodes, edges)\nDocstring: Nodes is a list of distinct strings. Edges [a,b] mean a must precede b; endpoints are in nodes. Return a topological ordering, always choosing the lexicographically smallest currently available node. Ignore duplicate edges. Return None on any cycle.\nPublic examples:\ndependency_order(*[['b', 'a', 'c'], [['a', 'c']]]) == ['a', 'b', 'c']\ndependency_order(*[['a', 'b'], [['a', 'b'], ['b', 'a']]]) == None\nReturn the complete function in one Python code block. Use only the standard library."
+      }
+    ],
+    "params": {
+      "temperature": 0.7,
+      "seed": 20261111,
+      "max_tokens": 600,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```python\ndef dependency_order(nodes, edges):\n    # Convert edges to a set for O(1) lookups\n    edge_set = set(edges)\n    \n    # Create a list to hold the result\n    result = []\n    \n    # A list to keep track of available nodes\n    available = nodes.copy()\n    \n    while available:\n        # Find the lexicographically smallest node\n        current_node = min(available)\n        result.append(current_node)\n        # Remove this node from available\n        available.remove(current_node)\n        # Add all edges that start with this node\n        for neighbor in edge_set:\n            if neighbor == current_node:\n                # Skip the same node (edges are unique)\n                continue\n            if neighbor in available:\n                available.remove(neighbor)\n                \n    return result if len(result) == len(nodes) else None\n```"
+        }
+      }
+    ],
+    "created": 1794248585,
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 176,
+      "prompt_tokens": 179,
+      "total_tokens": 355,
+      "prompt_tokens_details": {
+        "cached_tokens": 19
+      }
+    },
+    "id": "chatcmpl-ScIfDSNCXuY84RfeN7qDlMdBfXuhvnr7",
+    "timings": {
+      "cache_n": 19,
+      "prompt_n": 160,
+      "prompt_ms": 530.193,
+      "prompt_per_token_ms": 3.31370625,
+      "prompt_per_second": 301.77690010995997,
+      "predicted_n": 176,
+      "predicted_ms": 5440.736,
+      "predicted_per_token_ms": 31.08992,
+      "predicted_per_second": 32.164765943431185
+    }
+  },
+  "output": "```python\ndef dependency_order(nodes, edges):\n    # Convert edges to a set for O(1) lookups\n    edge_set = set(edges)\n    \n    # Create a list to hold the result\n    result = []\n    \n    # A list to keep track of available nodes\n    available = nodes.copy()\n    \n    while available:\n        # Find the lexicographically smallest node\n        current_node = min(available)\n        result.append(current_node)\n        # Remove this node from available\n        available.remove(current_node)\n        # Add all edges that start with this node\n        for neighbor in edge_set:\n            if neighbor == current_node:\n                # Skip the same node (edges are unique)\n                continue\n            if neighbor in available:\n                available.remove(neighbor)\n                \n    return result if len(result) == len(nodes) else None\n```",
+  "latency_s": 6.075041181997221,
+  "successful_attempt_latency_s": 6.075039794995973,
+  "attempts": 1,
+  "cache_hit": false
+}

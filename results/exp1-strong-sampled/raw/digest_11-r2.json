@@ -1,0 +1,63 @@
+{
+  "key": "f7dfe1f4ea5e5050650ec939d553f9fc51158967fe5e957e0676ca75a4ed9155",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the task carefully and follow the output requirements."
+      },
+      {
+        "role": "user",
+        "content": "Write a concise daily digest for the search quality desk desk. Use the supplied fictional facts.\nFictional news items:\nUlna evaluated retrieval on 160 queries.\nViolet published error annotations.\nWren added language filters.\nXylem retracted its earlier ranking claim.\nYew hosted an investor dinner.\nZinc archived an old benchmark.\nConstraints (all required):\nUse exactly the keys \"title\" and \"bullets\". The title must be a nonempty string; bullets must be an array of nonempty strings.\nExactly 3 bullets; each at most 7 whitespace-separated words.\nTitle at most 32 characters, including spaces.\nMention all of these whole terms in the bullets (case-insensitive): Ulna, 160, Violet, Wren.\nDo not mention any of these whole terms anywhere in title or bullets (case-insensitive): Xylem, Yew, Zinc.\nBullet order: bullet 1 must mention Ulna; bullet 2 must mention Violet; bullet 3 must mention Wren.\nReturn only the JSON object, without Markdown fences or commentary."
+      }
+    ],
+    "params": {
+      "temperature": 0.7,
+      "seed": 20261111,
+      "max_tokens": 500
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"title\": \"Search Quality Updates\",\n  \"bullets\": [\n    \"Ulna evaluated 160 queries\",\n    \"Violet published error annotations\",\n    \"Wren added language filters\"\n  ]\n}"
+        }
+      }
+    ],
+    "created": 1794261008,
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 48,
+      "prompt_tokens": 252,
+      "total_tokens": 300,
+      "prompt_tokens_details": {
+        "cached_tokens": 251
+      }
+    },
+    "id": "chatcmpl-oqDmW3tGtBDqCfMeVn8YMvXVCFPQY9tz",
+    "timings": {
+      "cache_n": 251,
+      "prompt_n": 1,
+      "prompt_ms": 109.491,
+      "prompt_per_token_ms": 109.491,
+      "prompt_per_second": 9.133170762893753,
+      "predicted_n": 48,
+      "predicted_ms": 4376.029,
+      "predicted_per_token_ms": 93.10700000000001,
+      "predicted_per_second": 10.740331017001942
+    }
+  },
+  "output": "{\n  \"title\": \"Search Quality Updates\",\n  \"bullets\": [\n    \"Ulna evaluated 160 queries\",\n    \"Violet published error annotations\",\n    \"Wren added language filters\"\n  ]\n}",
+  "latency_s": 4.593983541002672,
+  "successful_attempt_latency_s": 4.593982598998991,
+  "attempts": 1,
+  "cache_hit": false
+}
