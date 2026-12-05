@@ -1,0 +1,26 @@
+{
+  "notes": [
+    "Wilson intervals on pooled repeat observations are descriptive: repeats of a task are correlated. Per-repeat Wilson intervals are in repeat_summary.csv.",
+    "Mean-score 95% percentile bootstrap resamples tasks as clusters, retaining their repeats; 2000 draws by default, fixed seed 731.",
+    "repeats.png noise band is min/max strict pass rate across T=0.7 repeats; dots are individual repeats (vertically offset to reveal overlap). Existing repeat_score_* fields still describe score variation. Flip rate is the fraction of tasks with any pass/fail change; K=1 is unavailable.",
+    "Cache hits retain original measured inference latency and token usage, not cache lookup costs.",
+    "This handcrafted suite is not a representative random population sample; CIs do not establish external validity."
+  ],
+  "bootstrap_draws": 2000,
+  "bootstrap_seed": 731,
+  "noise_floor": {
+    "temperature": 0.7,
+    "repeat_order": "Ascending repeat ID",
+    "bootstrap": "Resample n tasks with replacement, retaining all repeats per task; average task pass fractions. Percentile 95% interval.",
+    "half_width_pp": "100 * (bootstrap 97.5th percentile - 2.5th percentile) / 2",
+    "spread_pp": "100 * (maximum repeat pass rate - minimum repeat pass rate)",
+    "smallest_change_i_would_trust": "max(spread_pp, 2 * bootstrap_half_width_pp); descriptive heuristic, not a significance test or a CI for a paired model difference",
+    "missing": "Models without T=0.7 observations are unavailable; all observed repeats are used (three in the intended design)."
+  },
+  "runs": [
+    "results/eval-cheap-greedy",
+    "results/eval-strong-greedy",
+    "results/eval-cheap-sampled"
+  ],
+  "smoke": false
+}

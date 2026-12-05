@@ -14,6 +14,6 @@ is involved. References and hidden tests must remain private to verifiers/judge
 reference conditions: use `harness.build_messages`, not the whole task as a prompt.
 
 Hardcoded-public-example negative controls are tested for all 20 code tasks and
-fail hidden grading, enabling later deterministic Exp3 adversarial construction.
+fail hidden grading, enabling later deterministic later experiments adversarial construction.
 Digest references are JSON strings, code references are fenced complete functions,
 and math references include reasoning followed by an `Answer:` line.

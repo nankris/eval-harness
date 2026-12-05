@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Offline exhaustive reference validation, saved for Exp3 ground truth."""
+"""Offline exhaustive reference validation, saved for later experiments ground truth."""
 from harness.results import write_json
 from harness.tasks import ROOT, load_tasks
 from harness.verifiers import verify

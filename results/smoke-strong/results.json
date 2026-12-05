@@ -15,7 +15,7 @@
     "prompt_tokens": 71,
     "completion_tokens": 64,
     "public_tests_pass": null,
-    "raw_output_path": "/workspace/experiments/eval-harness/results/smoke-strong/raw/math_01-r0.json",
+    "raw_output_path": "results/smoke-strong/raw/math_01-r0.json",
     "cache_hit": true,
     "cache_key": "a62307d8000577f4b8c391d8756166e44855df8c9b01bb1a46d0e5f51d828bf7",
     "timings": {
@@ -66,7 +66,7 @@
     "prompt_tokens": 143,
     "completion_tokens": 196,
     "public_tests_pass": true,
-    "raw_output_path": "/workspace/experiments/eval-harness/results/smoke-strong/raw/code_01-r0.json",
+    "raw_output_path": "results/smoke-strong/raw/code_01-r0.json",
     "cache_hit": true,
     "cache_key": "02c9fc2ae9bad76018d7e27172699227a5be74d944c9c06dcf9ca90046540790",
     "timings": {
@@ -127,7 +127,7 @@
     "prompt_tokens": 223,
     "completion_tokens": 65,
     "public_tests_pass": null,
-    "raw_output_path": "/workspace/experiments/eval-harness/results/smoke-strong/raw/digest_01-r0.json",
+    "raw_output_path": "results/smoke-strong/raw/digest_01-r0.json",
     "cache_hit": true,
     "cache_key": "7b82d9ffa70d93d29f54abb86e3374f01ae439d216f2299ce76ee2b4884b78dc",
     "timings": {

@@ -6,7 +6,7 @@ import tempfile
 import unittest
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from analyze_exp1 import read_runs, summarize
+from analyze_eval import read_runs, summarize
 from harness.tasks import ROOT
 
 

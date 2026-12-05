@@ -58,5 +58,5 @@
 [58/60] strong math_20 repeat=0 pass=True score=1.000 latency=54.75s cache=False
 [59/60] strong code_20 repeat=0 pass=False score=0.833 latency=61.08s cache=False
 [60/60] strong digest_20 repeat=0 pass=True score=1.000 latency=17.53s cache=False
-Results: /workspace/experiments/eval-harness/results/exp1-strong-greedy
+Results: results/eval-strong-greedy
 Passed 44/60

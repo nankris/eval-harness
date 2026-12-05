@@ -2,3 +2,13 @@ __pycache__/
 *.pyc
 .scratch/
 .mplconfig/
+.venv/
+rebuilt-analysis/
+rebuilt-charts/
+local-cache.jsonl
+local-smoke/
+local-analysis/
+local-charts/
+local-*-cache.jsonl
+local-cheap-*/
+local-strong-*/

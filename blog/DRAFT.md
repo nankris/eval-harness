@@ -72,7 +72,7 @@ On the 60 greedy tasks, the cheap model passed 13, or 21.7% (95% Wilson CI 13.1%
 
 The cheap model passed 25% of math, 15% of code, and 25% of digest tasks. The strong model passed 90% of math, 75% of code, and 55% of digests.
 
-![Greedy scorecard with Wilson intervals](../charts/exp1-full/headline-t0.png)
+![Greedy scorecard with Wilson intervals](../charts/eval-full/headline-t0.png)
 
 Those intervals are wide because the suite is small. They describe uncertainty over these observed task outcomes, not performance on some universal population of prompts.
 
@@ -80,7 +80,7 @@ Those intervals are wide because the suite is small. They describe uncertainty o
 
 For the cheap model at temperature 0.7, the three strict pass rates were 23.3%, 15.0%, and 30.0%. The observed spread was 15 percentage points.
 
-![Pass rates across repeated sampled runs](../charts/exp1-full/repeats.png)
+![Pass rates across repeated sampled runs](../charts/eval-full/repeats.png)
 
 The pooled result was 41 passes in 180 observations, or 22.8%. Its pooled 95% Wilson interval was 17.3%–29.4%, but the observations are not independent: each task appears three times. I therefore treat that interval as descriptive and keep the per-repeat intervals in the analysis output.
 
@@ -90,7 +90,7 @@ The strong model was steadier in aggregate. Its three sampled runs passed 47, 47
 
 The aggregate hides category-level noise, though. The strong model's code pass rate moved by 15 points across repeats (between 75% and 90%), the same size as the cheap model's whole-suite swing. A smaller overall spread did not mean every slice was stable.
 
-![Observed noise bands](../charts/exp1-full/noise-floor.png)
+![Observed noise bands](../charts/eval-full/noise-floor.png)
 
 ## Flip rate: instability at the task level
 
@@ -100,7 +100,7 @@ For the cheap model, 22 of 60 tasks changed verdict at least once across the thr
 
 The strong model flipped less: 13 of 60 tasks (21.7%). By category, its flip rates were 10% for math, 25% for code, and 30% for digest. Digest was the least stable category for the strong model even though its mean digest score stayed above 96%, because one missed constraint turns a pass into a fail.
 
-![Tasks whose verdict changed across repeats](../charts/exp1-full/flips.png)
+![Tasks whose verdict changed across repeats](../charts/eval-full/flips.png)
 
 This metric matters operationally. If a task flips, one successful demo is weak evidence that the system can reliably do it.
 
@@ -108,7 +108,7 @@ This metric matters operationally. If a task flips, one successful demo is weak 
 
 The strong greedy model passed only 55% of digest tasks: 11 of 20, with a 95% Wilson interval of 34.2%–74.2%. Its mean digest score was 96.4%, with a task-bootstrap 95% interval of 94.3%–98.2%.
 
-![Strict pass rate versus mean partial-credit score](../charts/exp1-full/pass-vs-score.png)
+![Strict pass rate versus mean partial-credit score](../charts/eval-full/pass-vs-score.png)
 
 Both numbers are correct. They answer different questions.
 
@@ -140,7 +140,7 @@ CPU contention also pushed strong-model decoding from about 7 tokens per second 
 
 As a result, the timing chart is evidence about these runs on this contended box, not a clean model-speed benchmark.
 
-![Observed CPU latency and token cost](../charts/exp1-full/costs-t0.png)
+![Observed CPU latency and token cost](../charts/eval-full/costs-t0.png)
 
 ## Caveats
 
@@ -169,32 +169,4 @@ The main lesson is simple. Building a grader is not the same as building an eval
 
 ## Reproduce it
 
-From `eval-harness`:
-
-```bash
-python3 -m unittest discover -s tests -v
-python3 validate_references.py
-
-python3 run.py --model cheap --repeats 1 --temperature 0 \
-  --cache results/cache-cheap.jsonl \
-  --output-dir results/exp1-cheap-greedy
-python3 run.py --model cheap --repeats 3 --temperature 0.7 \
-  --cache results/cache-cheap.jsonl \
-  --output-dir results/exp1-cheap-sampled
-
-python3 run.py --model strong --repeats 1 --temperature 0 \
-  --cache results/cache-strong.jsonl \
-  --output-dir results/exp1-strong-greedy
-python3 run.py --model strong --repeats 3 --temperature 0.7 \
-  --cache results/cache-strong.jsonl \
-  --output-dir results/exp1-strong-sampled
-
-python3 analyze_exp1.py \
-  results/exp1-cheap-greedy results/exp1-strong-greedy \
-  results/exp1-cheap-sampled results/exp1-strong-sampled \
-  --output-dir results/exp1-full \
-  --charts-dir charts/exp1-full
-```
-
----
-*Editor notes (remove before publishing): alternative titles: Your Eval Score Has a Noise Band; One Eval Run Is Not a Result. Charts are in eval-harness/charts/exp1-full/. Series: part 1 of 3 (router and judge-vs-verifier posts follow).*
+See the [repository README](../README.md) for offline analysis and inference instructions.

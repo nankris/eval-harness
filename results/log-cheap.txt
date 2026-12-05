@@ -58,7 +58,7 @@
 [58/60] cheap math_20 repeat=0 pass=False score=0.000 latency=4.72s cache=False
 [59/60] cheap code_20 repeat=0 pass=False score=0.500 latency=7.72s cache=False
 [60/60] cheap digest_20 repeat=0 pass=False score=0.182 latency=4.91s cache=False
-Results: /workspace/experiments/eval-harness/results/exp1-cheap-greedy
+Results: results/eval-cheap-greedy
 Passed 13/60
 [1/180] cheap math_01 repeat=0 pass=True score=1.000 latency=1.29s cache=False
 [2/180] cheap code_01 repeat=0 pass=False score=0.500 latency=1.72s cache=False
@@ -240,5 +240,5 @@ Passed 13/60
 [178/180] cheap math_20 repeat=2 pass=True score=1.000 latency=7.07s cache=False
 [179/180] cheap code_20 repeat=2 pass=False score=0.333 latency=6.08s cache=False
 [180/180] cheap digest_20 repeat=2 pass=False score=0.909 latency=3.30s cache=False
-Results: /workspace/experiments/eval-harness/results/exp1-cheap-sampled
+Results: results/eval-cheap-sampled
 Passed 41/180

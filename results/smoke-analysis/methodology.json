@@ -9,8 +9,8 @@
   "bootstrap_draws": 2000,
   "bootstrap_seed": 731,
   "runs": [
-    "/workspace/experiments/eval-harness/results/smoke-cheap",
-    "/workspace/experiments/eval-harness/results/smoke-strong"
+    "results/smoke-cheap",
+    "results/smoke-strong"
   ],
   "smoke": true
 }

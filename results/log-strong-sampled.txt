@@ -83,7 +83,7 @@ urllib3.exceptions.MaxRetryError: HTTPConnectionPool(host='127.0.0.1', port=8082
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "/workspace/experiments/eval-harness/harness/client.py", line 64, in complete
+  File "harness/client.py", line 64, in complete
     response = self.session.post(self.base_url + '/chat/completions',
                 json={'model': self.model, 'messages': messages, **params}, timeout=self.timeout)
   File "/usr/local/lib/python3.13/dist-packages/requests/sessions.py", line 712, in post
@@ -100,12 +100,12 @@ requests.exceptions.ConnectionError: HTTPConnectionPool(host='127.0.0.1', port=8
 The above exception was the direct cause of the following exception:
 
 Traceback (most recent call last):
-  File "/workspace/experiments/eval-harness/run.py", line 88, in <module>
+  File "run.py", line 88, in <module>
     main()
     ~~~~^^
-  File "/workspace/experiments/eval-harness/run.py", line 61, in main
+  File "run.py", line 61, in main
     completion = client.complete(messages, params)
-  File "/workspace/experiments/eval-harness/harness/client.py", line 83, in complete
+  File "harness/client.py", line 83, in complete
     raise RuntimeError(f'Inference failed after {attempt + 1} attempt(s): {exc}') from exc
 RuntimeError: Inference failed after 3 attempt(s): HTTPConnectionPool(host='127.0.0.1', port=8082): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError("HTTPConnection(host='127.0.0.1', port=8082): Failed to establish a new connection: [Errno 111] Connection refused"))
 [1/180] strong math_01 repeat=0 pass=True score=1.000 latency=60.31s cache=True
@@ -202,7 +202,7 @@ urllib3.exceptions.MaxRetryError: HTTPConnectionPool(host='127.0.0.1', port=8082
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "/workspace/experiments/eval-harness/harness/client.py", line 64, in complete
+  File "harness/client.py", line 64, in complete
     response = self.session.post(self.base_url + '/chat/completions',
                 json={'model': self.model, 'messages': messages, **params}, timeout=self.timeout)
   File "/usr/local/lib/python3.13/dist-packages/requests/sessions.py", line 712, in post
@@ -219,12 +219,12 @@ requests.exceptions.ConnectionError: HTTPConnectionPool(host='127.0.0.1', port=8
 The above exception was the direct cause of the following exception:
 
 Traceback (most recent call last):
-  File "/workspace/experiments/eval-harness/run.py", line 88, in <module>
+  File "run.py", line 88, in <module>
     main()
     ~~~~^^
-  File "/workspace/experiments/eval-harness/run.py", line 61, in main
+  File "run.py", line 61, in main
     completion = client.complete(messages, params)
-  File "/workspace/experiments/eval-harness/harness/client.py", line 83, in complete
+  File "harness/client.py", line 83, in complete
     raise RuntimeError(f'Inference failed after {attempt + 1} attempt(s): {exc}') from exc
 RuntimeError: Inference failed after 3 attempt(s): HTTPConnectionPool(host='127.0.0.1', port=8082): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError("HTTPConnection(host='127.0.0.1', port=8082): Failed to establish a new connection: [Errno 111] Connection refused"))
 [1/180] strong math_01 repeat=0 pass=True score=1.000 latency=60.31s cache=True
@@ -361,7 +361,7 @@ urllib3.exceptions.MaxRetryError: HTTPConnectionPool(host='127.0.0.1', port=8082
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "/workspace/experiments/eval-harness/harness/client.py", line 64, in complete
+  File "harness/client.py", line 64, in complete
     response = self.session.post(self.base_url + '/chat/completions',
                 json={'model': self.model, 'messages': messages, **params}, timeout=self.timeout)
   File "/usr/local/lib/python3.13/dist-packages/requests/sessions.py", line 712, in post
@@ -378,12 +378,12 @@ requests.exceptions.ConnectionError: HTTPConnectionPool(host='127.0.0.1', port=8
 The above exception was the direct cause of the following exception:
 
 Traceback (most recent call last):
-  File "/workspace/experiments/eval-harness/run.py", line 88, in <module>
+  File "run.py", line 88, in <module>
     main()
     ~~~~^^
-  File "/workspace/experiments/eval-harness/run.py", line 61, in main
+  File "run.py", line 61, in main
     completion = client.complete(messages, params)
-  File "/workspace/experiments/eval-harness/harness/client.py", line 83, in complete
+  File "harness/client.py", line 83, in complete
     raise RuntimeError(f'Inference failed after {attempt + 1} attempt(s): {exc}') from exc
 RuntimeError: Inference failed after 3 attempt(s): HTTPConnectionPool(host='127.0.0.1', port=8082): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError("HTTPConnection(host='127.0.0.1', port=8082): Failed to establish a new connection: [Errno 111] Connection refused"))
 [1/180] strong math_01 repeat=0 pass=True score=1.000 latency=60.31s cache=True
@@ -537,7 +537,7 @@ urllib3.exceptions.MaxRetryError: HTTPConnectionPool(host='127.0.0.1', port=8082
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "/workspace/experiments/eval-harness/harness/client.py", line 64, in complete
+  File "harness/client.py", line 64, in complete
     response = self.session.post(self.base_url + '/chat/completions',
                 json={'model': self.model, 'messages': messages, **params}, timeout=self.timeout)
   File "/usr/local/lib/python3.13/dist-packages/requests/sessions.py", line 712, in post
@@ -554,12 +554,12 @@ requests.exceptions.ConnectionError: HTTPConnectionPool(host='127.0.0.1', port=8
 The above exception was the direct cause of the following exception:
 
 Traceback (most recent call last):
-  File "/workspace/experiments/eval-harness/run.py", line 88, in <module>
+  File "run.py", line 88, in <module>
     main()
     ~~~~^^
-  File "/workspace/experiments/eval-harness/run.py", line 61, in main
+  File "run.py", line 61, in main
     completion = client.complete(messages, params)
-  File "/workspace/experiments/eval-harness/harness/client.py", line 83, in complete
+  File "harness/client.py", line 83, in complete
     raise RuntimeError(f'Inference failed after {attempt + 1} attempt(s): {exc}') from exc
 RuntimeError: Inference failed after 3 attempt(s): HTTPConnectionPool(host='127.0.0.1', port=8082): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError("HTTPConnection(host='127.0.0.1', port=8082): Failed to establish a new connection: [Errno 111] Connection refused"))
 [1/180] strong math_01 repeat=0 pass=True score=1.000 latency=60.31s cache=True
@@ -742,5 +742,5 @@ RuntimeError: Inference failed after 3 attempt(s): HTTPConnectionPool(host='127.
 [178/180] strong math_20 repeat=2 pass=True score=1.000 latency=32.65s cache=False
 [179/180] strong code_20 repeat=2 pass=True score=1.000 latency=50.64s cache=False
 [180/180] strong digest_20 repeat=2 pass=False score=0.955 latency=6.39s cache=False
-Results: /workspace/experiments/eval-harness/results/exp1-strong-sampled
+Results: results/eval-strong-sampled
 Passed 136/180

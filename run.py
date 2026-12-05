@@ -35,8 +35,9 @@ def main() -> None:
     backend = {**DEFAULT_BACKENDS[args.model]}
     if args.base_url:
         backend['base_url'] = args.base_url
-    if args.model_name:
-        backend['model'] = args.model_name
+    if not args.model_name:
+        parser.error('--model-name must match the identifier configured on your inference server')
+    backend['model'] = args.model_name
     config = dict(model=args.model, backend=backend, repeats=args.repeats,
         temperature=args.temperature, seed=args.seed, task_ids=[t['id'] for t in tasks],
         suite_hash=fingerprint(tasks), max_tokens={'math':400,'code':600,'digest':500})
@@ -68,7 +69,7 @@ def main() -> None:
                 temperature=args.temperature, seed=args.seed+repeat, **{'pass':result['pass']},
                 score=result['score'], latency_s=completion['latency_s'],
                 prompt_tokens=usage.get('prompt_tokens'), completion_tokens=usage.get('completion_tokens'),
-                public_tests_pass=result.get('public_tests_pass'), raw_output_path=str(raw_path),
+                public_tests_pass=result.get('public_tests_pass'), raw_output_path=str(raw_path.relative_to(ROOT)) if raw_path.is_relative_to(ROOT) else '<local path>/' + raw_path.name,
                 cache_hit=completion['cache_hit'], cache_key=completion['key'],
                 timings=completion['response'].get('timings', {}), usage=usage,
                 finish_reason=completion['response']['choices'][0].get('finish_reason'),
